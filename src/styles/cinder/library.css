@@ -1,5 +1,7 @@
 ﻿/* ==========================================================================
-   CINDER â€” LIBRARY, GAME LIST DRAWER, GAME PAGE, COLLECTIONS & DOWNLOADS
+   CINDER — LIBRARY, GAME LIST DRAWER, GAME DETAILS PAGE, COLLECTIONS & DOWNLOADS
+   100% original standalone Cinder CSS targeting Steam's live Vite classes
+   and Millennium-mapped selectors for a unified warm obsidian & ember UI.
    ========================================================================== */
 
 /* Ultra-refined scrollbars everywhere */
@@ -33,7 +35,8 @@
 }
 
 /* ==========================================================================
-   LEFT GAME LIST DRAWER â€” DETACHED EDITORIAL PANEL
+   LEFT GAME LIST DRAWER — DETACHED EDITORIAL OBSIDIAN PANEL
+   Eliminates Steam's #2d333c/#24282f/#171d25 blue-slate gradients completely
    ========================================================================== */
 ._9sPoVBFyE_vE87mnZJ5aB {
 	margin: 10px 0 10px 10px !important;
@@ -42,6 +45,25 @@
 	border: 1px solid var(--f2-border-subtle) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
 	overflow: hidden !important;
+}
+
+.jsz9DAW75D8-,
+._4jbG0oe2QO4-,
+.-Jz-lDb1AVM-,
+.txLryFC2Jig- {
+	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
+}
+
+.OMX-rn-oGME- {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	padding: 10px 10px 8px !important;
+	height: auto !important;
+	gap: 6px !important;
 }
 
 ._20QAC4WMXm8qFE8waUT5oo,
@@ -60,7 +82,71 @@
 	content: none !important;
 }
 
-/* Keep Steam's Library Search Bar neatly inside the left Game List Drawer */
+/* Game List Header Home & Collections Pill Buttons */
+._3O48LaKWcabKx07xSakDsb,
+._3pSPluBgf0NeR1kkCLWMhR,
+.B9s47JCLQwQ- {
+	background: var(--f2-bg-elevated) !important;
+	background-color: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-secondary) !important;
+	height: 34px !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+._3pSPluBgf0NeR1kkCLWMhR:hover,
+.B9s47JCLQwQ-:hover {
+	background: var(--f2-bg-hover) !important;
+	background-color: var(--f2-bg-hover) !important;
+	border-color: var(--f2-border-default) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.B9s47JCLQwQ-.BEV02P-kgMM- {
+	background: var(--f2-accent-soft) !important;
+	background-color: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+.B9s47JCLQwQ- .ABwOYJ-0s1c- {
+	opacity: 0.16 !important;
+}
+
+.B9s47JCLQwQ- .hgsw0H-0ymI- {
+	color: inherit !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 550 !important;
+}
+
+.B9s47JCLQwQ- .BMkCriv0PH4- {
+	background-color: var(--f2-text-secondary) !important;
+	border-radius: 2px !important;
+}
+
+.B9s47JCLQwQ-:hover .BMkCriv0PH4-,
+.B9s47JCLQwQ-.BEV02P-kgMM- .BMkCriv0PH4- {
+	background-color: var(--f2-accent) !important;
+}
+
+/* Filter / Sort Controls inside Drawer */
+.Boxofi2JEFQ- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	color: var(--f2-text-secondary) !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+.Boxofi2JEFQ-:hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-border-default) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Live & Mapped Game List Search Pill */
+.jMO7czlJARs-,
 ._20QAC4WMXm8qFE8waUT5oo,
 ._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo,
 [data-millennium-plugin~='dwmx'] ._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo {
@@ -71,36 +157,39 @@
 	width: auto !important;
 	height: auto !important;
 	z-index: 2 !important;
-	margin: 8px 10px 6px 10px !important;
-	padding: 5px 10px !important;
+	margin: 8px 10px 10px 10px !important;
+	padding: 3px 10px !important;
 	border-radius: var(--f2-radius-pill) !important;
 	background: var(--f2-bg-elevated) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	box-shadow: none !important;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
+.jMO7czlJARs-:focus-within,
 ._20QAC4WMXm8qFE8waUT5oo:focus-within {
 	border-color: var(--f2-accent-border) !important;
 	box-shadow: 0 0 0 3px rgba(var(--f2-accent-rgb), 0.12) !important;
 }
 
-._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS {
+.jMO7czlJARs- .S-tynbigxQA-,
+._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS,
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU,
+._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._1TxHdzOt3OD9ikR3xIseKe {
 	margin: 0 !important;
-	padding: 0 4px !important;
 	background: transparent !important;
 	border: none !important;
-	border-radius: 0 !important;
-	min-height: 24px !important;
+	box-shadow: none !important;
+	color: var(--f2-text-primary) !important;
 }
 
-._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU {
-	height: 24px !important;
-	background: transparent !important;
+/* Give game list scroll container clean top breathing room so first item never clips */
+.td8i5i5b0Hw- {
+	padding-top: 4px !important;
 }
 
-._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._1TxHdzOt3OD9ikR3xIseKe {
+.td8i5i5b0Hw-::-webkit-scrollbar {
 	background: transparent !important;
-	border-radius: var(--f2-radius-pill) !important;
 }
 
 /* Game List Row Pills */
@@ -122,111 +211,124 @@
 	background: rgba(255, 255, 255, 0.06) !important;
 }
 
-/* Game List Header Home/Collections Row (legacy + live Steam Vite classes) */
-._3O48LaKWcabKx07xSakDsb,
-._3pSPluBgf0NeR1kkCLWMhR,
-.B9s47JCLQwQ- {
-	background: var(--f2-bg-elevated) !important;
-	background-color: var(--f2-bg-elevated) !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	border-radius: var(--f2-radius-md) !important;
-	color: var(--f2-text-secondary) !important;
-	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
-}
-
-._3pSPluBgf0NeR1kkCLWMhR:hover,
-.B9s47JCLQwQ-:hover {
-	background: var(--f2-bg-hover) !important;
-	background-color: var(--f2-bg-hover) !important;
-	border-color: var(--f2-border-default) !important;
-	color: var(--f2-text-primary) !important;
-}
-
-.B9s47JCLQwQ-.BEV02P-kgMM- {
-	background: var(--f2-accent-soft) !important;
-	background-color: var(--f2-accent-soft) !important;
-	border-color: var(--f2-accent-border) !important;
-	color: var(--f2-accent) !important;
-}
-
-.B9s47JCLQwQ- .ABwOYJ-0s1c- {
-	opacity: 0.2 !important;
-}
-
-.B9s47JCLQwQ- .hgsw0H-0ymI- {
-	color: inherit !important;
-	font-weight: 500 !important;
-}
-
-.B9s47JCLQwQ- .BMkCriv0PH4- {
-	background-color: var(--f2-text-secondary) !important;
-}
-
-.B9s47JCLQwQ-:hover .BMkCriv0PH4-,
-.B9s47JCLQwQ-.BEV02P-kgMM- .BMkCriv0PH4- {
-	background-color: var(--f2-accent) !important;
-}
-
 /* ==========================================================================
-   GAME DETAIL PAGE â€” EDITORIAL MEDIA EXPERIENCE
+   GAME DETAIL PAGE — SIGNATURE CINDER EDITORIAL MEDIA EXPERIENCE
+   Targets Steam's exact live Vite classes so every layer feels custom-built
    ========================================================================== */
 
-/* Game Page Canvas & Hero Bleed */
+/* Main Page Body Canvas (replaces Steam's flat #24282f slate grey!) */
+.e7kJUePEtDg-,
+.e7kJUePEtDg- .HXrEg6CEJKI-,
+.Rj-AgYx4Awo- .HXrEg6CEJKI-,
 ._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5.Panel {
-	background: linear-gradient(
-		180deg,
-		rgba(var(--f2-ambient-rgb), 0.1) 0%,
-		var(--f2-bg-canvas) 220px
-	) !important;
+	background: var(--f2-bg-canvas) !important;
+	background-color: var(--f2-bg-canvas) !important;
 }
 
-/* Hero Banner Blending smoothly into Obsidian Canvas */
+.e7kJUePEtDg- .HXrEg6CEJKI- {
+	background: linear-gradient(
+		180deg,
+		rgba(var(--f2-ambient-rgb), 0.08) 0%,
+		var(--f2-bg-canvas) 220px
+	) !important;
+	padding: 20px 28px 48px !important;
+}
+
+/* Hero Banner Seamless Blend into Obsidian Canvas */
 ._2OOzYVWIHaKXm6_7sscT9i .Jbe--NUNw7sxbxGsMSjVa {
 	background: linear-gradient(
 		180deg,
-		rgba(17, 17, 18, 0.12) 0%,
-		rgba(17, 17, 18, 0.72) 60%,
+		rgba(17, 17, 18, 0.08) 0%,
+		rgba(17, 17, 18, 0.68) 62%,
 		var(--f2-bg-canvas) 100%
 	) !important;
-	backdrop-filter: blur(18px) !important;
+	backdrop-filter: blur(16px) !important;
 }
 
 ._2OOzYVWIHaKXm6_7sscT9i .OhSdLYuggDtBcWjYP0j_9 {
 	background: var(--f2-bg-canvas) !important;
 }
 
-/* Floating Glass Action Bar on Game Page */
-._39RheXihcN6H2k2muQTjkI ._3Y87YQY56ZCOqhgcZFaDc5.Panel {
-	width: min(1180px, calc(100% - 48px)) !important;
-	max-width: 1180px !important;
-	margin: 12px auto 32px auto !important;
+/* ==========================================================================
+   PLAY BAR — SEAMLESS GLASS ACTION DECK (Hero → Play / Stats / Actions)
+   ========================================================================== */
+.nXL8r1X8zLo- {
+	background: linear-gradient(
+		180deg,
+		rgba(17, 17, 18, 0.34) 0%,
+		rgba(17, 17, 18, 0.88) 46%,
+		var(--f2-bg-canvas) 100%
+	) !important;
+	backdrop-filter: blur(22px) saturate(140%) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: none !important;
 }
 
-/* Play / Install / Stop Signature Tactile Capsule Button */
+/* Sticky Scrolled Play Bar — Frosted Obsidian Glass */
+.Lh7dHPO6x9M- .nXL8r1X8zLo-,
+.Aq5NYlWgszU-.Htv7xasOxHs- .nXL8r1X8zLo- {
+	background: var(--f2-glass-heavy) !important;
+	backdrop-filter: blur(28px) saturate(145%) !important;
+	border-bottom: 1px solid var(--f2-border-default) !important;
+	box-shadow: var(--f2-shadow-md) !important;
+}
+
+.gQL2XzFZqMo- {
+	padding: 16px 28px 14px !important;
+}
+
+.NSmu54j2n44- {
+	align-items: center !important;
+	gap: 8px !important;
+}
+
+/* PLAY / INSTALL / STOP Signature Forged Ember Capsule */
+.-hiWGIFEsJs-,
 ._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq._1hhB2Wf7iExA15zh_lDQ_y.Panel {
 	border-radius: var(--f2-radius-pill) !important;
 	overflow: hidden !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--f2-shadow-glow) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 20px rgba(var(--f2-accent-rgb), 0.28) !important;
 	transition: transform 0.2s var(--f2-ease-spring), box-shadow 0.2s ease !important;
 }
 
+.-hiWGIFEsJs-:hover,
 ._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq._1hhB2Wf7iExA15zh_lDQ_y.Panel:hover {
 	transform: translateY(-1.5px) scale(1.015) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 26px rgba(var(--f2-accent-rgb), 0.42) !important;
 }
 
+.-hiWGIFEsJs- > .ucMtLnTJ6s4-,
+.ylRSLFomuFU- > .ucMtLnTJ6s4-,
+.ylRSLFomuFU- > .ucMtLnTJ6s4-.HAmKIz4fv-I-,
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX.Focusable,
 ._1hhB2Wf7iExA15zh_lDQ_y ._3ydigb6zZAjJ0JCDgHwSYA {
-	background: var(--f2-accent) !important;
+	background: linear-gradient(135deg, var(--f2-accent-hover) 0%, var(--f2-accent) 55%, var(--f2-accent-deep) 100%) !important;
 	color: var(--f2-text-on-accent) !important;
-	border-radius: var(--f2-radius-pill) 0 0 var(--f2-radius-pill) !important;
-	padding-inline: 22px !important;
+	border-radius: 0 !important;
+	padding-inline: 24px !important;
 	font-family: var(--f2-font-sans) !important;
 	font-weight: 650 !important;
-	letter-spacing: -0.01em !important;
+	letter-spacing: 0.02em !important;
+	box-shadow: none !important;
 }
 
+:not(._8cNcWBbOI1g-) > .ucMtLnTJ6s4-:hover,
+:not(._8cNcWBbOI1g-) > .ylRSLFomuFU- > .ucMtLnTJ6s4-:hover,
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX.Focusable:hover {
-	background: var(--f2-accent-hover) !important;
+	background: linear-gradient(135deg, #ff8585 0%, var(--f2-accent-hover) 55%, var(--f2-accent) 100%) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+.ylRSLFomuFU- > .ucMtLnTJ6s4- svg,
+.-hiWGIFEsJs- > .ucMtLnTJ6s4- svg {
+	fill: var(--f2-text-on-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+._8cNcWBbOI1g- > .ucMtLnTJ6s4- {
+	background: var(--f2-bg-elevated) !important;
+	color: var(--f2-text-muted) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
 }
 
 ._2q-gZ3XJzlvSGHSF-GvSmi._2AzIX5kl9k6JnxLfR5H4kX.Focusable {
@@ -238,23 +340,152 @@
 	background: var(--f2-accent) !important;
 }
 
-/* Game Page Secondary Action Icons (Gear, Info, Favorite, Controller) */
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- {
-	border-radius: var(--f2-radius-pill) !important;
-	background: rgba(255, 255, 255, 0.06) !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	color: var(--f2-text-secondary) !important;
-	transition: all 0.18s var(--f2-ease-spring) !important;
+/* Play Bar Stats Chips (LAST PLAYED, PLAY TIME, ACHIEVEMENTS) */
+.pcJlQbCSw0s- {
+	border-radius: var(--f2-radius-md) !important;
+	padding: 6px 12px !important;
+	margin-inline: 2px !important;
+	transition: background 0.16s ease !important;
 }
 
+.pcJlQbCSw0s-.HKa8vVMXnTk-:hover {
+	background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.pcJlQbCSw0s- .uTs6uvkNsJc- {
+	font-family: var(--f2-font-sans) !important;
+	font-size: 10.5px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+	color: var(--f2-text-muted) !important;
+}
+
+.pcJlQbCSw0s- ._2a1N51LfkC0- {
+	font-family: var(--f2-font-body) !important;
+	font-size: 13px !important;
+	font-weight: 550 !important;
+	font-variant-numeric: tabular-nums !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.pcJlQbCSw0s- .MM-IDQ0LGKM-,
+.pcJlQbCSw0s- ._8UtT01H9PIw- {
+	color: var(--f2-text-muted) !important;
+}
+
+/* Right-Side Circular Action Icons (Gear, Controller, Info, Favorite) */
+._9bDYflwE-1c-,
+.NqRpsQEXuPQ-,
+.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- {
+	width: 36px !important;
+	height: 36px !important;
+	border-radius: 50% !important;
+	background: rgba(255, 255, 255, 0.055) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	color: var(--f2-text-secondary) !important;
+	padding: 8px !important;
+	margin-inline-end: 8px !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s var(--f2-ease-spring) !important;
+}
+
+._9bDYflwE-1c-:hover,
+.NqRpsQEXuPQ-:hover,
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:hover {
-	background: rgba(255, 255, 255, 0.13) !important;
+	background: rgba(255, 255, 255, 0.11) !important;
 	border-color: var(--f2-border-default) !important;
 	color: var(--f2-text-primary) !important;
 	transform: translateY(-1px) !important;
 }
 
-/* Bento Cards on Game Detail Page (Activity, Achievements, Friends, DLC, Trading Cards) */
+._9bDYflwE-1c-.sCtpdj7UagM- {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+/* ==========================================================================
+   GAME NAVIGATION LINKS BAR (Store Page, DLC, Community Hub, Guides, Support)
+   Replaces Steam's dull slate strip with crisp floating obsidian pill tabs
+   ========================================================================== */
+.dK5e9X-GnA8- {
+	padding: 8px 28px 10px !important;
+	background: var(--f2-bg-canvas) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	margin: 0 !important;
+}
+
+.dK5e9X-GnA8- > div {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-image: none !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+
+.dK5e9X-GnA8- .vUFJxjNDCIM- {
+	padding: 2px 0 !important;
+}
+
+.BkYwzsc5k-w- ._3SZtknmYAk4-,
+.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ {
+	border-radius: var(--f2-radius-pill) !important;
+	padding: 3px 12px !important;
+	line-height: 18px !important;
+	background: rgba(255, 255, 255, 0.04) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	color: var(--f2-text-secondary) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-size: 12.5px !important;
+	font-weight: 500 !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+.BkYwzsc5k-w- ._3SZtknmYAk4-:hover,
+.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.BkYwzsc5k-w- ._3SZtknmYAk4- .ZoCZEWLduxk- {
+	color: inherit !important;
+}
+
+/* ==========================================================================
+   ALL RIGHT-COLUMN & CONTENT BENTO CARDS
+   (Controller, Friends Who Play, Achievements, DLC, Trading Cards, Review,
+   Screenshots, Workshop, Notes) — Kills ALL Steam glassborder_01 & blue washes
+   ========================================================================== */
+.pPDrGEY0Zu4- {
+	font-family: var(--f2-font-body) !important;
+	margin-bottom: 22px !important;
+}
+
+/* Crisp Editorial Uppercase Section Labels */
+.JGvla4ojsWc-,
+._1ZDATBOMXwQ- {
+	font-family: var(--f2-font-sans) !important;
+	font-size: 11px !important;
+	font-weight: 650 !important;
+	letter-spacing: 0.09em !important;
+	text-transform: uppercase !important;
+	color: var(--f2-text-muted) !important;
+}
+
+.EbDIB4Z1fD4- {
+	margin: 0 !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.EbDIB4Z1fD4-.UYn9R04LdYY- {
+	margin-top: 8px !important;
+}
+
+/* Main Obsidian Bento Card Surface */
+.EbDIB4Z1fD4-.zWuReAvfrRg-,
+.B3X4R97bY4U- .vjd5KpwzfsQ-,
+.cxuA3O9vbSY-,
 ._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t,
 .yJLy7HDLJT44C1fcm6lPI.Panel,
 .By7D93oEZkZtBeg23NDoR._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5,
@@ -263,76 +494,77 @@
 ._3BFcmjAaMyP6GTPwc0VyWi.MediumRightPanel,
 .MyNb5dG3FsBnKdp8j_ntk {
 	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
 	border: 1px solid var(--f2-border-subtle) !important;
+	border-image: none !important;
 	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+	overflow: hidden !important;
 }
 
-/* Activity Feed & Game Nav Tabs */
-.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ {
-	border-radius: var(--f2-radius-pill) !important;
-	padding: 6px 14px !important;
-	color: var(--f2-text-secondary) !important;
-	font-size: 12.5px !important;
-	font-weight: 500 !important;
+._7Ul8rpgfZss- {
+	padding: 14px 16px !important;
 }
 
-.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
-	background: rgba(255, 255, 255, 0.08) !important;
-	border-color: var(--f2-border-default) !important;
+/* Card Highlight Strip (Achievements progress summary, Your Review header, etc.) */
+.xHIANR30EtQ- {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	box-shadow: none !important;
+	padding: 12px 14px !important;
+	margin-bottom: 12px !important;
 	color: var(--f2-text-primary) !important;
 }
 
-/* Game Cover Cards in Collections & Classic Shelves */
-._1pwP4eeP1zQD7PEgmsep0W,
-._2tDv0EeJIdDmZLyfUE63t1,
-.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
-	border-radius: var(--f2-radius-md) !important;
-	overflow: hidden !important;
-	transition: transform 0.24s var(--f2-ease-spring), box-shadow 0.24s ease !important;
+/* Controller Card Internal Typography & Spacing */
+.gVSqgRqErvk- {
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 600 !important;
+	color: var(--f2-text-primary) !important;
 }
 
-._1pwP4eeP1zQD7PEgmsep0W:hover {
-	transform: translateY(-4px) scale(1.02) !important;
-	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--f2-accent-border) !important;
+.J-QbVbiMfKY- {
+	font-family: var(--f2-font-body) !important;
+	color: var(--f2-text-secondary) !important;
+}
+
+._1dHm09YsWvI- {
+	background: var(--f2-border-subtle) !important;
 }
 
 /* ==========================================================================
-   COLLECTIONS PAGE â€” UNIFIED OBSIDIAN BENTO
+   POST-GAME SUMMARY BENTO CARD
    ========================================================================== */
-.AppDetailsMain > .Container > .Body.ScrollContainer {
-	background: var(--f2-bg-canvas) !important;
-	background-image: none !important;
-}
-
-.MainPanel .Collection.Focusable,
-.MainPanel .Collection.NewCollection {
-	border-radius: var(--f2-radius-lg) !important;
-	overflow: hidden !important;
+.bahuH5nU7yw- {
 	background: var(--f2-bg-surface) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
-	transition: transform 0.22s var(--f2-ease-spring), border-color 0.18s ease !important;
+	padding: 16px 18px 10px !important;
+	margin-bottom: 4px !important;
 }
 
-.MainPanel .Collection.Focusable:hover,
-.MainPanel .Collection.NewCollection:hover {
-	transform: translateY(-3px) !important;
-	border-color: var(--f2-accent-border) !important;
+.bahuH5nU7yw- ._1ZDATBOMXwQ- {
+	margin-bottom: 6px !important;
+	line-height: 20px !important;
 }
 
-.MainPanel .CollectionImage {
+._47pMQffugz4- {
 	border-radius: var(--f2-radius-md) !important;
-	overflow: hidden !important;
+	padding: 6px 10px !important;
+	transition: background 0.16s ease, transform 0.18s var(--f2-ease-spring) !important;
 }
 
-/* Override legacy Windows blue toggle/pill highlight */
-.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q,
-.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q:hover {
-	background: var(--f2-accent) !important;
+._47pMQffugz4-:hover {
+	background: rgba(255, 255, 255, 0.045) !important;
 }
 
-/* Unify all Steam progress bars (Achievements, Downloads, Installs) to Cinder ember */
+/* ==========================================================================
+   PROGRESS BARS (Achievements, Downloads, Installs) — Cinder Ember
+   ========================================================================== */
 body.DesktopUI,
 [style*="--percent"] {
 	--color-progress-bar-foreground: var(--f2-accent) !important;
@@ -356,7 +588,6 @@ body.DesktopUI,
 
 /* ==========================================================================
    GAME PAGE REVIEW PROMPT BANNER ("You've played for X hours...")
-   Eliminates Steam's #434953 slate bar and #67c1f5 cyan Yes/No/Maybe buttons
    ========================================================================== */
 .kz0P-9LLVOU- {
 	background: var(--f2-bg-surface) !important;
@@ -365,11 +596,13 @@ body.DesktopUI,
 	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
 	align-items: center !important;
+	margin: 0 0 18px 0 !important;
 	padding: 14px 18px !important;
 }
 
 .kz0P-9LLVOU- .PrqLE6C-l2Y- .PdQnvZuz-so- {
 	color: var(--f2-accent) !important;
+	font-family: var(--f2-font-sans) !important;
 	font-weight: 600 !important;
 }
 
@@ -445,7 +678,6 @@ body.DesktopUI,
 
 /* ==========================================================================
    GAME PAGE FEATURED NEWS & ACTIVITY FEED CARDS
-   Eliminates Steam's bright cyan #199fff FEATURED banner & slate gradients
    ========================================================================== */
 .gD19oc1L2Rg-.G-ZtQEPcmLk-,
 .gD19oc1L2Rg-.iu02kPaiRx4-.G-ZtQEPcmLk-,
@@ -458,6 +690,7 @@ body.DesktopUI,
 	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
 	overflow: hidden !important;
+	transition: background 0.18s ease, border-color 0.18s ease !important;
 }
 
 .gD19oc1L2Rg-.LnDxTD6L7vw-.G-ZtQEPcmLk-:hover {
@@ -470,7 +703,7 @@ body.DesktopUI,
 	background: linear-gradient(
 		90deg,
 		rgba(var(--f2-accent-rgb), 0.22) 0%,
-		rgba(var(--f2-accent-rgb), 0.08) 55%,
+		rgba(var(--f2-accent-rgb), 0.07) 55%,
 		transparent 100%
 	) !important;
 	color: var(--f2-accent) !important;
@@ -487,13 +720,15 @@ body.DesktopUI,
 .mfVnvBmTnpI-,
 .ZuNCnLlCLBQ-,
 .mODD0iSWLEQ-,
-.LnDxTD6L7vw- {
+.LnDxTD6L7vw-,
+.-X80M1bVcvQ- {
 	background: var(--f2-bg-surface) !important;
 	background-image: none !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	border-image: none !important;
 	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+	overflow: hidden !important;
 }
 
 .gD19oc1L2Rg- .iQZH-aqcFTY- {
@@ -516,8 +751,85 @@ body.DesktopUI,
 	background-image: none !important;
 }
 
+/* Activity Feed "Show More" Pill & Status Box */
+.zt9a8XZk-Pw- .Q-Dm9chvlNI- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-secondary) !important;
+	padding: 6px 20px !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 500 !important;
+}
+
+.zt9a8XZk-Pw- .Q-Dm9chvlNI-:hover {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.zt9a8XZk-Pw- .QSzEGEIcc1s- .SzeLOprSOaw- {
+	background: var(--f2-border-subtle) !important;
+	height: 1px !important;
+}
+
+.oFIS05jaupg- {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+/* Game Cover Cards in Collections & Classic Shelves */
+._1pwP4eeP1zQD7PEgmsep0W,
+._2tDv0EeJIdDmZLyfUE63t1,
+.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
+	border-radius: var(--f2-radius-md) !important;
+	overflow: hidden !important;
+	transition: transform 0.24s var(--f2-ease-spring), box-shadow 0.24s ease !important;
+}
+
+._1pwP4eeP1zQD7PEgmsep0W:hover {
+	transform: translateY(-4px) scale(1.02) !important;
+	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--f2-accent-border) !important;
+}
+
 /* ==========================================================================
-   DOWNLOADS PAGE â€” FULL CINDER OBSIDIAN INTEGRITY
+   COLLECTIONS PAGE — UNIFIED OBSIDIAN BENTO
+   ========================================================================== */
+.AppDetailsMain > .Container > .Body.ScrollContainer {
+	background: var(--f2-bg-canvas) !important;
+	background-image: none !important;
+}
+
+.MainPanel .Collection.Focusable,
+.MainPanel .Collection.NewCollection {
+	border-radius: var(--f2-radius-lg) !important;
+	overflow: hidden !important;
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+	transition: transform 0.22s var(--f2-ease-spring), border-color 0.18s ease !important;
+}
+
+.MainPanel .Collection.Focusable:hover,
+.MainPanel .Collection.NewCollection:hover {
+	transform: translateY(-3px) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.MainPanel .CollectionImage {
+	border-radius: var(--f2-radius-md) !important;
+	overflow: hidden !important;
+}
+
+/* Override legacy Windows blue toggle/pill highlight */
+.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q,
+.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q:hover {
+	background: var(--f2-accent) !important;
+}
+
+/* ==========================================================================
+   DOWNLOADS PAGE — FULL CINDER OBSIDIAN INTEGRITY
    Eliminates Steam's navy header, slate queue background & hidden icon bugs
    ========================================================================== */
 .DownloadsPage,
@@ -541,7 +853,7 @@ body.DesktopUI,
 	background-image: none !important;
 }
 
-/* Top Telemetry / Graph Header Banner â€” Elevated Obsidian Card */
+/* Top Telemetry / Graph Header Banner — Elevated Obsidian Card */
 .DownloadsPage .TopSection,
 .DownloadsPage .GraphAndStats,
 .DownloadsPage .HeroContainer,
@@ -595,7 +907,7 @@ body.DesktopUI,
 	border-radius: var(--f2-radius-pill) !important;
 }
 
-/* Downloads Icon-Only Action Buttons (Gear, Download Now, Pause, Remove) â€” Crisp & Visible! */
+/* Downloads Icon-Only Action Buttons (Gear, Download Now, Pause, Remove) */
 .DownloadsPage button.DialogButton:has(> svg:only-child),
 .DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child),
 button._3oavRVhIS9tC3vBsFT4Ggi.DialogButton._DialogLayout.Secondary.Focusable,
@@ -624,7 +936,6 @@ button._3Tfp8-wTAttW3WVa_X9JVC.DialogButton._DialogLayout.Secondary.Focusable:ho
 	color: var(--f2-accent) !important;
 }
 
-/* Override legacy downloadPage.css transform: scale(2) & center SVGs cleanly */
 .DownloadsPage button.DialogButton:has(> svg:only-child) svg,
 .DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child) svg,
 ._3oavRVhIS9tC3vBsFT4Ggi svg,
@@ -645,4 +956,3 @@ button._3Tfp8-wTAttW3WVa_X9JVC.DialogButton._DialogLayout.Secondary.Focusable:ho
 	background: var(--f2-bg-surface) !important;
 	border-color: var(--f2-border-subtle) !important;
 }
-
