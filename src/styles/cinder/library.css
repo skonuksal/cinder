@@ -122,18 +122,49 @@
 	background: rgba(255, 255, 255, 0.06) !important;
 }
 
-/* Game List Header Home/Collections Row */
+/* Game List Header Home/Collections Row (legacy + live Steam Vite classes) */
 ._3O48LaKWcabKx07xSakDsb,
-._3pSPluBgf0NeR1kkCLWMhR {
-	background: rgba(255, 255, 255, 0.04) !important;
+._3pSPluBgf0NeR1kkCLWMhR,
+.B9s47JCLQwQ- {
+	background: var(--f2-bg-elevated) !important;
+	background-color: var(--f2-bg-elevated) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
-	border-radius: var(--f2-radius-sm) !important;
-	transition: background 0.16s ease, border-color 0.16s ease !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-secondary) !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
 }
 
-._3pSPluBgf0NeR1kkCLWMhR:hover {
-	background: rgba(255, 255, 255, 0.09) !important;
+._3pSPluBgf0NeR1kkCLWMhR:hover,
+.B9s47JCLQwQ-:hover {
+	background: var(--f2-bg-hover) !important;
+	background-color: var(--f2-bg-hover) !important;
 	border-color: var(--f2-border-default) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.B9s47JCLQwQ-.BEV02P-kgMM- {
+	background: var(--f2-accent-soft) !important;
+	background-color: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+.B9s47JCLQwQ- .ABwOYJ-0s1c- {
+	opacity: 0.2 !important;
+}
+
+.B9s47JCLQwQ- .hgsw0H-0ymI- {
+	color: inherit !important;
+	font-weight: 500 !important;
+}
+
+.B9s47JCLQwQ- .BMkCriv0PH4- {
+	background-color: var(--f2-text-secondary) !important;
+}
+
+.B9s47JCLQwQ-:hover .BMkCriv0PH4-,
+.B9s47JCLQwQ-.BEV02P-kgMM- .BMkCriv0PH4- {
+	background-color: var(--f2-accent) !important;
 }
 
 /* ==========================================================================
@@ -301,11 +332,188 @@
 	background: var(--f2-accent) !important;
 }
 
-/* Unify all Steam progress bars to CINDER ember accent */
+/* Unify all Steam progress bars (Achievements, Downloads, Installs) to Cinder ember */
 body.DesktopUI,
 [style*="--percent"] {
 	--color-progress-bar-foreground: var(--f2-accent) !important;
 	--color-progress-bar-background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.WIWglS74Z0M- {
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	overflow: hidden !important;
+}
+
+.WIWglS74Z0M- .kEXFYX9Rzf8-,
+.BasicUI .WIWglS74Z0M- .kEXFYX9Rzf8-,
+.WIWglS74Z0M- .dZ3o-Np9w-Q- {
+	background: linear-gradient(90deg, var(--f2-accent-deep), var(--f2-accent)) !important;
+	background-color: var(--f2-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	box-shadow: none !important;
+}
+
+/* ==========================================================================
+   GAME PAGE REVIEW PROMPT BANNER ("You've played for X hours...")
+   Eliminates Steam's #434953 slate bar and #67c1f5 cyan Yes/No/Maybe buttons
+   ========================================================================== */
+.kz0P-9LLVOU- {
+	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+	align-items: center !important;
+	padding: 14px 18px !important;
+}
+
+.kz0P-9LLVOU- .PrqLE6C-l2Y- .PdQnvZuz-so- {
+	color: var(--f2-accent) !important;
+	font-weight: 600 !important;
+}
+
+.kz0P-9LLVOU- .kbUgrLXElZY- {
+	color: var(--f2-text-secondary) !important;
+}
+
+.O64vJx8zoz0-,
+.EyKhYMC02pU- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 500 !important;
+	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+.O64vJx8zoz0-:hover,
+.EyKhYMC02pU-:not(.XEyveC6uaY0-):hover {
+	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.EyKhYMC02pU-.XEyveC6uaY0- {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	border-color: transparent !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+.zvviLWT1IXY-,
+.ZyhcgUkaBnU- {
+	fill: var(--f2-text-secondary) !important;
+}
+
+.EyKhYMC02pU-:not(.XEyveC6uaY0-):hover .zvviLWT1IXY- {
+	fill: var(--f2-accent) !important;
+}
+
+.EyKhYMC02pU-.XEyveC6uaY0- .zvviLWT1IXY- {
+	fill: var(--f2-text-on-accent) !important;
+}
+
+._46LN560hKtw- {
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-md) !important;
+	background: var(--f2-bg-elevated) !important;
+}
+
+.M9YkSS6zvqk- {
+	color: var(--f2-accent) !important;
+}
+
+.HNf2djEa-j8- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.F7D2fDTrvYw- {
+	background: var(--f2-accent-soft) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.IcPtyFelwE4- {
+	fill: var(--f2-accent) !important;
+}
+
+/* ==========================================================================
+   GAME PAGE FEATURED NEWS & ACTIVITY FEED CARDS
+   Eliminates Steam's bright cyan #199fff FEATURED banner & slate gradients
+   ========================================================================== */
+.gD19oc1L2Rg-.G-ZtQEPcmLk-,
+.gD19oc1L2Rg-.iu02kPaiRx4-.G-ZtQEPcmLk-,
+.gD19oc1L2Rg-.LnDxTD6L7vw-.G-ZtQEPcmLk-,
+.Mfwu5QaGDfk- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-image: none !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+	overflow: hidden !important;
+}
+
+.gD19oc1L2Rg-.LnDxTD6L7vw-.G-ZtQEPcmLk-:hover {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent) !important;
+}
+
+.gD19oc1L2Rg- .jOrR968-SXs- {
+	background: linear-gradient(
+		90deg,
+		rgba(var(--f2-accent-rgb), 0.22) 0%,
+		rgba(var(--f2-accent-rgb), 0.08) 55%,
+		transparent 100%
+	) !important;
+	color: var(--f2-accent) !important;
+	border-bottom: 1px solid var(--f2-accent-border) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.1em !important;
+	padding: 5px 14px !important;
+}
+
+.gD19oc1L2Rg- .jxUdB556VLE-,
+.gD19oc1L2Rg- .jxUdB556VLE-.ew6U2Bxg9VQ-,
+.mfVnvBmTnpI-,
+.ZuNCnLlCLBQ-,
+.mODD0iSWLEQ-,
+.LnDxTD6L7vw- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-image: none !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
+}
+
+.gD19oc1L2Rg- .iQZH-aqcFTY- {
+	background: var(--f2-border-subtle) !important;
+}
+
+.hje5SXfbNfg- {
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		rgba(var(--f2-accent-rgb), 0.28) 18px,
+		var(--f2-accent) 18px 22px
+	) !important;
+}
+
+.oytzmF3i0Lw-.xwmf9aBaSrg-,
+.LVCsRcoYNco-.xwmf9aBaSrg- {
+	color: var(--f2-accent) !important;
+	background: var(--f2-glass-heavy) !important;
+	background-image: none !important;
 }
 
 /* ==========================================================================

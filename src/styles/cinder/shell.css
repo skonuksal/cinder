@@ -42,6 +42,8 @@ body {
 /* Hide legacy sidebar & Steam bottom bar / supernav clutter */
 #sidebar,
 .activeIndicator,
+.DzHIT5Uwdts-,
+._--1xTZwIX4E-,
 ._1ENHEsrSLcTRtPQFl1F-wL ._3pXasCUulX4jjqO79s4q_F,
 ._1ENHEsrSLcTRtPQFl1F-wL ._3Z3ohQ8-1NKnCZkbS6fvy,
 ._1bGewp3tfzqAF6fVTFFUOz ._2foCkpRXhqq0UGVE50BWqj,
@@ -182,24 +184,49 @@ body {
 	background: rgba(255, 255, 255, 0.07) !important;
 }
 
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC ._1YGAHSfGavQI6MODJq-pJB {
+._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC ._1YGAHSfGavQI6MODJq-pJB,
+._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC .smhvevvCFp8- {
 	width: 24px !important;
 	height: 24px !important;
 	border-radius: 50% !important;
 	box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.14) !important;
+	position: relative !important;
+	overflow: visible !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC ._3h-QRJGxnVOIExtHD1R0f2 {
+._3yD46y5pd3zOGR7CzKs0mC ._3h-QRJGxnVOIExtHD1R0f2,
+._3yD46y5pd3zOGR7CzKs0mC .smhvevvCFp8- img {
 	width: 24px !important;
 	height: 24px !important;
 	border-radius: 50% !important;
 }
 
-._3yD46y5pd3zOGR7CzKs0mC ._3xUpb5DWXPFNcHHIcv-9pe {
-	min-height: 7px !important;
-	min-width: 7px !important;
-	margin-top: 16px !important;
-	margin-left: 16px !important;
+/* Turn Steam's vertical cyan online status bar into a crisp 8px circular dot */
+._3yD46y5pd3zOGR7CzKs0mC ._3xUpb5DWXPFNcHHIcv-9pe,
+._3yD46y5pd3zOGR7CzKs0mC .EeWmhKXgAF8- {
+	position: absolute !important;
+	top: auto !important;
+	left: auto !important;
+	right: -1px !important;
+	bottom: -1px !important;
+	width: 8px !important;
+	height: 8px !important;
+	min-width: 8px !important;
+	min-height: 8px !important;
+	max-width: 8px !important;
+	max-height: 8px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	border: 1.5px solid var(--f2-bg-void) !important;
+	box-shadow: 0 0 6px rgba(0, 0, 0, 0.55) !important;
+	z-index: 3 !important;
+}
+
+._3yD46y5pd3zOGR7CzKs0mC.online .EeWmhKXgAF8-,
+._3yD46y5pd3zOGR7CzKs0mC .online .EeWmhKXgAF8-,
+._3yD46y5pd3zOGR7CzKs0mC.online ._3xUpb5DWXPFNcHHIcv-9pe {
+	background: var(--f2-status-ok) !important;
 }
 
 /* Sculpted Minimal Window Controls */

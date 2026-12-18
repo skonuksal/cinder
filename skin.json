@@ -299,6 +299,10 @@
     },
     {
       "MatchRegexString": ".friendsui-container",
+      "TargetCss": "src/styles/cinder/friends.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
       "TargetCss": "src/styles/cinder/modals.css"
     },
     {

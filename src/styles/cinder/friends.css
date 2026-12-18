@@ -1,0 +1,217 @@
+/* ==========================================================================
+   CINDER — FRIENDS LIST & CHAT WINDOW OVERHAUL
+   100% original standalone Cinder CSS — pure warm obsidian & ember surfaces,
+   zero Steam #434953 slate headers, #1c232c navy chrome, or cyan glow leaks.
+   ========================================================================== */
+
+/* Root Friends & Chat Surfaces */
+.friendsui-container,
+.friendsui-container body,
+.friendlist,
+.FriendsListContent,
+.friendlistListContainer,
+.quickAccessFriends,
+.chatRoomListContainer,
+.FriendsListChatSection,
+.FriendsListChatSection.ChatRoomListContainerParent,
+.chatWindow,
+.chatDialogs,
+.chatHistoryScroll,
+.chatBody,
+.ChatRoomGroupDialog_contents {
+	background: var(--f2-bg-canvas) !important;
+	background-color: var(--f2-bg-canvas) !important;
+	background-image: none !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Remove Steam's default dark top/bottom scroll vignette shadow */
+.insetShadow {
+	display: none !important;
+}
+
+/* Top User Header & Title Bar */
+.friendListHeaderContainer {
+	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+	box-shadow: none !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.friendListHeaderContainer .titleBarContainer,
+.titleBarContainer.ChatTabs {
+	background: var(--f2-bg-void) !important;
+	background-color: var(--f2-bg-void) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.currentUserContainer {
+	background: var(--f2-bg-surface) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Kill Steam's cyan radial SVG glow behind the top username */
+.statusHeaderGlow {
+	opacity: 0 !important;
+	display: none !important;
+}
+
+/* FRIENDS & GROUP CHATS Section Strips (replaces Steam #434953 slate grey) */
+.friendsListSectionTitle,
+.friendsListSectionTitle.chatSectionTitle,
+.socialListTab,
+.socialListTab.activeTab,
+.activeTab {
+	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	color: var(--f2-text-secondary) !important;
+	border-top: 1px solid var(--f2-border-subtle) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: none !important;
+}
+
+.friendsListSectionTitle.chatSectionTitle:hover,
+.socialListTab:hover {
+	background: var(--f2-bg-elevated) !important;
+	background-color: var(--f2-bg-elevated) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.friendsListSectionTitle .groupChatSectionTitle,
+.socialListTab .tabLabel {
+	color: var(--f2-text-secondary) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em !important;
+}
+
+.friendsListSectionTitle .SVGIcon_NewChatGroup {
+	fill: var(--f2-text-secondary) !important;
+}
+
+.friendsListSectionTitle .SVGIcon_NewChatGroup line {
+	stroke: var(--f2-bg-surface) !important;
+}
+
+.friendsListSectionTitle .createChatRoomButton:hover .SVGIcon_NewChatGroup {
+	fill: var(--f2-accent) !important;
+}
+
+.TabSearchButton .ColorSelector {
+	stroke: var(--f2-text-secondary) !important;
+	fill: var(--f2-text-secondary) !important;
+}
+
+.TabSearchButton:hover .ColorSelector {
+	stroke: var(--f2-text-primary) !important;
+	fill: var(--f2-text-primary) !important;
+}
+
+.ToggleGroupChatList .SVGIcon_DoubleArrow polyline {
+	stroke: var(--f2-text-secondary) !important;
+}
+
+.ToggleGroupChatList:hover .SVGIcon_DoubleArrow polyline {
+	stroke: var(--f2-text-primary) !important;
+}
+
+/* Friend Group Dividers (eliminates cyan #0fa5e080 & blue #5e95cc borders) */
+.FriendsListContent .friendlistListContainer .friendGroup.onlineFriends,
+.friendGroup.Friends,
+.friendGroup.taggedGroup,
+.friendGroup.gameGroup,
+.friendGroup {
+	border-top-color: var(--f2-border-subtle) !important;
+	border-bottom-color: var(--f2-border-subtle) !important;
+}
+
+.friendGroup .groupName {
+	color: var(--f2-text-secondary) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 500 !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.friendGroup .groupName:hover,
+.friend:hover {
+	background: var(--f2-bg-elevated) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+/* Quick Access Favorites Hint */
+.quickAccessFriendsMessage {
+	color: var(--f2-text-muted) !important;
+	border-color: var(--f2-border-default) !important;
+	background: var(--f2-bg-surface) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+/* Friends List Footer */
+.friendListFooter {
+	background: var(--f2-bg-void) !important;
+	background-color: var(--f2-bg-void) !important;
+	box-shadow: none !important;
+	border-top: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Chat Window Header, Tabs & Message Input */
+.chatHeader,
+.chatWindow .chatHeader,
+.chatTabList {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: none !important;
+}
+
+.chatTab {
+	background: transparent !important;
+	border-radius: var(--f2-radius-sm) !important;
+	transition: background 0.16s ease !important;
+}
+
+.chatTab:hover,
+.chatTab.active {
+	background: var(--f2-bg-elevated) !important;
+}
+
+.chatTab.active {
+	border-bottom: 2px solid var(--f2-accent) !important;
+}
+
+.chatEntry,
+.chatEntryControls {
+	background: var(--f2-bg-surface) !important;
+	border-top: 1px solid var(--f2-border-subtle) !important;
+}
+
+.chatEntry textarea,
+.friendSearchInput,
+.TabSearchInput {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.chatEntry textarea:focus,
+.friendSearchInput:focus,
+.TabSearchInput:focus {
+	border-color: var(--f2-accent-border) !important;
+	box-shadow: 0 0 0 2px rgba(var(--f2-accent-rgb), 0.14) !important;
+}
+
+/* Window Controls in Friends & Chat Window */
+.friendsui-container .title-area-icon {
+	border-radius: var(--f2-radius-pill) !important;
+	transition: background 0.16s ease !important;
+}
+
+.friendsui-container .title-area-icon:hover {
+	background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.friendsui-container .title-area-icon.closeButton:hover {
+	background: #e5484d !important;
+}
