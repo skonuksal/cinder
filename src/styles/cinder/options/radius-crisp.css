@@ -1,0 +1,9 @@
+﻿/* Option: Architectural Crisp Geometry */
+:root:root {
+	--f2-radius-xs: 4px;
+	--f2-radius-sm: 6px;
+	--f2-radius-md: 9px;
+	--f2-radius-lg: 11px;
+	--f2-radius-xl: 14px;
+}
+

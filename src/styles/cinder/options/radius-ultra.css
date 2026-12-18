@@ -1,0 +1,9 @@
+﻿/* Option: Ultra-Soft Spatial Geometry */
+:root:root {
+	--f2-radius-xs: 8px;
+	--f2-radius-sm: 14px;
+	--f2-radius-md: 18px;
+	--f2-radius-lg: 24px;
+	--f2-radius-xl: 30px;
+}
+

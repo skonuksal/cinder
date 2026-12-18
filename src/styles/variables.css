@@ -1,0 +1,81 @@
+﻿/* ==========================================================================
+   CINDER — DESIGN SYSTEM TOKENS
+   Warm Obsidian Surfaces & Ember Accent Architecture
+   ========================================================================== */
+
+:root {
+	/* Typography (native system font stack — zero bundled third-party fonts) */
+	--f2-font-sans: "Segoe UI Variable Display", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--f2-font-body: "Segoe UI Variable Text", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--f2-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+	/* Surface Elevation Ladder */
+	--f2-bg-void: #0b0b0c;
+	--f2-bg-canvas: #111112;
+	--f2-bg-surface: #171719;
+	--f2-bg-elevated: #1e1e21;
+	--f2-bg-hover: #26262a;
+	--f2-bg-active: #2e2e33;
+	--f2-glass-bg: rgba(20, 20, 22, 0.76);
+	--f2-glass-heavy: rgba(16, 16, 18, 0.9);
+	--f2-glass-light: rgba(255, 255, 255, 0.045);
+
+	/* Hairline Borders & Specular Highlights */
+	--f2-border-subtle: rgba(255, 255, 255, 0.06);
+	--f2-border-default: rgba(255, 255, 255, 0.095);
+	--f2-border-strong: rgba(255, 255, 255, 0.16);
+	--f2-specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+	/* Text Hierarchy */
+	--f2-text-primary: #f4f4f6;
+	--f2-text-secondary: #a1a1aa;
+	--f2-text-muted: #71717a;
+	--f2-text-on-accent: #ffffff;
+
+	/* Accent System (Ember Coral Crimson) */
+	--f2-accent: #e85d5d;
+	--f2-accent-rgb: 232, 93, 93;
+	--f2-accent-hover: #f27474;
+	--f2-accent-deep: #8c3434;
+	--f2-accent-soft: rgba(var(--f2-accent-rgb), 0.14);
+	--f2-accent-border: rgba(var(--f2-accent-rgb), 0.36);
+
+	/* Dynamic Ambient Aura (driven live by JS on game pages & spotlight) */
+	--f2-ambient-rgb: var(--f2-accent-rgb);
+	--f2-ambient-opacity: 0.22;
+
+	/* Semantic Status */
+	--f2-status-online: #4ade80;
+	--f2-status-playing: #60a5fa;
+	--f2-status-warn: #fbbf24;
+	--f2-status-danger: #ef4444;
+
+	/* Spatial Geometry */
+	--f2-radius-xs: 6px;
+	--f2-radius-sm: 10px;
+	--f2-radius-md: 14px;
+	--f2-radius-lg: 18px;
+	--f2-radius-xl: 24px;
+	--f2-radius-pill: 999px;
+
+	/* Layout Dimensions */
+	--f2-header-h: 54px;
+	--f2-dock-w: 68px;
+	--f2-dock-gap: 10px;
+	--f2-dock-offset: 82px;
+	--f2-scrollbar-w: 4px;
+
+	/* Elevation Shadows */
+	--f2-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+	--f2-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+	--f2-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+	--f2-shadow-glow: 0 8px 28px rgba(var(--f2-accent-rgb), 0.28);
+
+	/* Motion Curves */
+	--f2-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+	--f2-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Native Steam Variable Overrides (Progress Bars, Highlights, Focus) */
+	--color-progress-bar-foreground: var(--f2-accent);
+	--color-progress-bar-background: rgba(255, 255, 255, 0.08);
+}

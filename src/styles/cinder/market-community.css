@@ -1,0 +1,714 @@
+﻿/* ==========================================================================
+   CINDER â€” COMMUNITY MARKET (2026 SSR + LEGACY), COMMUNITY HOME, APP HUBS,
+   WORKSHOP, DISCUSSIONS & ACTIVITY
+   Complete warm obsidian & ember overhaul â€” zero olive-green / navy leaks
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 2026 STEAM SSR DESIGN TOKEN OVERRIDE (Market, Community, Store SSR)
+   Valve's modern SSR React apps pull colors from these Radix-style scales.
+   Overriding them at :root:root re-themes every SSR surface, card, input,
+   popover, and CTA button in one cohesive pass.
+   ========================================================================== */
+:root:root,
+#CommunityTemplate,
+#StoreTemplate,
+body.Mp6FkxWGdWs-,
+body.r0DFA3TwTH8- {
+	--font-family: var(--f2-font-body) !important;
+	--radius-sm: 6px !important;
+	--radius-md: 10px !important;
+	--radius-lg: 14px !important;
+	--control-radius: 10px !important;
+
+	/* Warm Obsidian Neutral Scale (replaces cool navy-grey #060a0e..#3d4450) */
+	--color-greyneutral-1: #0b0b0c !important;
+	--color-greyneutral-2: #0f0f10 !important;
+	--color-greyneutral-3: #111112 !important;
+	--color-greyneutral-4: #151517 !important;
+	--color-greyneutral-5: #171719 !important;
+	--color-greyneutral-6: #1c1c1f !important;
+	--color-greyneutral-7: #232327 !important;
+	--color-greyneutral-8: #2c2c31 !important;
+	--color-greyneutral-9: #393940 !important;
+	--color-greyneutral-10: #52525b !important;
+	--color-greyneutral-11: #a1a1aa !important;
+	--color-greyneutral-12: #f4f4f6 !important;
+
+	/* Warm Obsidian Slate Scale */
+	--color-slate-1: #0b0b0c !important;
+	--color-slate-2: #111112 !important;
+	--color-slate-3: #151517 !important;
+	--color-slate-4: #171719 !important;
+	--color-slate-5: #1c1c1f !important;
+	--color-slate-6: #222226 !important;
+	--color-slate-7: #2a2a2f !important;
+	--color-slate-8: #36363d !important;
+	--color-slate-9: #4b4b54 !important;
+	--color-slate-10: #71717a !important;
+	--color-slate-11: #a1a1aa !important;
+	--color-slate-12: #f4f4f6 !important;
+
+	/* Blue Accent Scale -> CINDER Ember Harmony */
+	--color-blue-1: #160e0e !important;
+	--color-blue-2: #1f1212 !important;
+	--color-blue-3: #2e1717 !important;
+	--color-blue-4: #441d1d !important;
+	--color-blue-5: #5e2525 !important;
+	--color-blue-6: #7d2f2f !important;
+	--color-blue-7: #b84242 !important;
+	--color-blue-8: #e85d5d !important;
+	--color-blue-9: #e85d5d !important;
+	--color-blue-10: #f27474 !important;
+	--color-blue-11: #ff9a9a !important;
+	--color-blue-12: #ffd6d6 !important;
+
+	/* Sky Scale -> CINDER Ember */
+	--color-sky-7: #b84242 !important;
+	--color-sky-8: #e85d5d !important;
+	--color-sky-9: #f27474 !important;
+	--color-sky-10: #ff9a9a !important;
+	--color-sky-11: #ffb4b4 !important;
+	--color-sky-12: #ffe2e2 !important;
+
+	/* Green / StoreGreen / Lime Scales -> CINDER Ember Primary CTA
+	   (Re-themes "Sell an item" & green action buttons cleanly) */
+	--color-green-1: #160e0e !important;
+	--color-green-2: #1f1212 !important;
+	--color-green-3: #2e1717 !important;
+	--color-green-4: #441d1d !important;
+	--color-green-5: #5e2525 !important;
+	--color-green-6: #8c3434 !important;
+	--color-green-7: #c94a4a !important;
+	--color-green-8: #e85d5d !important;
+	--color-green-9: #e85d5d !important;
+	--color-green-10: #f27474 !important;
+	--color-green-11: #ff9e9e !important;
+	--color-green-12: #ffffff !important;
+
+	--color-storegreen-1: #160e0e !important;
+	--color-storegreen-2: #1f1212 !important;
+	--color-storegreen-3: #2e1717 !important;
+	--color-storegreen-4: #441d1d !important;
+	--color-storegreen-5: #5e2525 !important;
+	--color-storegreen-6: #8c3434 !important;
+	--color-storegreen-7: #c94a4a !important;
+	--color-storegreen-8: #e85d5d !important;
+	--color-storegreen-9: #e85d5d !important;
+	--color-storegreen-10: #f27474 !important;
+	--color-storegreen-11: #ff9e9e !important;
+	--color-storegreen-12: #ffffff !important;
+
+	--color-lime-6: #8c3434 !important;
+	--color-lime-7: #c94a4a !important;
+	--color-lime-8: #e85d5d !important;
+	--color-lime-9: #e85d5d !important;
+	--color-lime-10: #f27474 !important;
+	--color-lime-11: #ff9e9e !important;
+
+	/* SSR Text Hierarchy */
+	--color-text-light-title: #f4f4f6 !important;
+	--color-text-light-subtitle: #d4d4d8 !important;
+	--color-text-light-body: #a1a1aa !important;
+	--color-text-light-description: #8c8c96 !important;
+	--color-text-light-note: #71717a !important;
+	--footer-bg-color: var(--f2-bg-void) !important;
+}
+
+:root [data-accent-color="green"],
+:root [data-accent-color="storegreen"],
+:root [data-accent-color="lime"],
+:root [data-accent-color="blue"] {
+	--color-accent-contrast: #ffffff !important;
+}
+
+/* ==========================================================================
+   2. 2026 STEAM COMMUNITY MARKET SSR LAYOUT OVERRIDES
+   Eliminates the olive-green banner, navy radial hero, floating green pixels,
+   slate-grey trending backdrop, and hardcoded #171d25 / #1d1f23 surfaces.
+   ========================================================================== */
+
+/* Page Canvas & Trending Section Root (was #262b34 & #0f1924 + blue glow) */
+body.Mp6FkxWGdWs-,
+:where(.Mp6FkxWGdWs-),
+#CommunityTemplate,
+#CommunityTemplate .MCrEfjh4wsk-,
+.MCrEfjh4wsk-,
+body:has(.USJRJRk8bXM-),
+.MCrEfjh4wsk-:has(.USJRJRk8bXM-),
+body:has(.jgnqsr0BjbI-),
+.MCrEfjh4wsk-:has(.jgnqsr0BjbI-),
+body:has(._2gvutDCyWnY-),
+.MCrEfjh4wsk-:has(._2gvutDCyWnY-) {
+	background-color: var(--f2-bg-canvas) !important;
+	background-image: radial-gradient(
+		ellipse 80% 420px at 50% 0%,
+		rgba(var(--f2-accent-rgb), 0.13) 0%,
+		transparent 72%
+	) !important;
+	background-attachment: fixed !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Hero Wrapper Behind Filter By Game / Sell Bar / Watchlist (was green/navy gradients) */
+.FNhAUA3fabk- {
+	background:
+		radial-gradient(ellipse 75% 260px at 50% 0%, rgba(var(--f2-accent-rgb), 0.11) 0%, transparent 74%),
+		linear-gradient(180deg, rgba(17, 17, 18, 0.92) 0%, var(--f2-bg-canvas) 100%) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Top Market Banner (was olive-green #46602a fill + #6c9541 glow + noise overlay) */
+.oezn6J72GJQ- {
+	--header-fill-opacity: 1 !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.oezn6J72GJQ-::before {
+	background: linear-gradient(
+		180deg,
+		rgba(23, 23, 25, 0.96) 0%,
+		rgba(17, 17, 18, 0.92) 100%
+	) !important;
+	opacity: 1 !important;
+}
+
+.oezn6J72GJQ-::after {
+	display: none !important;
+}
+
+/* Top Banner Ambient Glow (was lime-green #6c9541 radial) */
+.vPhrHDFfH0U- {
+	background: radial-gradient(
+		55% 120px at 50% 50%,
+		rgba(var(--f2-accent-rgb), 0.24) 0%,
+		rgba(var(--f2-accent-rgb), 0) 100%
+	) !important;
+	opacity: 0.9 !important;
+}
+
+/* Market Banner Subtitle ("Buy and sell items..." was lime-green #9dc473) */
+.ycVqcJP-LMc- {
+	--text-color: var(--f2-text-secondary) !important;
+	color: var(--f2-text-secondary) !important;
+}
+
+/* Floating Green Decorative Squares & Flicker Pixels (was #8b6 / #d8f5c2) */
+.ZIwL9PunOoE-,
+.gXydmc2EKLk- .IItWQm6FhQA-,
+._7FOdg52DOo4-,
+.L-Af45tZ0Rk-,
+.hLI207Lqnws- {
+	--block-color: var(--f2-accent) !important;
+	--block-opacity: 0.045 !important;
+}
+
+.M2t5cVjg3t0- {
+	display: none !important;
+}
+
+/* Side Radial Streaks & Blue Dotted Backdrop */
+.iWbDyHn7DNA-::before,
+.e9eHQqbgdvE-::before,
+.e9eHQqbgdvE-::after {
+	background: none !important;
+	background-image: none !important;
+	opacity: 0 !important;
+}
+
+/* Market SSR Panels, Modals, Headers & Drawers (was hardcoded #171d25) */
+.Qv1YbBl8g5E-,
+.Q3HN9tuzIkg-,
+.uH-UDcHgcz8-,
+._7urhuKLYiUk- {
+	background: var(--f2-bg-surface) !important;
+	background-color: var(--f2-bg-surface) !important;
+}
+
+.TwUP4ufMir4- {
+	background: linear-gradient(var(--f2-bg-surface), var(--f2-bg-surface)) 0 0 / 100% var(--stacked-image-height) repeat-x local !important;
+}
+
+/* Market Search Input ("New search..." was hardcoded #1d1f23 sharp rectangle) */
+:where(.uvMq4Z5tbyE-) {
+	--bg-color: var(--f2-bg-elevated) !important;
+	--bg-color-hover: var(--f2-bg-hover) !important;
+	--bg-color-focus: var(--f2-bg-elevated) !important;
+	--bg-color-active: var(--f2-bg-elevated) !important;
+	--bg-highlight-color: var(--f2-accent) !important;
+	--text-color: var(--f2-text-primary) !important;
+	--text-muted-color: var(--f2-text-muted) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	box-shadow: none !important;
+}
+
+:where(.uvMq4Z5tbyE-):focus-within {
+	border-color: var(--f2-accent-border) !important;
+	box-shadow: 0 0 0 2px rgba(var(--f2-accent-rgb), 0.16) !important;
+}
+
+/* SSR Filter By Game / Sell Bar / Watchlist Bento Containers */
+#CommunityTemplate .h0EPNbvCrYo-,
+#CommunityTemplate .OgDYXMWZYMY- {
+	background-color: rgba(23, 23, 25, 0.86) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+/* SSR Buttons (Sell an item, View My Inventory, Market History, Give Feedback) */
+#CommunityTemplate .D8IENuW8Q7w- {
+	border-radius: var(--f2-radius-sm) !important;
+	font-weight: 500 !important;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+#CommunityTemplate .D8IENuW8Q7w-:where([data-accent-color="green"]),
+#CommunityTemplate .D8IENuW8Q7w-:where([data-accent-color="storegreen"]),
+#CommunityTemplate .D8IENuW8Q7w-:where([data-accent-color="lime"]) {
+	--background: var(--f2-accent) !important;
+	--hover-background: var(--f2-accent-hover) !important;
+	color: var(--f2-text-on-accent) !important;
+	font-weight: 600 !important;
+	box-shadow: 0 4px 16px rgba(var(--f2-accent-rgb), 0.25) !important;
+}
+
+#CommunityTemplate .D8IENuW8Q7w-:where([data-accent-color="dull"]),
+#CommunityTemplate .D8IENuW8Q7w-:where([data-accent-color="greyneutral"]) {
+	border: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Market Trending Item Cards & Listing Rows */
+.TfblJ5tKSxE-,
+.RzhwUBJyXOs-,
+.WGW3ptfm0H4-,
+.tTW8H6l2CzQ- {
+	border-radius: var(--f2-radius-md) !important;
+	overflow: hidden !important;
+}
+
+.TfblJ5tKSxE- {
+	background: var(--f2-bg-surface) !important;
+}
+
+.TfblJ5tKSxE- .yLiBlmqdKqY-,
+.WGW3ptfm0H4- ._2kqXkcIx-zE-,
+.tTW8H6l2CzQ- .iKQ8iZU8-LI- {
+	border-radius: var(--f2-radius-md) !important;
+}
+
+.h1EniFafzA8- {
+	background: radial-gradient(224px at 50% 108px, var(--f2-bg-elevated), var(--f2-bg-surface)) !important;
+}
+
+/* Blue Icon & Badge Overrides in Market SSR */
+.zdU2QkYInoU- svg {
+	color: rgba(var(--f2-accent-rgb), 0.65) !important;
+}
+
+.zdU2QkYInoU-:hover svg {
+	color: var(--f2-accent) !important;
+}
+
+.Xd4rgP1GhRY- {
+	background-color: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+/* Hide SSR Footer Clutter Inside Steam Client */
+#CommunityTemplate footer,
+#CommunityTemplate #footer,
+footer._36eiL2GCxdc-,
+footer.blfsYIXtMMw- {
+	display: none !important;
+}
+
+/* ==========================================================================
+   3. LEGACY COMMUNITY & MARKET PAGES (/market/listings/..., /app/..., etc.)
+   ========================================================================== */
+#BG_top,
+#BG_bottom,
+#BG_top_workshop,
+#mainContents,
+.market_header_bg,
+.market_page_fullwidth,
+.market_listing_nav_container,
+.apphub_background,
+.community_home_header_bg,
+.workshop_home_bg,
+.blotter_page {
+	background: var(--f2-bg-canvas) !important;
+	background-color: var(--f2-bg-canvas) !important;
+	background-image: none !important;
+}
+
+.market_header_bg {
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	padding-bottom: 16px !important;
+}
+
+.market_title_text {
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.market_subtitle_text {
+	color: var(--f2-text-secondary) !important;
+}
+
+/* Market Main Tabs (Popular Items / Newly Listed / My Active Listings) */
+.market_tab_well {
+	background: transparent !important;
+	border: none !important;
+}
+
+.market_tab_well_tabs {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	padding: 4px !important;
+	display: inline-flex !important;
+	gap: 4px !important;
+	height: auto !important;
+	margin-bottom: 14px !important;
+}
+
+.market_tab_well_gradient,
+.market_tab_well_tab_left,
+.market_tab_well_tab_right {
+	display: none !important;
+	background: none !important;
+}
+
+.market_tab_well_tab,
+a.market_tab_well_tab {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: var(--f2-radius-pill) !important;
+	padding: 6px 16px !important;
+	height: auto !important;
+	line-height: 1.3 !important;
+	color: var(--f2-text-secondary) !important;
+	transition: background 0.16s ease, color 0.16s ease !important;
+}
+
+.market_tab_well_tab:hover,
+a.market_tab_well_tab:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.market_tab_well_tab_active,
+a.market_tab_well_tab_active {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-accent) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-accent-border) !important;
+}
+
+.market_tab_well_tab_contents {
+	color: inherit !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+/* Market Listing Tables & Rows */
+.market_home_listing_table,
+#searchResultsTable,
+#tabContentsMyListings,
+#tabContentsMyMarketHistory,
+.market_content_block,
+.my_listing_section {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	padding: 14px 16px !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.market_listing_table_header {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-secondary) !important;
+	margin-bottom: 8px !important;
+}
+
+.market_listing_row,
+.market_recent_listing_row {
+	background: var(--f2-bg-canvas) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	margin-top: 6px !important;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s var(--f2-ease-spring) !important;
+}
+
+.market_listing_row:hover,
+.market_recent_listing_row:hover,
+.market_listing_row_link:hover .market_listing_row {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.market_listing_item_img {
+	background: var(--f2-bg-elevated) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	border-color: var(--f2-border-default) !important;
+}
+
+.market_listing_item_name,
+.market_listing_price {
+	color: var(--f2-text-primary) !important;
+}
+
+.market_listing_game_name {
+	color: var(--f2-text-muted) !important;
+}
+
+/* Market Right Sidebar (Search + Browse by Game) */
+.market_search_sidebar_contents,
+#sideContents .market_search_box_container,
+.market_search_game_button_group {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	padding: 14px !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.market_search_box_container {
+	background: transparent !important;
+	border: none !important;
+}
+
+#findItemsSearchBox,
+.market_search_box_container input[type="text"],
+.market_listing_filter_searchhint input {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	padding: 6px 14px !important;
+	box-shadow: none !important;
+}
+
+#findItemsSearchBox:focus {
+	border-color: var(--f2-accent) !important;
+}
+
+.market_search_game_button,
+a.market_search_game_button {
+	background: transparent !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--f2-radius-sm) !important;
+	color: var(--f2-text-secondary) !important;
+	transition: background 0.14s ease, color 0.14s ease !important;
+}
+
+.market_search_game_button:hover,
+a.market_search_game_button:hover {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-border-subtle) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.market_search_game_button_active,
+a.market_search_game_button_active {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+/* Market Pagination */
+.market_paging_controls {
+	color: var(--f2-text-secondary) !important;
+}
+
+.market_paging_pagelink,
+.pagebtn {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	padding: 3px 10px !important;
+}
+
+.market_paging_pagelink:hover,
+.pagebtn:hover:not(.disabled) {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+.market_paging_pagelink.active {
+	color: var(--f2-accent) !important;
+	font-weight: 700 !important;
+}
+
+/* Individual Market Item Detail Page (/market/listings/...) */
+.market_listing_iteminfo,
+#largeiteminfo,
+.item_desc_content,
+.market_commodity_order_block,
+#market_buyorder_info,
+.market_listing_filter_contents,
+#pricehistory,
+.market_dialog_content,
+.market_multi_warning_tooltip {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.market_commodity_orders_table th,
+.market_commodity_orders_table td {
+	border-color: var(--f2-border-subtle) !important;
+	color: var(--f2-text-secondary) !important;
+}
+
+.market_commodity_orders_header_promote {
+	color: var(--f2-accent) !important;
+}
+
+.market_listing_nav a {
+	color: var(--f2-text-secondary) !important;
+}
+
+.market_listing_nav a:hover {
+	color: var(--f2-accent) !important;
+}
+
+/* ==========================================================================
+   4. COMMUNITY HOME, APP HUBS, WORKSHOP, DISCUSSIONS & ACTIVITY
+   ========================================================================== */
+.community_home_header,
+.community_home_search_box,
+.community_home_app_shortcuts,
+.apphub_HomeHeader,
+.apphub_HomeHeaderContent {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.community_home_shortcut_content,
+.community_home_search_apps,
+.community_home_search_players {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+input.community_home_search_app_input,
+input.community_home_search_players_input,
+.community_search_text_box {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Community / AppHub Section Tabs */
+.apphub_sectionTabs {
+	background: transparent !important;
+	border: none !important;
+	gap: 4px !important;
+}
+
+.apphub_sectionTabsHR {
+	background: var(--f2-border-subtle) !important;
+	height: 1px !important;
+}
+
+.apphub_sectionTab,
+a.apphub_sectionTab {
+	background: transparent !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-secondary) !important;
+	margin-right: 4px !important;
+	transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.apphub_sectionTab:hover,
+a.apphub_sectionTab:hover {
+	background: rgba(255, 255, 255, 0.06) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.apphub_sectionTab.active,
+a.apphub_sectionTab.active,
+.apphub_sectionTab.active > span {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.apphub_sectionTab.active > span {
+	background: transparent !important;
+	border: none !important;
+}
+
+/* Community Cards (Artwork, Screenshots, Reviews, Guides, News) */
+.apphub_Card,
+.apphub_Card.interactable {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	overflow: hidden !important;
+	box-shadow: var(--f2-specular-top) !important;
+	transition: border-color 0.18s ease, transform 0.2s var(--f2-ease-spring) !important;
+}
+
+.apphub_Card.interactable:hover {
+	border-color: var(--f2-accent-border) !important;
+	transform: translateY(-2px) !important;
+}
+
+.apphub_CardContentAuthorBlock {
+	background: var(--f2-bg-elevated) !important;
+	border-top: 1px solid var(--f2-border-subtle) !important;
+}
+
+.apphub_CardContentNewsFade,
+.apphub_CardContentMain .UserReviewCardContent_Footer .gradient {
+	background: linear-gradient(180deg, transparent, var(--f2-bg-surface)) !important;
+}
+
+/* Discussions / Forums & Workshop & Activity Feed */
+.forum_topic,
+.forum_op,
+.commentthread_area,
+.commentthread_entry_quotebox,
+.workshopItem,
+.blotter_block,
+.blotter_group_announcement_content,
+.blotter_userstatus,
+.blotter_daily_rollup {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.forum_topic:hover {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-border-default) !important;
+}
+
+.blotter_day_header {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+

@@ -1,0 +1,223 @@
+﻿/* ==========================================================================
+   CINDER â€” MODALS, SETTINGS, MENUS, NOTIFICATIONS & LOGIN
+   ========================================================================== */
+
+/* Dialog Buttons â€” Tactile Pills (never crush square icon-only buttons!) */
+:where(.DialogButton) {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 550 !important;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s var(--f2-ease-spring) !important;
+}
+
+:where(.DialogButton):not(:has(> svg:only-child)):not(:has(> .SVGIcon_Button:only-child)) {
+	padding: 7px 16px !important;
+}
+
+:where(.DialogButton):has(> svg:only-child),
+:where(.DialogButton):has(> .SVGIcon_Button:only-child) {
+	padding: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+:where(.DialogButton):hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-border-strong) !important;
+}
+
+:where(.DialogButton):active {
+	transform: scale(0.97) !important;
+}
+
+:where(.DialogButton):where(.Primary) {
+	background: var(--f2-accent) !important;
+	border-color: transparent !important;
+	color: var(--f2-text-on-accent) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--f2-shadow-glow) !important;
+}
+
+:where(.DialogButton):where(.Primary):hover {
+	background: var(--f2-accent-hover) !important;
+}
+
+/* Inputs & Dropdowns */
+:where(.DialogInput) {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-primary) !important;
+	transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+:where(.DialogInput):focus,
+:where(.DialogInput):focus-within {
+	border-color: var(--f2-accent) !important;
+	box-shadow: 0 0 0 3px rgba(var(--f2-accent-rgb), 0.14) !important;
+}
+
+:where(.DialogDropDown) {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+:where(.DialogDropDown):hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-border-strong) !important;
+}
+
+/* Modal Windows & Groupboxes */
+.ModalDialogPopup .LclHwcOfHFpwObYMD1HLa,
+.ModalDialogPopup .DialogContent,
+.ModalDialogPopup ._2kwFFHckg8jvnwJfg9-la8,
+.ModalDialogPopup ._2y2tUbsMx8OIwkimGSyHmb,
+.ModalDialogPopup ._1I3NifxqTHCkE-2DeritAs.DesktopUI,
+.ModalDialogPopup .DesktopUI ._1I3NifxqTHCkE-2DeritAs {
+	background: var(--f2-bg-canvas) !important;
+}
+
+.ModalDialogPopup ._134yW7SKfZYwmvwlUElGx-,
+.ModalDialogPopup ._1d8CbcBnA6t3lsxYdnMv1h,
+.ModalDialogPopup ._3f3VJUtyLXUf_JDFE-BaQ6 {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.ModalDialogPopup ._1-vlriAtKYDViAEunue4VO,
+.ModalDialogPopup .settings_item {
+	border-radius: var(--f2-radius-md) !important;
+	transition: background 0.16s ease, color 0.16s ease !important;
+}
+
+.ModalDialogPopup ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7,
+.ModalDialogPopup .settings_item.selected {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-accent) !important;
+}
+
+/* Context Menus & Popups â€” Frosted Floating Cards */
+.PP7LM0Ow1K5qkR8WElLpt.visible._2yAm5LY_eu-Vg_52l0HFlM,
+:where(.DialogMenuPosition)._1ZpBQtDqcKBbfIIv01Vs1R.visible,
+:where(.DialogMenuPosition)._2Sj4-UDM-dHSxtxwQ_Pwwz.visible {
+	background: var(--f2-glass-heavy) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	backdrop-filter: blur(26px) saturate(140%) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+	padding: 6px !important;
+}
+
+/* Remove legacy noise ::before overlay that lacked pointer-events: none on root menus */
+.PP7LM0Ow1K5qkR8WElLpt.visible._2yAm5LY_eu-Vg_52l0HFlM::before {
+	display: none !important;
+	pointer-events: none !important;
+}
+
+._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG,
+.contextMenuItem {
+	border-radius: var(--f2-radius-sm) !important;
+	transition: background 0.14s ease !important;
+}
+
+._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:hover,
+.contextMenuItem:hover {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Modal Glass Overlay Wrapper */
+.ModalPosition_Content > div:not(.ModalPosition_TopBar):not(.ModalPosition_Dismiss) {
+	border-radius: var(--f2-radius-xl) !important;
+	background: var(--f2-glass-heavy) !important;
+	backdrop-filter: blur(32px) saturate(145%) !important;
+	border: 1px solid var(--f2-border-strong) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+}
+
+/* Notification Toasts â€” Floating Capsules */
+.DesktopToastPopup,
+.DesktopToastPopup > div {
+	border-radius: var(--f2-radius-lg) !important;
+	background: var(--f2-glass-heavy) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+}
+
+/* Friends Chat Surface */
+.FriendsListChatSection.ChatRoomListContainerParent,
+.friendlistListContainer,
+.friendListHeaderContainer,
+.friendListHeaderContainer .titleBarContainer {
+	background: var(--f2-bg-canvas) !important;
+}
+
+/* ==========================================================================
+   IN-CLIENT EVENT / ANNOUNCEMENT DETAIL MODAL (Library Game News Popups)
+   Mirrors News Hub Event Detail Modal so clicking news inside Library also
+   opens a warm obsidian & ember article view with zero slate-blue leaks.
+   ========================================================================== */
+.iPOPhGzC-a0- {
+	background-color: var(--f2-glass-heavy) !important;
+	background-image: none !important;
+	backdrop-filter: blur(22px) saturate(140%) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.ZGGCLp-BDTo- ._72FICgCQSdY-,
+.ZGGCLp-BDTo- ._2XopQbI8Bi8- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.ZGGCLp-BDTo- ._2XopQbI8Bi8-:hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.vO1QeI3w9Dk-,
+._4OTq0--XlTY-,
+._7rq2r-AuB6A-,
+.bSRjbpQs554- {
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-xl) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+}
+
+.TlGGn2-aFiY-,
+.QHtC9T0nSOI- {
+	background-color: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+}
+
+.TlGGn2-aFiY-:hover,
+.QHtC9T0nSOI-:hover {
+	background-color: var(--f2-bg-hover) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.W178nE7W-R0- .fY9hFy-ZiKw- .KwOhtU9RR3w-,
+.aFhUTUuEGZ4- a:not(.LinkButton, .WidgetTag),
+.WbZZkptWLHg- a,
+.BCyPVJOGhgM-,
+.N7OtL5zwQl8- a,
+._7iMZXddr1CI- {
+	color: var(--f2-accent) !important;
+}
+
+.tSbTvpNvWOQ-,
+.FCDwJOWV1GM- {
+	background: var(--f2-bg-canvas) !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+

@@ -1,0 +1,12 @@
+﻿/* Option: Use styled Steam Shelves instead of Cinder Home */
+#f2-studio-home {
+	display: none !important;
+}
+
+._1J21tLst5SEhBPkVRT53UV,
+.DGRkX_HYUzbFaqRysWQVi,
+.LibraryHome {
+	opacity: 1 !important;
+	pointer-events: auto !important;
+}
+

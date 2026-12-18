@@ -1,0 +1,11 @@
+﻿/* Option: Declutter Steam Store & Community Chrome (Native Boutique Feel) */
+#global_header,
+#footer,
+#footer_spacer,
+.broadcast_embed_top_ctn_trgt,
+.home_page_gutter,
+.home_leftcol_gutter,
+#store_header .supernav_container {
+	display: none !important;
+}
+

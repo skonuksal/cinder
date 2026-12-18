@@ -1,0 +1,1039 @@
+﻿/* ==========================================================================
+   CINDER â€” NEWS HUB (2026 LIVE REACT BUNDLES + STRUCTURAL FALLBACKS),
+   CART, WISHLIST, SEARCH, DISCOVERY QUEUE, SALE HUBS & STORE APP PAGE
+   Zero navy (#0f1924 / #19232f), cyan-blue (#07bfff / #1a9fff),
+   maroon (#483032 / #ec297b), or lime-green (#a4d007 / #75b022) leaks
+   ========================================================================== */
+
+/* ==========================================================================
+   1. NEWS HUB ROOT CANVAS & DAY SECTIONS (chunk~106d72159f.css)
+   ========================================================================== */
+html body.events_hub,
+html body.events_hub.v6 {
+	background-color: var(--f2-bg-canvas) !important;
+	background-image: radial-gradient(
+		ellipse 85% 420px at 50% 0%,
+		rgba(var(--f2-accent-rgb), 0.14) 0%,
+		transparent 72%
+	) !important;
+	background-attachment: fixed !important;
+	font-family: var(--f2-font-body) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+/* Main News Hub Grid, Feed Column & Day Group Backgrounds (was #0f1924 / #0c141d) */
+.QiZCPwhEAvE-,
+.QiZCPwhEAvE- .yDJ1-6CIoOA-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .xE9Dp6pmE08-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .xE9Dp6pmE08-.SqY7DmeCIqo-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .DhR43YJ9-wc- {
+	background: transparent !important;
+	background-color: transparent !important;
+}
+
+/* Sticky Day Header Bar */
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw- {
+	background: var(--f2-glass-heavy) !important;
+	backdrop-filter: blur(18px) saturate(135%) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw- .AWm6RNWZdM4- {
+	color: var(--f2-text-primary) !important;
+	font-family: var(--f2-font-sans) !important;
+}
+
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw- .Vi2EIPmgpxw- {
+	border-top-color: var(--f2-border-subtle) !important;
+}
+
+/* Upcoming / Featured Section Backdrop & Counter Pills */
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .TE8-IBbD3VQ- ._0az7EQ9Oqik- {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw- .QgcGWkkF5Is-:hover,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- ._1-we0jg7skM-:hover,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .kBqESD5qsDg-:hover,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- ._1-we0jg7skM-.j0zYlXH6S-E-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .kBqESD5qsDg-.j0zYlXH6S-E- {
+	background-color: var(--f2-bg-elevated) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .gPGNIeRVWCQ-.MaaVjvZivZw- .QgcGWkkF5Is- .RdMlBc0C1Rk-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- ._1-we0jg7skM- .RdMlBc0C1Rk-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .kBqESD5qsDg- .RdMlBc0C1Rk- {
+	background-color: var(--f2-accent-soft) !important;
+	color: var(--f2-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+/* ==========================================================================
+   2. NEWS HUB LEFT SIDEBAR & CATEGORY FILTERS (was navy #19232f & cyan #07bfff)
+   ========================================================================== */
+._1-sUXu7fTvU- {
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-right: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+._1-sUXu7fTvU- ._1JOM9TMmvIE- .S1RrUvN-5Ow-,
+._1-sUXu7fTvU- ._1JOM9TMmvIE- .CJP1VU5BCsw-,
+._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-,
+._3h8e6e0K-2Q- ._1l9EsBTVpJQ- {
+	background-color: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	color: var(--f2-text-secondary) !important;
+}
+
+._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg-:hover,
+._3h8e6e0K-2Q- ._1l9EsBTVpJQ-:hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-border-default) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+._1-sUXu7fTvU- ._1JOM9TMmvIE- .aNHqqAqPfAg- .oLxn7HICsb0- {
+	background-color: rgba(255, 255, 255, 0.08) !important;
+	color: var(--f2-text-primary) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+._1-sUXu7fTvU- ._1JOM9TMmvIE- ._-9nTGPXLPQk- a:hover svg {
+	fill: var(--f2-accent) !important;
+}
+
+._1-sUXu7fTvU- ._1JOM9TMmvIE- ._9heTzVgNGBI-,
+.PsNUSZrnhwo- {
+	border-top-color: var(--f2-border-subtle) !important;
+	color: var(--f2-text-muted) !important;
+}
+
+.NacinvTIzSA- {
+	background: var(--f2-border-subtle) !important;
+}
+
+/* Sidebar Filter Rows (News, Events, Updates, Releases, Sales...) */
+.FR7ZKI-8vps- ._0sA1Zp8H8XE- {
+	background: rgba(255, 255, 255, 0.03) !important;
+	background-image: none !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--f2-radius-sm) !important;
+	margin-bottom: 4px !important;
+	transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+
+.FR7ZKI-8vps- ._0sA1Zp8H8XE-:hover {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+/* Active Sidebar Category (was bright cyan #07bfff) */
+.FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA- {
+	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-inline-end: 3px solid var(--f2-accent) !important;
+}
+
+.FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA- ._9SxOFYZ-a9I-,
+.FR7ZKI-8vps- ._0sA1Zp8H8XE-.-lh-rCi0CMA- .LURVMdGd1ko- {
+	color: var(--f2-accent) !important;
+}
+
+.FR7ZKI-8vps- ._0sA1Zp8H8XE- .rtSzZU-QRcY- {
+	background-color: var(--f2-bg-hover) !important;
+	color: var(--f2-text-primary) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+/* Floating / Compact News Headers & Mobile Tabs */
+._63S-hd0G758-,
+.hZ0IRZS-U9c-,
+.hZ0IRZS-U9c- .nUSnEoVXKTE-,
+.-f7tZTEw688- {
+	background-color: var(--f2-glass-heavy) !important;
+	background-image: none !important;
+	backdrop-filter: blur(20px) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.hZ0IRZS-U9c- .Xu2D-jOAvXU- .FfLcl-LcD3M-.OH3M5fhybLw- {
+	color: var(--f2-accent) !important;
+	border-bottom-color: var(--f2-accent) !important;
+}
+
+.hZ0IRZS-U9c- .F-oQOYMXtaY- path {
+	fill: var(--f2-accent) !important;
+}
+
+/* ==========================================================================
+   3. NEWS FEED CARDS, FEATURED CARDS, BADGES & BANNERS
+   ========================================================================== */
+
+/* Standard News Feed Card */
+.JTFHmASEfjQ- .bOEXfqM27eQ- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top) !important;
+	transition: background 0.16s ease, border-color 0.16s ease, transform 0.18s var(--f2-ease-spring), box-shadow 0.18s ease !important;
+}
+
+.JTFHmASEfjQ- .bOEXfqM27eQ-:hover,
+.JTFHmASEfjQ-.cJRhUD4vyks-:not(.k1akHy9HHzA-):not(.LnEJdWlC4Ss-):not(.MVfZPnoopw0-) .bOEXfqM27eQ-:hover {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent-border) !important;
+	box-shadow: var(--f2-shadow-md) !important;
+	transform: translateY(-2px) !important;
+}
+
+/* Featured / Spotlight News Card (was olive-tan #5e594a -> #3e3932) */
+.JTFHmASEfjQ-.LnEJdWlC4Ss- .bOEXfqM27eQ- {
+	background: linear-gradient(
+		135deg,
+		rgba(var(--f2-accent-rgb), 0.16) 0%,
+		var(--f2-bg-surface) 60%
+	) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+}
+
+.JTFHmASEfjQ-.cJRhUD4vyks-.LnEJdWlC4Ss- .bOEXfqM27eQ-:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(var(--f2-accent-rgb), 0.24) 0%,
+		var(--f2-bg-elevated) 65%
+	) !important;
+}
+
+/* Card Media & Text Polish */
+.JTFHmASEfjQ-.k1akHy9HHzA- .bOEXfqM27eQ- .o-fQFsyOEMY- .lSYF-snjG-M- .fzWS9zjHBQA-,
+.JTFHmASEfjQ- .bOEXfqM27eQ- .o-fQFsyOEMY- .lSYF-snjG-M- ._1ZYmIx0m7bo-,
+._6IHSOcZWQTI-.k1akHy9HHzA-.JTFHmASEfjQ- .bOEXfqM27eQ- .lSYF-snjG-M- {
+	background-color: var(--f2-bg-elevated) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.JTFHmASEfjQ- .bOEXfqM27eQ- .OHAAoz1G1I4-,
+.JTFHmASEfjQ- .bOEXfqM27eQ- .hG0eaq6y-C8- {
+	color: var(--f2-text-secondary) !important;
+}
+
+.JTFHmASEfjQ- .bOEXfqM27eQ- .SlFMYJwWSU4- {
+	color: var(--f2-text-primary) !important;
+	font-family: var(--f2-font-sans) !important;
+}
+
+.JTFHmASEfjQ- .bOEXfqM27eQ- ._9lDmRzgjqs4-,
+.JTFHmASEfjQ- .bOEXfqM27eQ- .O79JneSzM9g- {
+	color: var(--f2-text-secondary) !important;
+}
+
+/* News Card Accent Tags & Live Badges (was #a4d007 lime & #07bfff cyan) */
+.JTFHmASEfjQ- .oKFVegN0DBM- {
+	color: var(--f2-accent) !important;
+	background: rgba(var(--f2-accent-rgb), 0.14) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.JTFHmASEfjQ- .b6-KxfcdLaA- {
+	background-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.JTFHmASEfjQ- .fTNya0ypDaA-,
+.JTFHmASEfjQ- .EQ3XQ1YOQmQ-,
+.JTFHmASEfjQ- .ohvlfUuwWIg-.ZN1vuColBC4-,
+.JTFHmASEfjQ- .ohvlfUuwWIg-.KdEmVjNtWfQ-,
+.QiZCPwhEAvE- .hqPTI05KkUw- .UEdZYCw7i6A- .LHY-DVXQrgU- {
+	color: var(--f2-accent) !important;
+}
+
+.JTFHmASEfjQ- .Ba6BoHg0H10- svg.bzgJpyO0RQM- {
+	fill: var(--f2-accent) !important;
+}
+
+.Zlty4OIYdk8-.cJRhUD4vyks-:hover {
+	background: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+/* Giant Cyan-to-Blue News Banner (was linear-gradient(90deg, #10a2d7, #2b74fe)) */
+.-CiPbviVzto- {
+	background: linear-gradient(
+		120deg,
+		rgba(var(--f2-accent-rgb), 0.28) 0%,
+		var(--f2-bg-surface) 68%
+	) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.-CiPbviVzto-.ZyWFq6-rPTk- {
+	background: var(--f2-bg-surface) !important;
+	border-top: 1px solid var(--f2-border-subtle) !important;
+}
+
+.-CiPbviVzto- .odhWkLdRWAY- .PJz5mrc1q-s-,
+.H2LduFgD09Y- ._9jfrvS3-ySA-,
+.FyvPogThu-8- .QSC5IqjmQXQ- {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	box-shadow: 0 4px 16px rgba(var(--f2-accent-rgb), 0.28) !important;
+}
+
+.-CiPbviVzto- .odhWkLdRWAY- .PJz5mrc1q-s-:hover,
+.H2LduFgD09Y- ._9jfrvS3-ySA-:hover,
+.FyvPogThu-8- .QSC5IqjmQXQ-:hover {
+	background: var(--f2-accent-hover) !important;
+	background-image: none !important;
+}
+
+/* Suggested Curators Strip (was maroon #483032 + hot pink #ec297b border!) */
+.SWQ4gmR-Kcs- {
+	background: var(--f2-bg-surface) !important;
+	background-image: linear-gradient(
+		115deg,
+		rgba(var(--f2-accent-rgb), 0.14) 0%,
+		var(--f2-bg-surface) 60%
+	) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.izaCQUJJRYU- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.Auch081N4Vk-,
+._3IhI4vEjnlA- .Ik8p1HIXTW0- .RG84muU5ZUQ- {
+	background-color: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.Auch081N4Vk-:hover {
+	background-color: var(--f2-bg-hover) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+._3IhI4vEjnlA- .Ik8p1HIXTW0- .RG84muU5ZUQ-.Followed {
+	background-color: var(--f2-accent) !important;
+	border-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+/* Single-Game / Featured News Hub Top Header & Info Banners */
+._7wtqpIaQJlI-,
+._7wtqpIaQJlI-.lxqRwnfggNE- {
+	background: var(--f2-bg-surface) !important;
+	background-image: radial-gradient(
+		80% 60% at 20% 20%,
+		rgba(var(--f2-accent-rgb), 0.14) 0%,
+		var(--f2-bg-surface) 100%
+	) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+._7wtqpIaQJlI-.lxqRwnfggNE- .Evh8j7It0bw- .oD7LStihTaw- {
+	color: var(--f2-accent) !important;
+}
+
+._4O47-h0zJ1s- {
+	background: var(--f2-bg-surface) !important;
+	background-image: linear-gradient(
+		115deg,
+		rgba(var(--f2-accent-rgb), 0.2) 0%,
+		var(--f2-bg-surface) 70%
+	) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.u4e7qyvvG4Q- {
+	background: var(--f2-bg-surface) !important;
+	background-image: radial-gradient(
+		at 100% 0%,
+		rgba(var(--f2-accent-rgb), 0.22) 20%,
+		var(--f2-bg-surface) 80%
+	) !important;
+	color: var(--f2-accent) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Opened News Article Modal / Event Detail Cards & Autocomplete
+   Covers chunk~ba5a40c901.css + chunk~3a19a61cd4.css + chunk~7e3e341a02.css */
+body.v6.partner_events,
+.FCDwJOWV1GM- {
+	background: var(--f2-bg-canvas) !important;
+	background-color: var(--f2-bg-canvas) !important;
+}
+
+/* Sticky Event Modal Header Bar (App Title + Follow + Links v â€” was #3d424c slate-blue) */
+.iPOPhGzC-a0- {
+	background-color: var(--f2-glass-heavy) !important;
+	background-image: none !important;
+	backdrop-filter: blur(22px) saturate(140%) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.ZGGCLp-BDTo- ._72FICgCQSdY-,
+.ZGGCLp-BDTo- ._2XopQbI8Bi8- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.ZGGCLp-BDTo- ._2XopQbI8Bi8-:hover {
+	background: var(--f2-bg-hover) !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.ZGGCLp-BDTo- ._5H7AM3ktKFA- {
+	color: var(--f2-text-primary) !important;
+}
+
+/* Main Opened Article Card & Full-Page Partner Event Card (was #25282e / #42454c slate gradient) */
+.vO1QeI3w9Dk-,
+._4OTq0--XlTY-,
+._7rq2r-AuB6A-,
+.bSRjbpQs554-,
+.iWO-8zu8RAA-,
+._3IPvWkyhZzM- .iWO-8zu8RAA- {
+	background-color: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-xl) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+}
+
+.b5t8fHKcG3c- {
+	background-color: var(--f2-bg-void) !important;
+}
+
+.zMH1K8bigkM- .bD0kY0dKy3k- {
+	background: transparent !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+/* Right-Edge Floating Close (X) & Prev/Next Scroll Buttons (was #44444b / #63636d) */
+.TlGGn2-aFiY-,
+.QHtC9T0nSOI- {
+	background-color: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	box-shadow: var(--f2-shadow-md) !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.TlGGn2-aFiY-:hover,
+.QHtC9T0nSOI-:hover {
+	background-color: var(--f2-bg-hover) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.QHtC9T0nSOI- {
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+/* Article "NEWS" Badge, Body Typography & Cyan BBCode Links (was #289cff / #80bcd2 / #a4d5ff / #aad8ec) */
+.W178nE7W-R0- .fY9hFy-ZiKw- .KwOhtU9RR3w-,
+.xKMeNFV4-6I-,
+.QivD6fzvu-Q- {
+	color: var(--f2-accent) !important;
+}
+
+.W178nE7W-R0- .fY9hFy-ZiKw-,
+.zMH1K8bigkM- .qpxV4nQHXMc-,
+.pWmENeJ0-44- span._9CQfpCiPrSo-,
+.FyNXXMXFmw0- span._9CQfpCiPrSo-,
+.wTXCXrhlyX8- {
+	color: var(--f2-text-muted) !important;
+}
+
+.aFhUTUuEGZ4-,
+.WbZZkptWLHg- {
+	color: var(--f2-text-primary) !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+.aFhUTUuEGZ4- a:not(.LinkButton, .WidgetTag),
+.WbZZkptWLHg- a,
+.BCyPVJOGhgM-,
+.N7OtL5zwQl8- a,
+a.N7OtL5zwQl8- a,
+._7iMZXddr1CI-,
+.Fnuar37s9I8- p a,
+.Fnuar37s9I8- p a.Link {
+	color: var(--f2-accent) !important;
+	border-bottom-color: var(--f2-accent-border) !important;
+	text-decoration-color: var(--f2-accent-border) !important;
+}
+
+.aFhUTUuEGZ4- a:not(.LinkButton, .WidgetTag):hover,
+.WbZZkptWLHg- a:hover,
+.BCyPVJOGhgM-:hover,
+.N7OtL5zwQl8- a:hover,
+._7iMZXddr1CI-:hover {
+	color: var(--f2-accent-hover) !important;
+}
+
+.FCDwJOWV1GM-.uR5zrKwIOAc- .aFhUTUuEGZ4- b,
+.FCDwJOWV1GM-._5oZB3h6JfHg- .aFhUTUuEGZ4- b,
+.FCDwJOWV1GM-.AAhK60avPgk- .aFhUTUuEGZ4- b,
+.FCDwJOWV1GM-.SoEMCFdl1cw- .aFhUTUuEGZ4- b {
+	color: var(--f2-text-primary) !important;
+}
+
+/* BBCode Buttons, Quotes, Link Preview Cards & Modal Dropdowns */
+a.oNRva9jZn5I-,
+.iMj27DR-pkY- .LinkButton {
+	background-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+a.oNRva9jZn5I-:hover,
+.iMj27DR-pkY- .LinkButton:hover {
+	background-color: var(--f2-accent-hover) !important;
+}
+
+._1fCwA2q2sU4-,
+.-zMHRhhepPU-,
+.m6bojdeQzBM- {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+.tSbTvpNvWOQ-,
+.aFhUTUuEGZ4- .ZQXIRkUStXw-,
+.n2sadsNGDXk- .ZQXIRkUStXw-,
+.W-arcmNojEY-,
+.EyMKPWanyLw-,
+.W178nE7W-R0-.EL3MaVqCn0g- {
+	background: var(--f2-bg-canvas) !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+.Kd1BYtvJHJU-,
+.lcuTEjXO8Io-,
+.PIibQBztc3I-,
+.Ct9yU89TArw-,
+.YhWjKAr35yQ-,
+.mQfwtw56WrA-,
+.mQfwtw56WrA- .S1RYAnxBfII-,
+.W-F7GLCqlcg-,
+.R5xCQ-5jSoc-,
+._4q--1VsTk5U- {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+.N7OtL5zwQl8-,
+a.N7OtL5zwQl8- {
+	background: transparent !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.N7OtL5zwQl8-:not(.jtgpkfFhOJ8-):hover,
+a.N7OtL5zwQl8-:not(.jtgpkfFhOJ8-):hover {
+	background: var(--f2-bg-hover) !important;
+}
+
+/* Modal Votes, Awards & Discussion Icons (was #399aec / #225dce blue) */
+.LQdMT5i8LTs-.Rudc0MPiyKA-,
+.LQdMT5i8LTs-.Es2eMo59RY8-:hover,
+._8D33ZtA7ymg- .LQdMT5i8LTs- {
+	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+.LQdMT5i8LTs-.Es2eMo59RY8- svg,
+.OobKWZLrT2Q-,
+.zoD9wRMnlzg-,
+.zoD9wRMnlzg- > svg,
+.kg-spn-7ESc- {
+	color: var(--f2-accent) !important;
+	fill: var(--f2-accent) !important;
+}
+
+.wErgDaiILYk- {
+	background-color: var(--f2-accent) !important;
+}
+
+._2XvsAfXG3pE- {
+	color: var(--f2-accent) !important;
+}
+
+._2XvsAfXG3pE- .NXUU0ns18S4- {
+	background: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+/* News Hub Sidebar Search Input & Selects */
+.jK8waRS-tIk-:not(.hOK80zAZiA0-) input,
+.jK8waRS-tIk-:not(.hOK80zAZiA0-) textarea,
+.jK8waRS-tIk- select,
+._1-sUXu7fTvU- input[type="text"],
+._1-sUXu7fTvU- input[type="search"] {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	padding: 7px 14px !important;
+}
+
+.jK8waRS-tIk-:not(.hOK80zAZiA0-) input:focus,
+._1-sUXu7fTvU- input:focus {
+	border-color: var(--f2-accent-border) !important;
+	box-shadow: 0 0 0 2px rgba(var(--f2-accent-rgb), 0.16) !important;
+}
+
+/* Embedded Store Game Capsules Inside News Articles (chunk~7e3e341a02.css) */
+._8j-XyEfRwfE- > span,
+.OClIuwfiMKQ- .rfhpla0PGMA-,
+.v3-ZYegwJ04-,
+.wvEYeGaFmt0-,
+.PFP2RDjCi0w- .mVkwv5PYwMg-,
+.fNtXEMzHz58-.jrHvWWIOlw4-,
+.ZLlm68-AqhM- .eNdjZ1XB-fk-,
+.N86EuolnWHc- .RIck6AI1vX8- ._8Wp5WbqAbJA- .-Rv33oXsbT0- .fNtXEMzHz58-,
+.N86EuolnWHc- .RIck6AI1vX8- ._8Wp5WbqAbJA- .-Rv33oXsbT0- .FOKKfGVYUDk- {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.v3-ZYegwJ04-:hover,
+.wvEYeGaFmt0-:hover,
+.OClIuwfiMKQ- .rfhpla0PGMA-:hover {
+	background: var(--f2-accent-hover) !important;
+	background-image: none !important;
+}
+
+.dR7N9Ozyb6k- > span {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.ZLlm68-AqhM-.UFAsjplGzxc-.UFAsjplGzxc-,
+._0NV574ls55I-,
+.uN9-XHR7odQ-,
+.-JC2DTwjTLY-,
+.gBGbg1Aq4kE-,
+.CAlqxCfPEko- > div,
+.hH8fUDD712k- > div,
+.bevr-bUWbuk- .yedrb7j8BiU-,
+.cwU-YKIjBO4-,
+.UlZXEOyFPCE-,
+._8xhMURZRDBY- {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+.KoUJweWUwjY-,
+.r3PgsXSGPho-,
+._4Yd3mIRgLjQ-:hover,
+.LCYi5cxHqgI-.ZuMhm9DQqbw-,
+.LCYi5cxHqgI-.eASrfjoxe3o- {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+.UFAsjplGzxc-.UFAsjplGzxc- .kjiBcsaqA8o- {
+	background-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+.Fnuar37s9I8- .T2iU2AqrPNk- .W4Cf-yWZmwE-,
+.Fnuar37s9I8- .Klp-wIxHGMI- .W4Cf-yWZmwE-,
+.Fnuar37s9I8- .T2iU2AqrPNk- .W4Cf-yWZmwE-.YR97JENDzFc-,
+.Fnuar37s9I8- .Klp-wIxHGMI- .W4Cf-yWZmwE-.YR97JENDzFc- {
+	background: linear-gradient(
+		120deg,
+		rgba(var(--f2-accent-rgb), 0.26) 0%,
+		var(--f2-bg-surface) 70%
+	) !important;
+	border-top: 2px solid var(--f2-accent) !important;
+	border-radius: var(--f2-radius-lg) var(--f2-radius-lg) 0 0 !important;
+}
+
+.Fnuar37s9I8- .T2iU2AqrPNk- .cBczMPbKVNc-,
+.Fnuar37s9I8- .Klp-wIxHGMI- .cBczMPbKVNc-,
+.TGoEUZkVmh8-,
+.TGoEUZkVmh8-.FKdc-Mq4TFQ-,
+.-oxUWD3WDIQ- .c6s9RMZoaT8- .cBczMPbKVNc- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-color: var(--f2-border-subtle) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.iuIgrMy9qS8- {
+	border-bottom-color: var(--f2-accent) !important;
+}
+
+.FbgaJtmN2Oo- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+.FbgaJtmN2Oo-::after {
+	border-bottom-color: var(--f2-bg-elevated) !important;
+}
+
+._4gJW-1D-qoo- .JjeIVeB00KI- {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+._4gJW-1D-qoo- .JjeIVeB00KI- .g-Xc-fP6jvg- {
+	border-bottom-color: var(--f2-border-subtle) !important;
+}
+
+._4gJW-1D-qoo- .JjeIVeB00KI- .g-Xc-fP6jvg-:hover {
+	background: var(--f2-bg-hover) !important;
+}
+
+/* News Hub Structural Fallbacks (future-proof against Valve hash changes) */
+[data-featuretarget="event-calendar"],
+[data-featuretarget="event-calendar"] > div,
+[data-featuretarget="event-calendar"] > div > .Panel,
+[data-featuretarget="event-calendar"] > div > .Panel > .Panel + .Panel {
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	border-bottom: none !important;
+}
+
+[data-featuretarget="event-calendar"] > div > .Panel > .Panel:first-child {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-right: 1px solid var(--f2-border-subtle) !important;
+}
+
+[data-featuretarget="event-calendar"] .Panel[style] a.Focusable[role="button"] > div:only-child {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	overflow: hidden !important;
+}
+
+[data-featuretarget="event-calendar"] .Panel[style] a.Focusable[role="button"]:hover > div:only-child {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+/* ==========================================================================
+   4. SHARED STORE & NEWS REACT CONTROLS (news-chunk.css / event-calendar.css)
+   Replaces Valve's blue gradients, toggles, pills, tabs, and popovers
+   ========================================================================== */
+.XLbP8xOkCYw- {
+	background: var(--f2-glass-heavy) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+}
+
+.Yb-8AFgzlLQ- .MJuLsnGKMuY- .YEIG5t1R8UY- {
+	background: linear-gradient(270deg, rgba(17, 17, 18, 0.56) 37%, var(--f2-bg-surface) 82%) !important;
+}
+
+.Yb-8AFgzlLQ-:hover .MJuLsnGKMuY- .YEIG5t1R8UY- {
+	background: linear-gradient(270deg, rgba(23, 23, 25, 0.6) 37%, var(--f2-bg-elevated) 82%) !important;
+}
+
+.Yb-8AFgzlLQ- .vaMjSHdU4fo- ._7LZ74DkC-IQ-,
+.V4SIMq1vkds-.BkhxqlF-0s8- .a-U-GT11cxQ-,
+.NKayr3t9P6Q- .ow46A2R3ru4- .fHaybiqsJ6M-,
+a._2U8ldyeSqVI-.uS6XjTP-SEk-,
+button._2U8ldyeSqVI-.uS6XjTP-SEk-,
+a._2U8ldyeSqVI-.NEUWLuwsNfc-,
+button._2U8ldyeSqVI-.NEUWLuwsNfc-,
+.A42lZ-U1dhI-,
+.-f6--J8iYK8-,
+.S0TPsOpik3c-,
+.rmgCh57vTjU-,
+.BxLuFJsRaUQ-.VE8INnFzaCw-,
+.BxLuFJsRaUQ-._3ZYr-Efwvg8- {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+
+.V4SIMq1vkds-.BkhxqlF-0s8- .a-U-GT11cxQ-:hover {
+	background: var(--f2-accent-hover) !important;
+	background-image: none !important;
+}
+
+a._2U8ldyeSqVI- .RVEYrzm4mGo- .y9M1Pq24Trk- .vph-SVDaiKo-,
+button._2U8ldyeSqVI- .RVEYrzm4mGo- .y9M1Pq24Trk- .vph-SVDaiKo-,
+.FahnD6ZWvck-,
+.FahnD6ZWvck-::after,
+.contextMenuCheckMark,
+.mF7P-GaWW84-::before,
+._8QUbXerP35s-.Bn3jk5M5rr0-,
+.throbber > div {
+	background: var(--f2-accent) !important;
+	background-color: var(--f2-accent) !important;
+}
+
+._9xUJS3bqcGc- .cd1NGh6oIOo- .G2kxyJoDZqw-,
+.jPVI0mk1nqU- .Ypr-OC7lYjM- {
+	color: var(--f2-accent) !important;
+	background: var(--f2-accent-soft) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+._9xUJS3bqcGc- .cd1NGh6oIOo- .G2kxyJoDZqw-:hover {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+/* Segmented Tabs & Toggles (was bright cyan/blue gradients) */
+._6zj1EJeADnw-.mHUNUyJB78w-,
+._6zj1EJeADnw-.mHUNUyJB78w-:hover {
+	background: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	text-shadow: none !important;
+}
+
+.AZmUeQj5Llg- .TGphxcMOj6Q-.P4QYg6fp7VQ- {
+	background-color: var(--f2-accent-deep) !important;
+}
+
+.AZmUeQj5Llg- ._9dCz1-niBHE-._4C5QmCMW3EU- {
+	background-color: var(--f2-accent) !important;
+	background-image: none !important;
+}
+
+._2z011FprYp4-.KlMMMvJKCns-,
+._2z011FprYp4-:focus {
+	background: linear-gradient(90deg, rgba(var(--f2-accent-rgb), 0.24) 0%, transparent 100%) !important;
+	border-inline-start-color: var(--f2-accent) !important;
+}
+
+.bhfWNpXbH4Q- {
+	--left-track-color: var(--f2-accent) !important;
+}
+
+/* Dialog Primitives Inside WebKit Store / News */
+div.ModalPosition_TopBar {
+	background: linear-gradient(90deg, var(--f2-accent), var(--f2-accent-deep)) !important;
+}
+
+button.DialogButton.Primary,
+button.DialogButton.GreenPlay {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+button.DialogButton.Primary:hover,
+button.DialogButton.GreenPlay:hover {
+	background: var(--f2-accent-hover) !important;
+	background-image: none !important;
+}
+
+.DialogSlider_Value,
+.DialogProgressBar_Value,
+.DialogRoundCheckboxField_Control .DialogRoundCheckboxField_InnerCircle {
+	background: var(--f2-accent) !important;
+}
+
+/* Store / News Popovers, Navy Cards & Green Discount Blocks */
+.jYoDYbgCCU0-,
+.vQLqomCgKs4-,
+.QHiQcR8jG10-,
+.O2jUvAs3OiU-,
+.bqp0dOm3Wj8-,
+._33Sn02mkl7I-,
+.cHqcdcYARwo-,
+.nCkAuTRum5w-,
+.B9185RRSJkg-,
+.c3ZsONtZeOk- .uboNutS5k7k- .WFe7p-8r4T4- {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+.eRszG1u51Rs-._49ENuOhw3UU- {
+	background: var(--f2-accent-soft) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+}
+
+.zEr0qFYkPLI-,
+.kjiBcsaqA8o-,
+.NqZ9uMSo13A- {
+	background-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-xs) !important;
+}
+
+.qkhMGgZoiEA- > span {
+	background: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+/* ==========================================================================
+   5. DISCOVERY QUEUE, SALE HUBS, CART, WISHLIST & STORE SEARCH
+   ========================================================================== */
+:is([data-featuretarget="discovery-queue-home"], .DiscoveryQueueCSS) [role="button"] {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+	overflow: hidden !important;
+}
+
+:is([data-featuretarget="discovery-queue-home"], .DiscoveryQueueCSS) .WidgetHeaderCtn {
+	background-image: linear-gradient(77deg, rgba(var(--f2-accent-rgb), 0.34) 0%, var(--f2-bg-surface) 55%, transparent 100%) !important;
+}
+
+/* Store Front Page Blue Blurb Plates & Carousels */
+.info:not(.reason),
+.carousel_items,
+.home_discount_games_ctn,
+.OtherEvents_EventCtn,
+.recently_updated_desc,
+.creator_capsule_ctn {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border-radius: var(--f2-radius-md) !important;
+}
+
+/* Sale Hub React Blocks */
+[data-featuretarget="sale-display"] .SaleSectionCtn:is(.trailercarousel, .sale_item_browser) > .Panel {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+/* Store Search Page (/search/) */
+.searchbar {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.searchbar_left input.text,
+.search_filter_suggest,
+#additional_search_options input[type="text"],
+#additional_search_options input[type="number"] {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.search_result_row {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	margin-bottom: 6px !important;
+}
+
+.search_result_row:hover,
+.search_result_row.ds_collapse_flag:hover {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.searchtag.tag_dynamic {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+/* Cart (/cart/) & Wishlist (#StoreTemplate) */
+#StoreTemplate .Panel[role="button"],
+[data-rfd-draggable-id^="WishlistItem-"] > .Panel[role="button"] {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+#StoreTemplate section input[type="text"],
+#StoreTemplate section input.Focusable,
+#StoreTemplate [role="combobox"] {
+	background: var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+a[href*="checkout.steampowered.com/checkout"] {
+	background: var(--f2-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+/* ==========================================================================
+   6. STORE APP PAGE (Overrides legacy viewGame.css hardcoded blues/greys)
+   ========================================================================== */
+.customImageBackground .image {
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%) !important;
+}
+
+.game_area_purchase_game,
+.game_area_purchase_game_wrapper,
+.game_meta_data .block,
+.rightcol.game_meta_data .block,
+.user_reviews_filter_options,
+.review_box,
+.review_box.partial,
+.sysreq_contents,
+#game_area_description,
+.game_area_dlc_row {
+	background: var(--f2-bg-surface) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) !important;
+}
+
+.game_area_dlc_row:hover {
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+/* Kill legacy blue #2663a7 button in viewGame.css */
+.queue_btn_active,
+.btn_blue_steamui,
+.btn_blue_steamui > span {
+	background: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+

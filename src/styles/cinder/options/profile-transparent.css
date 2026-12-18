@@ -1,0 +1,7 @@
+/* Transparent Steam Profile Background Mode */
+.profile_page .profile_content,
+.profile_page .profile_header_bg,
+.profile_page .profile_header_bg_texture {
+	background-color: rgba(17, 17, 18, 0.72) !important;
+	backdrop-filter: blur(18px) !important;
+}

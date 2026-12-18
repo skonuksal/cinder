@@ -1,0 +1,79 @@
+﻿/* Option: Floating Bottom Dock (VisionOS / macOS centered pill) */
+._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
+	padding: 0 var(--f2-dock-gap) 76px var(--f2-dock-gap) !important;
+}
+
+#f2-dock {
+	left: 50% !important;
+	top: auto !important;
+	bottom: 12px !important;
+	width: auto !important;
+	height: 56px !important;
+	transform: translateX(-50%) !important;
+	flex-direction: row !important;
+	padding: 0 12px !important;
+	gap: 6px !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.f2-dock-section,
+#f2-dock-recents {
+	flex-direction: row !important;
+	width: auto !important;
+	padding: 0 !important;
+	gap: 5px !important;
+}
+
+.f2-dock-divider {
+	width: 1px !important;
+	height: 24px !important;
+	margin: 0 4px !important;
+}
+
+.f2-dock-btn {
+	width: 40px !important;
+	height: 40px !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.f2-dock-btn:hover {
+	transform: translateY(-3px) !important;
+}
+
+.f2-dock-btn.is-active::before {
+	left: 50% !important;
+	bottom: -7px !important;
+	top: auto !important;
+	transform: translateX(-50%) !important;
+	width: 18px !important;
+	height: 3px !important;
+	border-radius: 4px !important;
+}
+
+.f2-dock-btn::after,
+.f2-orb-btn::after {
+	left: 50% !important;
+	top: auto !important;
+	bottom: calc(100% + 12px) !important;
+	transform: translateX(-50%) translateY(4px) !important;
+}
+
+.f2-dock-btn:hover::after,
+.f2-orb-btn:hover::after {
+	transform: translateX(-50%) translateY(0) !important;
+}
+
+.f2-orb-btn {
+	width: 34px !important;
+	height: 34px !important;
+	border-radius: 50% !important;
+}
+
+.f2-orb-btn img {
+	border-radius: 50% !important;
+}
+
+.f2-orb-btn:hover {
+	transform: scale(1.14) translateY(-4px) !important;
+}
+

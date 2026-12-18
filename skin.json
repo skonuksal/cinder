@@ -1,0 +1,318 @@
+﻿{
+  "name": "Cinder",
+  "description": "A warm obsidian & ember interface for Steam: floating capsule dock with customizable pinned games, custom Home screen with hero spotlight and 14-day activity bar, Ctrl+K Command Palette, live download pill, dynamic game ambient glow, and full dark WebKit overhaul.",
+  "author": "skonuksal",
+  "version": "1.0.0",
+  "github": {
+    "owner": "skonuksal",
+    "repo_name": "cinder"
+  },
+  "header_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.jpg",
+  "splash_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.jpg",
+  "tags": [
+    "Dark",
+    "Minimal",
+    "Modern",
+    "Obsidian",
+    "Spatial"
+  ],
+  "Conditions": {
+    "Corners": {
+      "tab": "Appearance",
+      "default": "Rounded",
+      "description": "Corner radius across panels, cards, and modals",
+      "values": {
+        "Rounded": {},
+        "Crisp": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "src/styles/cinder/options/radius-crisp.css"
+          }
+        },
+        "Soft": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "src/styles/cinder/options/radius-ultra.css"
+          }
+        }
+      }
+    },
+    "Ambient Glow": {
+      "tab": "Appearance",
+      "default": "On",
+      "description": "Subtly tint the top atmospheric glow from the active game's artwork",
+      "values": {
+        "On": {},
+        "Off": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/ambient-off.css"
+          }
+        }
+      }
+    },
+    "Scrollbar Width": {
+      "tab": "Appearance",
+      "default": "4px",
+      "description": "Scrollbar thickness across windows",
+      "values": {
+        "2px": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "src/styles/cinder/options/scrollbar-2px.css"
+          }
+        },
+        "4px": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "src/styles/cinder/options/scrollbar-4px.css"
+          }
+        },
+        "6px": {
+          "TargetCss": {
+            "affects": [
+              ".*"
+            ],
+            "src": "src/styles/cinder/options/scrollbar-6px.css"
+          }
+        }
+      }
+    },
+    "Startup Page": {
+      "tab": "Layout",
+      "default": "Home",
+      "description": "Page opened automatically when Steam starts (also configurable via Ctrl+K)",
+      "values": {
+        "Home": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-home.css"
+          }
+        },
+        "Steam Default": {},
+        "Store": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-store.css"
+          }
+        },
+        "Last Played Game": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-lastgame.css"
+          }
+        },
+        "Collections": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-collections.css"
+          }
+        },
+        "Downloads": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-downloads.css"
+          }
+        },
+        "Community": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/start-community.css"
+          }
+        }
+      }
+    },
+    "Dock Position": {
+      "tab": "Layout",
+      "default": "Left",
+      "description": "Position of the floating navigation dock (also switchable via Ctrl+K)",
+      "values": {
+        "Left": {},
+        "Bottom": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/dock-bottom.css"
+          }
+        },
+        "Hidden": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/dock-minimal.css"
+          }
+        }
+      }
+    },
+    "Home Screen": {
+      "tab": "Layout",
+      "default": "Cinder",
+      "description": "Use Cinder's custom Home screen or styled default Steam shelves",
+      "values": {
+        "Cinder": {},
+        "Steam": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/home-classic.css"
+          }
+        }
+      }
+    },
+    "Game List Drawer": {
+      "tab": "Layout",
+      "default": "Show",
+      "description": "Show or hide the detached game list on game pages (always toggleable with Ctrl+B)",
+      "values": {
+        "Show": {},
+        "Hidden": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/gamelist-hidden.css"
+          }
+        }
+      }
+    },
+    "Clean Store": {
+      "tab": "Store & Privacy",
+      "default": "On",
+      "description": "Hide legacy Steam store headers, broadcasts, gutters, and footer noise",
+      "values": {
+        "On": {
+          "TargetCss": {
+            "affects": [
+              "https://store\\.steampowered\\.com/.*",
+              "https://steamcommunity\\.com/.*"
+            ],
+            "src": "src/styles/cinder/options/store-clean.css"
+          }
+        },
+        "Off": {}
+      }
+    },
+    "Hide Wallet Balance": {
+      "tab": "Store & Privacy",
+      "default": "Off",
+      "description": "Blur wallet balance in the top-right pill until hovered",
+      "values": {
+        "Off": {},
+        "Blur Until Hovered": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/wallet-blur.css"
+          }
+        }
+      }
+    },
+    "Profile Background": {
+      "tab": "Store & Privacy",
+      "default": "Default",
+      "description": "Appearance of Steam Community profile backgrounds",
+      "values": {
+        "Default": {},
+        "Transparent": {
+          "TargetCss": {
+            "affects": [
+              "https://steamcommunity\\.com/id/.*",
+              "https://steamcommunity\\.com/profiles/.*"
+            ],
+            "src": "src/styles/cinder/options/profile-transparent.css"
+          }
+        }
+      }
+    }
+  },
+  "Patches": [
+    {
+      "MatchRegexString": ".*",
+      "TargetCss": "src/styles/variables.css"
+    },
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "libraryroot.custom.css",
+      "TargetJs": "libraryroot.custom.js"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": "^Menu$|.*Root Menu$|Account Menu$|Notifications Menu$",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": "^Menu$|.*Root Menu$|Account Menu$|Notifications Menu$",
+      "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": ".*Supernav$",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^notificationtoasts_",
+      "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": "^SteamBrowser_Find$",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": "^OverlayBrowser_.*|^SP Overlay:.*|^GameOverview$|^GameNotes$",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
+      "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": ".FullModalOverlay",
+      "TargetCss": "libraryroot.custom.css"
+    },
+    {
+      "MatchRegexString": "^Sign in to Steam$",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": "^Sign in to Steam$",
+      "TargetCss": "src/styles/cinder/modals.css"
+    }
+  ],
+  "Steam-WebKit": "src/styles/cinder/webkit.css"
+}
