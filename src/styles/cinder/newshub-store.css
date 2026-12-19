@@ -1016,6 +1016,39 @@ a[href*="checkout.steampowered.com/checkout"] {
 	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%) !important;
 }
 
+/* Store App Glance Card (Right Header Image, Description, Reviews & Tags) */
+.glance_ctn,
+.widestore .glance_ctn {
+	padding: 14px !important;
+	box-sizing: border-box !important;
+	overflow: hidden !important;
+}
+
+.glance_ctn .game_header_image_full,
+.widestore .glance_ctn .game_header_image_full {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto !important;
+	display: block !important;
+}
+
+.glance_ctn .game_description_snippet,
+.widestore .glance_ctn .game_description_snippet {
+	font-family: var(--f2-font-body) !important;
+	font-size: 13.5px !important;
+	line-height: 1.5 !important;
+	color: var(--f2-text-primary) !important;
+	margin-top: 10px !important;
+	margin-bottom: 12px !important;
+	padding-inline-end: 0 !important;
+}
+
+/* Store App Page Media Carousel (rounded frames, clean obsidian gallery strip) */
+.gamehighlight_desktopcarousel video,
+.gamehighlight_desktopcarousel img {
+	border-radius: var(--f2-radius-sm) !important;
+}
+
 .game_area_purchase_game_wrapper {
 	background: transparent !important;
 	background-image: none !important;

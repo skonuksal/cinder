@@ -582,13 +582,37 @@ a.market_search_game_button_active {
 .community_home_header,
 .community_home_search_box,
 .community_home_app_shortcuts,
-.apphub_HomeHeader,
-.apphub_HomeHeaderContent {
+.apphub_HomeHeader {
 	background: var(--f2-bg-surface) !important;
 	background-image: none !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	border-radius: var(--f2-radius-lg) !important;
 	box-shadow: var(--f2-specular-top) !important;
+}
+
+.apphub_HomeHeader {
+	padding: 12px 18px !important;
+	margin-bottom: 12px !important;
+	box-sizing: border-box !important;
+}
+
+.apphub_HomeHeaderContent {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
+.apphub_HomeHeaderContent .apphub_AppName,
+#appHubAppName.apphub_AppName {
+	font-family: var(--f2-font-sans) !important;
+	font-weight: 650 !important;
+	letter-spacing: -0.02em !important;
+	color: var(--f2-text-primary) !important;
+	line-height: 1.25 !important;
+	padding-inline-start: 0 !important;
 }
 
 .community_home_shortcut_content,
