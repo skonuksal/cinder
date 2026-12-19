@@ -1,0 +1,23 @@
+name: Theme checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 checks/validate.py
+      - name: Install Playwright outside the theme
+        run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts playwright@1.62.1
+      - name: Run browser tests
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export CHROMIUM_BIN="$(command -v google-chrome)"
+          for test in checks/*smoke.cjs; do
+            node "$test"
+          done
