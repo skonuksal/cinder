@@ -3,7 +3,18 @@
    ========================================================================== */
 
 export const ICONS = {
-	emblem: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="m3 16 3-7 5-2 2-5 3 6 4 3 1 6-6 5-8-1Z"/><path fill="#201718" d="m7 16 5-2 3-4 2 4-2 4-5 1Z"/></svg>`,
+	emblem: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+		<circle cx="12" cy="12" r="12"/>
+		<g fill="#1b1013">
+			<path d="M9 13.2 12.2 8.6 16.1 12.6 11.6 16Z"/>
+			<circle cx="16" cy="8.5" r="4.7"/>
+			<circle cx="8.5" cy="16.2" r="3.5"/>
+			<circle cx="16" cy="8.5" r="3" fill="currentColor"/>
+			<circle cx="16" cy="8.5" r="2.25"/>
+			<circle cx="8.5" cy="16.2" r="2.65" fill="currentColor"/>
+			<path d="M0 10.6 9.2 14.5a1.85 1.85 0 1 1-1.4 3.4L0 14.6Z"/>
+		</g>
+	</svg>`,
 	plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>`,
 	pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
 	close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,

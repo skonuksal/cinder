@@ -1,7 +1,6 @@
-# Cinder 1.0.1-rc.8
+# Cinder development build
 
-A Windows Steam / Millennium release candidate. The package does not include
-a prior theme archive, a font, a bitmap texture, or the Steam logo.
+The current branch adds a red Steam menu icon and refreshed previews after the 1.0.1-rc.8 release candidate. The tagged archive still contains the original ember icon.
 
 **rc.8** preserves Steam navigation and support links in Clean Store, migrates local preferences once, and pauses background polling in hidden windows.
 

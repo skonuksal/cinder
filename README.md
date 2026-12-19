@@ -17,19 +17,16 @@
 
 ## Preview
 
-**1.0.1-rc.8 is a release candidate.** These screenshots show Cinder's actual
-stylesheet and interface code rendered in a browser with a sample library,
-featuring real Steam artwork for [Path of Exile 2](https://store.steampowered.com/app/2694490/),
-[Counter-Strike 2](https://store.steampowered.com/app/730/),
-[Dota 2](https://store.steampowered.com/app/570/) and other games.
-Account and playtime data are illustrative. These are not captures of a
-signed-in Windows Steam session.
+Click the red Steam icon in the upper left to open the native Steam menu.
+Use `Ctrl + K` to search your library or **Edit Dock Tabs** to rearrange shortcuts.
 
-![Cinder Home with Path of Exile 2 in Spotlight, Up Next and Steam game covers](./assets/previews/home.webp)
+![Cinder Home with the red Steam menu icon, Cyberpunk 2077 in Spotlight and a two-game Up Next queue](./assets/previews/home.webp)
 
 | Command Palette | Edit Dock Tabs |
 | --- | --- |
 | ![Warframe search in the Cinder Command Palette](./assets/previews/command.webp) | ![Reorder and show destinations in the Edit Dock Tabs dialog](./assets/previews/dock.webp) |
+
+These previews show the current theme running in Chromium with a sample Steam library and illustrative playtime data. The artwork comes from Steam, including [Cyberpunk 2077](https://store.steampowered.com/app/1091500/), [Counter-Strike 2](https://store.steampowered.com/app/730/) and [Warframe](https://store.steampowered.com/app/230410/).
 
 ## Design Language
 
@@ -56,7 +53,7 @@ Built around a calm, high-contrast warm obsidian surface ladder paired with a si
 - **Global Command Palette (`Ctrl + K`)**
   - Fuzzy-search your entire library (`Enter` to open, `Shift + Enter` to launch immediately), search the Steam Store, manage dock pins, change startup pages, or toggle layout modes from anywhere.
 - **Unified Top Bar & Live Download Pill**
-  - Forged ember Steam menu trigger, working client + browser `Back` / `Forward` / `Refresh` controls, live active download progress bar with speed indicator, and **Focus Mode** (`Ctrl + Shift + Z`).
+  - Red Steam menu button, working client + browser `Back` / `Forward` / `Refresh` controls, live active download progress bar with speed indicator, and **Focus Mode** (`Ctrl + Shift + Z`).
 - **Desktop & WebKit Styling**
   - Re-themes **Store**, **2026 SSR Community Market**, **Cart & Wishlist**, **News Hub & Event Detail Modals**, **Community Hubs**, **Collections**, **Downloads**, **Friends Chat**, **Settings**, and parts of the **In-Game Overlay**. Steam continues to own native actions and data.
 
@@ -115,6 +112,6 @@ Cinder targets the current Steam desktop client with Millennium. It includes ori
 
 ## License
 
-Cinder source and the original ember artwork in this package are provided under the [MIT License](./LICENSE). Cinder is unofficial and not affiliated with Valve. Game artwork appears only in the illustrative gallery and belongs to its respective owners. It is not bundled as standalone theme assets or covered by Cinder’s MIT license.
+Cinder source and the original ember artwork in this package are provided under the [MIT License](./LICENSE). Cinder is unofficial and not affiliated with Valve. Steam and the Steam logo are trademarks of Valve Corporation and are excluded from the MIT license. Game artwork appears only in the illustrative gallery and belongs to its respective owners. It is not bundled as standalone theme assets or covered by Cinder’s MIT license.
 
 See [release checks](./RELEASE.md) before tagging or distributing this candidate.
