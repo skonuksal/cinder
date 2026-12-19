@@ -320,33 +320,61 @@
 
 /* ==========================================================================
    GAME NAVIGATION LINKS BAR (Store Page, DLC, Community Hub, Guides, Support)
-   Replaces Steam's dull slate strip with crisp floating obsidian pill tabs
+   Replaces Steam's wide-spaced absolute strip & outer box with crisp tight pills
    ========================================================================== */
 .dK5e9X-GnA8- {
-	padding: 8px 28px 10px !important;
+	padding: 10px 28px 12px !important;
 	background: var(--f2-bg-canvas) !important;
 	border-bottom: 1px solid var(--f2-border-subtle) !important;
 	margin: 0 !important;
 }
 
-.dK5e9X-GnA8- > div {
+.dK5e9X-GnA8- > div,
+.dK5e9X-GnA8- .EbDIB4Z1fD4-,
+.dK5e9X-GnA8- .EbDIB4Z1fD4-.zWuReAvfrRg-,
+.dK5e9X-GnA8- .vUFJxjNDCIM-,
+.dK5e9X-GnA8- .VOsnySr5iHs- {
 	background: transparent !important;
+	background-color: transparent !important;
 	background-image: none !important;
 	border: none !important;
 	border-image: none !important;
+	border-radius: 0 !important;
 	box-shadow: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.dK5e9X-GnA8- ._7f4Zwi0wQiQ- {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	gap: 8px !important;
+	height: auto !important;
+	min-height: 0 !important;
+	width: 100% !important;
+}
+
+.dK5e9X-GnA8- .uvXRQ054wNo- {
+	position: static !important;
+	left: auto !important;
+	top: auto !important;
+	opacity: 1 !important;
+	pointer-events: auto !important;
+	z-index: auto !important;
+	padding: 0 !important;
 	margin: 0 !important;
 }
 
-.dK5e9X-GnA8- .vUFJxjNDCIM- {
-	padding: 2px 0 !important;
+.dK5e9X-GnA8- .bmNe8VVYDpk- {
+	display: none !important;
 }
 
 .BkYwzsc5k-w- ._3SZtknmYAk4- {
 	border-radius: var(--f2-radius-pill) !important;
-	padding: 3px 12px !important;
+	padding: 5px 14px !important;
 	line-height: 18px !important;
-	background: rgba(255, 255, 255, 0.04) !important;
+	background: var(--f2-bg-elevated) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	color: var(--f2-text-secondary) !important;
 	font-family: var(--f2-font-sans) !important;
