@@ -190,7 +190,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		<div class="f2-tb-left">
 			<button id="f2-brand-btn" type="button" title="Menu">
 				<span class="f2-emblem">${ICONS.emblem}</span>
-				<span>Cinder</span>
+				<span>Steam</span>
 			</button>
 			<div class="f2-tb-group">
 				<button id="f2-back-btn" class="f2-icon-btn" type="button" title="Back">${ICONS.back}</button>
@@ -512,7 +512,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 			<div class="f2-pin-body" id="f2-pin-body"></div>
 			<div class="f2-pin-foot">
 				<span>Click orb to open · Shift+Click to launch · Right-click to edit</span>
-				<span>Cinder</span>
+				<span>Steam</span>
 			</div>
 		</div>
 	`;

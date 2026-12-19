@@ -560,7 +560,7 @@ export function getCurrentRoute() {
 			return { nav: 'store', label: 'Store', appid: null };
 		}
 		if (pathname && !/^(?:\/)?(?:index\.html)?$/.test(pathname)) {
-			return { nav: 'other', label: 'CINDER', appid: null };
+			return { nav: 'other', label: 'STEAM', appid: null };
 		}
 	} catch (_) {}
 
@@ -574,7 +574,7 @@ export function getCurrentRoute() {
 	if (isElementActuallyVisible(document.querySelector(DOM.homePage))) {
 		return { nav: 'home', label: 'Home', appid: null };
 	}
-	return { nav: 'other', label: 'CINDER', appid: null };
+	return { nav: 'other', label: 'STEAM', appid: null };
 }
 
 export function formatHours(minutes) {

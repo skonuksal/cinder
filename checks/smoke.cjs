@@ -257,6 +257,7 @@ function darkNeutral([r,g,b]) {return r<50 && g<50 && b<50 && Math.abs(b-r)<12;}
 		assert(!(await page.locator('.AvYYV-KXj-0-').isVisible()));
 		await page.locator('#f2-studio-home').waitFor({state:'visible'});
 		assert(await page.locator('#f2-studio-home').isVisible());assert(await page.locator('#f2-dock').isVisible());
+		assert.equal((await page.locator('#f2-brand-btn span:last-child').textContent()).trim(), 'Steam');
 		await page.locator('#f2-brand-btn').click();
 		assert.equal(await page.evaluate(()=>window.menuClicks),1);
 		done.push('fallback, late DOM, native menu delegation, Home');

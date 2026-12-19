@@ -49,7 +49,7 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 					<span><kbd>Shift+Enter</kbd> Play</span>
 					<span><kbd>Alt+Enter</kbd> Up Next</span>
 				</div>
-				<span id="f2-cmdk-queue-status" role="status" aria-live="polite">Cinder</span>
+				<span id="f2-cmdk-queue-status" role="status" aria-live="polite">Steam</span>
 			</div>
 		</div>
 	`;
@@ -515,7 +515,7 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 		if (backdrop.classList.contains('is-open')) return;
 		returnFocus = document.activeElement;
 		input.value = '';
-		backdrop.querySelector('#f2-cmdk-queue-status').textContent = 'Cinder';
+		backdrop.querySelector('#f2-cmdk-queue-status').textContent = 'Steam';
 		renderList('');
 		backdrop.classList.add('is-open');
 		setBrowserVisibility(false);
