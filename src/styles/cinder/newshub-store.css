@@ -1001,14 +1001,30 @@ a[href*="checkout.steampowered.com/checkout"] {
 }
 
 /* ==========================================================================
-   6. STORE APP PAGE (Overrides legacy viewGame.css hardcoded blues/greys)
+   6. STORE APP PAGE & AUGMENTED STEAM INTEGRATION
+   Overrides legacy store blues/greys, double borders, and extension widgets
    ========================================================================== */
+:root:root {
+	--as-accent: var(--f2-accent) !important;
+	--as-success: var(--f2-status-online) !important;
+	--as-mid: var(--f2-status-warn) !important;
+	--as-error: var(--f2-status-danger) !important;
+	--summary-title-text-color: var(--f2-text-muted) !important;
+}
+
 .customImageBackground .image {
 	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%) !important;
 }
 
+.game_area_purchase_game_wrapper {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
 .game_area_purchase_game,
-.game_area_purchase_game_wrapper,
 .game_meta_data .block,
 .rightcol.game_meta_data .block,
 .user_reviews_filter_options,
@@ -1021,6 +1037,11 @@ a[href*="checkout.steampowered.com/checkout"] {
 	background-image: none !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	border-radius: var(--f2-radius-lg) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.game_area_purchase_game {
+	padding-bottom: 32px !important;
 }
 
 .game_area_dlc_row:hover {
@@ -1028,12 +1049,394 @@ a[href*="checkout.steampowered.com/checkout"] {
 	border-color: var(--f2-accent-border) !important;
 }
 
-/* Kill legacy blue #2663a7 button in viewGame.css */
+/* Prevent double-nested card borders inside right sidebar blocks */
+.rightcol.game_meta_data .block .block_content {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+/* Fuse sidebar headings (Current Players, Relevance, etc.) with their body card */
+.rightcol.game_meta_data .block.heading {
+	background: var(--f2-bg-surface) !important;
+	border-bottom: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-lg) var(--f2-radius-lg) 0 0 !important;
+	color: var(--f2-text-primary) !important;
+	font-weight: 600 !important;
+}
+
+.rightcol.game_meta_data .block.heading + .block {
+	border-top: none !important;
+	border-radius: 0 0 var(--f2-radius-lg) var(--f2-radius-lg) !important;
+	box-shadow: none !important;
+}
+
+/* Active queue & blue Steam buttons (single border, no double inner ring) */
+.btnv6_blue_hoverfade.queue_btn_active,
 .queue_btn_active,
-.btn_blue_steamui,
-.btn_blue_steamui > span {
+.btn_blue_steamui {
 	background: var(--f2-accent) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-accent) !important;
+	padding: 0 !important;
 	color: var(--f2-text-on-accent) !important;
 	border-radius: var(--f2-radius-pill) !important;
+}
+
+.btnv6_blue_hoverfade.queue_btn_active:hover,
+.queue_btn_active:hover,
+.btn_blue_steamui:hover {
+	background: var(--f2-accent-hover) !important;
+	border-color: var(--f2-accent-hover) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+
+.btnv6_blue_hoverfade.queue_btn_active > span,
+.queue_btn_active > span,
+.btn_blue_steamui > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: inherit !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
+/* Split dropdown button for Ignore / Wishlist arrow */
+#view_wishlist_btn.btnv6_blue_hoverfade,
+.queue_btn_ignore > .btnv6_blue_hoverfade {
+	border-start-end-radius: 0 !important;
+	border-end-end-radius: 0 !important;
+}
+
+.queue_btn_menu > .queue_menu_arrow {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-start-start-radius: 0 !important;
+	border-end-start-radius: 0 !important;
+	border-start-end-radius: var(--f2-radius-pill) !important;
+	border-end-end-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	padding: 0 8px 0 6px !important;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.queue_btn_menu > .queue_menu_arrow > span {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	color: inherit !important;
+}
+
+.queue_btn_menu:hover > .queue_menu_arrow,
+.queue_btn_menu > .queue_menu_arrow:hover {
+	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+	border-start-start-radius: 0 !important;
+	border-end-start-radius: 0 !important;
+	border-start-end-radius: var(--f2-radius-pill) !important;
+	border-end-end-radius: var(--f2-radius-pill) !important;
+}
+
+.queue_btn_menu > .queue_menu_arrow.queue_btn_active {
+	background: var(--f2-accent) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent) !important;
+	color: var(--f2-text-on-accent) !important;
+	border-start-start-radius: 0 !important;
+	border-end-start-radius: 0 !important;
+	border-start-end-radius: var(--f2-radius-pill) !important;
+	border-end-end-radius: var(--f2-radius-pill) !important;
+}
+
+.queue_menu_flyout,
+.queue_btn_menu:hover .queue_menu_flyout,
+.queue_menu_flyout:hover,
+.queue_menu_flyout.force_expand,
+[aria-expanded="true"] ~ .queue_menu_flyout {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	box-shadow: var(--f2-shadow-lg) !important;
+	color: var(--f2-text-primary) !important;
+	overflow: hidden !important;
+}
+
+.queue_menu_option:hover {
+	background: var(--f2-bg-hover) !important;
+}
+
+.queue_menu_option_label > .option_title {
+	color: var(--f2-text-primary) !important;
+}
+
+.queue_menu_option_label > .option_subtitle {
+	color: var(--f2-text-secondary) !important;
+}
+
+/* Steam Family Library notice & In-Library purchase badges */
+.game_purchase_area_owned_by_family {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	color: var(--f2-text-secondary) !important;
+}
+
+.package_in_library_flag,
+.package_in_library_flag.in_family_library,
+.package_in_library_flag.in_own_library {
+	background:
+		linear-gradient(0deg, rgba(var(--f2-accent-rgb), 0.16), rgba(var(--f2-accent-rgb), 0.16)),
+		var(--f2-bg-elevated) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	color: var(--f2-text-primary) !important;
+	height: auto !important;
+	line-height: 16px !important;
+	padding: 2px 10px !important;
+	top: -11px !important;
+	inset-inline-start: 14px !important;
+	z-index: 5 !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.03em !important;
+	box-shadow: var(--f2-shadow-sm) !important;
+}
+
+.game_purchase_discount_countdown {
+	color: var(--f2-accent) !important;
+}
+
+/* Purchase Action Capsule & Clean Non-Overlapping Discount Prices */
+.game_purchase_action_bg {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	height: auto !important;
+	min-height: 36px !important;
+	padding: 4px 5px !important;
+	background: var(--f2-bg-void) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-pill) !important;
+	box-shadow: var(--f2-shadow-sm) !important;
+	font-size: 13px !important;
+}
+
+.game_purchase_action_bg > * {
+	margin-inline-start: 0 !important;
+}
+
+.game_purchase_action_bg .discount_block.game_purchase_discount {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	height: auto !important;
+	background: transparent !important;
+}
+
+.game_purchase_action_bg .discount_pct,
+.game_purchase_discount .discount_pct {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 30px !important;
+	line-height: 1 !important;
+	padding: 0 11px !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.game_purchase_action_bg .bundle_base_discount,
+.game_purchase_discount .bundle_base_discount {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 30px !important;
+	line-height: 1 !important;
+	padding: 0 9px !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	background: var(--f2-accent-soft) !important;
+	border: 1px solid var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+
+.game_purchase_action_bg .discount_prices,
+.game_purchase_discount .discount_prices {
+	display: inline-flex !important;
+	flex-direction: column !important;
+	align-items: flex-end !important;
+	justify-content: center !important;
+	gap: 1px !important;
+	height: auto !important;
+	min-height: 30px !important;
+	padding: 0 6px 0 2px !important;
+	margin: 0 !important;
+	background: transparent !important;
+	position: static !important;
+}
+
+.game_purchase_action_bg .discount_original_price,
+.game_purchase_discount .discount_original_price {
+	position: relative !important;
+	inset: auto !important;
+	top: auto !important;
+	font-size: 11px !important;
+	line-height: 1.15 !important;
+	color: var(--f2-text-muted) !important;
+	margin: 0 !important;
+}
+
+.game_purchase_action_bg .discount_final_price,
+.game_purchase_discount .discount_final_price {
+	position: static !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.game_purchase_action_bg .game_purchase_price {
+	background: transparent !important;
+	color: var(--f2-text-primary) !important;
+	padding: 0 8px 0 10px !important;
+	height: auto !important;
+	line-height: 1.2 !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+
+/* Native Steam Sidebar Linkbars & Augmented Steam External Links */
+.block a.linkbar,
+.block div.linkbar,
+.rightcol.game_meta_data .block.underlined_links:not(.game_details) .block_content_inner > a,
+a.steamdb_ico,
+a.itad_ico {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	color: var(--f2-text-primary) !important;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.block a.linkbar {
+	padding: 6px 12px !important;
+	margin-bottom: 5px !important;
+}
+
+.rightcol.game_meta_data .block.underlined_links:not(.game_details) .block_content_inner > a {
+	padding: 3px 14px !important;
+}
+
+.block a.linkbar:hover,
+.rightcol.game_meta_data .block.underlined_links:not(.game_details) .block_content_inner > a:hover,
+a.steamdb_ico:hover,
+a.itad_ico:hover {
+	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
+	border-color: var(--f2-accent-border) !important;
+	color: var(--f2-accent) !important;
+}
+
+.rightcol.game_meta_data .block.underlined_links .block_content_inner > a.steamdb_ico:hover > i,
+.rightcol.game_meta_data .block.underlined_links .block_content_inner > a.itad_ico:hover > i,
+a.steamdb_ico:hover > i,
+a.itad_ico:hover > i {
+	filter: brightness(0) invert(1) !important;
+}
+
+/* Augmented Steam Regional Pricing Box */
+.as_regional_prices .regional,
+.regional.always,
+.regional.onmouse {
+	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	padding: 8px 12px !important;
+	color: var(--f2-text-primary) !important;
+	box-shadow: var(--f2-shadow-sm) !important;
+}
+
+.as_regional_prices .regional.always {
+	margin-top: 8px !important;
+	margin-bottom: 14px !important;
+}
+
+.regional.onmouse {
+	box-shadow: var(--f2-shadow-lg) !important;
+}
+
+.regional .regional_arrow {
+	border-left-color: var(--f2-bg-elevated) !important;
+}
+
+.regional .regprice {
+	color: var(--f2-text-primary) !important;
+	font-variant-numeric: tabular-nums !important;
+}
+
+.regional .converted {
+	color: var(--f2-text-secondary) !important;
+}
+
+.regional .perc.higher {
+	color: var(--f2-status-danger) !important;
+}
+
+.regional .perc.higher::after {
+	border-bottom-color: var(--f2-status-danger) !important;
+}
+
+.regional .perc.lower {
+	color: var(--f2-status-online) !important;
+}
+
+.regional .perc.lower::after {
+	border-top-color: var(--f2-status-online) !important;
+}
+
+.regional .perc.equal {
+	color: var(--f2-status-warn) !important;
+}
+
+/* Augmented Steam IsThereAnyDeal (ITAD) Price Overview Bar */
+.itad-pricing {
+	background-color: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-subtle) !important;
+	border-radius: var(--f2-radius-md) !important;
+	padding: 8px 12px 8px 42px !important;
+	margin-bottom: 18px !important;
+	color: var(--f2-text-secondary) !important;
+	box-shadow: var(--f2-specular-top) !important;
+}
+
+.itad-pricing a {
+	color: var(--f2-text-primary) !important;
+}
+
+.itad-pricing a:hover {
+	color: var(--f2-accent) !important;
+}
+
+.itad-pricing .price {
+	color: var(--f2-text-primary) !important;
+	font-weight: 600 !important;
+}
+
+.itad-pricing .cut {
+	color: var(--f2-accent) !important;
+	font-weight: 600 !important;
 }
 

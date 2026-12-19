@@ -57,42 +57,73 @@ a:hover {
 
 .btn_addtocart .btn_addtocart_content,
 .btnv6_green_white_innerfade,
-.btnv6_green_white_innerfade > span,
 .btnv6_blue_blue_innerfade,
-.btnv6_blue_blue_innerfade > span,
-a.btnv6_blue_blue_innerfade,
-a.btnv6_blue_blue_innerfade > span {
+a.btnv6_blue_blue_innerfade {
 	background: var(--f2-accent) !important;
 	background-image: none !important;
+	border: none !important;
+	padding: 0 !important;
 	color: var(--f2-text-on-accent) !important;
 	border-radius: var(--f2-radius-pill) !important;
 	text-shadow: none !important;
 }
 
+.btnv6_green_white_innerfade > span,
+.btnv6_blue_blue_innerfade > span,
+a.btnv6_blue_blue_innerfade > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: inherit !important;
+	color: inherit !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+
 .btn_addtocart .btn_addtocart_content:hover,
 .btnv6_green_white_innerfade:hover,
-.btnv6_green_white_innerfade:hover > span,
 .btnv6_blue_blue_innerfade:hover,
-.btnv6_blue_blue_innerfade:hover > span {
+a.btnv6_blue_blue_innerfade:hover {
 	background: var(--f2-accent-hover) !important;
 }
 
+.btnv6_green_white_innerfade:hover > span,
+.btnv6_blue_blue_innerfade:hover > span,
+a.btnv6_blue_blue_innerfade:hover > span {
+	background: transparent !important;
+	background-image: none !important;
+}
+
 .btn_grey_steamui,
-.btn_grey_steamui > span,
-.btnv6_lightblue_blue,
-.btnv6_lightblue_blue > span {
+.btnv6_lightblue_blue {
 	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
 	border: 1px solid var(--f2-border-default) !important;
+	padding: 0 !important;
 	color: var(--f2-text-primary) !important;
 	border-radius: var(--f2-radius-pill) !important;
 }
 
+.btn_grey_steamui > span,
+.btnv6_lightblue_blue > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: inherit !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
 .btn_grey_steamui:hover,
-.btn_grey_steamui:hover > span,
-.btnv6_lightblue_blue:hover,
-.btnv6_lightblue_blue:hover > span {
+.btnv6_lightblue_blue:hover {
 	background: var(--f2-bg-hover) !important;
 	border-color: var(--f2-accent-border) !important;
+}
+
+.btn_grey_steamui:hover > span,
+.btnv6_lightblue_blue:hover > span {
+	background: transparent !important;
+	background-image: none !important;
 }
 
 html,
@@ -252,7 +283,6 @@ body.events_hub {
 .carousel_container,
 .tab_item,
 .game_area_purchase_game,
-.game_area_purchase_game_wrapper,
 .block_content,
 .glance_ctn,
 .review_box,
@@ -310,34 +340,70 @@ body.events_hub {
 
 /* Accent Purchase / CTA Buttons */
 .btn_green_steamui,
-.btn_green_steamui > span,
-a.btn_green_steamui,
-a.btn_green_steamui > span {
+a.btn_green_steamui {
 	background: var(--f2-accent) !important;
+	background-image: none !important;
+	border: none !important;
+	padding: 0 !important;
 	color: var(--f2-text-on-accent) !important;
 	border-radius: var(--f2-radius-pill) !important;
 	text-shadow: none !important;
 	font-weight: 600 !important;
 }
 
+.btn_green_steamui > span,
+a.btn_green_steamui > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: inherit !important;
+	color: inherit !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	font-weight: 600 !important;
+}
+
 .btn_green_steamui:hover,
-.btn_green_steamui:hover > span {
+a.btn_green_steamui:hover {
 	background: var(--f2-accent-hover) !important;
 }
 
-.btnv6_blue_hoverfade,
-.btnv6_blue_hoverfade > span {
+.btn_green_steamui:hover > span,
+a.btn_green_steamui:hover > span {
+	background: transparent !important;
+	background-image: none !important;
+}
+
+.btnv6_blue_hoverfade {
 	background: var(--f2-bg-elevated) !important;
+	background-image: none !important;
 	border: 1px solid var(--f2-border-default) !important;
+	padding: 0 !important;
 	color: var(--f2-text-primary) !important;
 	border-radius: var(--f2-radius-pill) !important;
 }
 
-.btnv6_blue_hoverfade:hover,
-.btnv6_blue_hoverfade:hover > span {
+.btnv6_blue_hoverfade > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	border-radius: inherit !important;
+	color: inherit !important;
+	box-shadow: none !important;
+}
+
+.btnv6_blue_hoverfade:hover {
 	background: var(--f2-accent-soft) !important;
+	background-image: none !important;
 	border-color: var(--f2-accent-border) !important;
 	color: var(--f2-accent) !important;
+}
+
+.btnv6_blue_hoverfade:hover > span {
+	background: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	color: inherit !important;
 }
 
 /* Discount Pill */
