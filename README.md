@@ -18,15 +18,18 @@
 ## Preview
 
 **1.0.1-rc.7 is a release candidate.** These screenshots show Cinder's actual
-stylesheet and interface code rendered in a browser test with fictional
-library data and original demo art. They are not captures of a signed-in
-Windows Steam session. Live Steam + Millennium verification is still pending.
+stylesheet and interface code rendered in a browser with a sample library,
+featuring real Steam artwork for [Path of Exile 2](https://store.steampowered.com/app/2694490/),
+[Counter-Strike 2](https://store.steampowered.com/app/730/),
+[Dota 2](https://store.steampowered.com/app/570/) and other games.
+Account and playtime data are illustrative. These are not captures of a
+signed-in Windows Steam session.
 
-![Cinder Home with Spotlight, Up Next, activity and the library grid](./assets/previews/home.webp)
+![Cinder Home with Path of Exile 2 in Spotlight, Up Next and Steam game covers](./assets/previews/home.webp)
 
 | Command Palette | Edit Dock Tabs |
 | --- | --- |
-| ![Search a fictional library title in the Cinder Command Palette](./assets/previews/command.webp) | ![Reorder and show destinations in the Edit Dock Tabs dialog](./assets/previews/dock.webp) |
+| ![Warframe search in the Cinder Command Palette](./assets/previews/command.webp) | ![Reorder and show destinations in the Edit Dock Tabs dialog](./assets/previews/dock.webp) |
 
 ## Design Language
 
@@ -112,6 +115,6 @@ Cinder targets the current Steam desktop client with Millennium. It includes ori
 
 ## License
 
-Cinder source and the original ember artwork in this package are provided under the [MIT License](./LICENSE). Cinder is unofficial and not affiliated with Valve. Steam artwork shown inside the client is supplied by Steam; game art is not included in this release.
+Cinder source and the original ember artwork in this package are provided under the [MIT License](./LICENSE). Cinder is unofficial and not affiliated with Valve. Game artwork appears only in the illustrative gallery and belongs to its respective owners. It is not bundled as standalone theme assets or covered by Cinder’s MIT license.
 
 See [release checks](./RELEASE.md) before tagging or distributing this candidate.
