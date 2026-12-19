@@ -92,7 +92,10 @@ async function main() {
 			([query, expected]) => getComputedStyle(document.querySelector(query)).backgroundColor === expected,
 			[selector, background], { timeout: 1500 });
 		const pixel = async (selector, [x, y]) => {
-			const png = await page.locator(selector).screenshot({ animations: 'disabled' });
+			// Isolate the card background from platform-specific text rasterization.
+			const png = await page.locator(selector).screenshot({
+				animations: 'disabled', style: '#unread span { visibility: hidden !important; }'
+			});
 			return page.evaluate(async ({ data, x, y }) => {
 				const img = new Image(); img.src = 'data:image/png;base64,' + data; await img.decode();
 				const canvas = document.createElement('canvas'); canvas.width = img.width; canvas.height = img.height;
