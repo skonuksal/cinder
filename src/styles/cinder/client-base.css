@@ -98,79 +98,6 @@ body,
 	box-shadow: 0 0 0 2px var(--f2-accent) !important;
 }
 
-/* ---- Context Menus, Root Menus, Account Menu & Tray Menus ---- */
-.contextMenu,
-.PP7LM0Ow1K5qkR8WElLpt,
-.DialogMenuPosition > div:not(:has(.Y-UitQZyw1I-)),
-.Y-UitQZyw1I- {
-	background: var(--f2-glass-heavy) !important;
-	background-image: none !important;
-	border: 1px solid var(--f2-border-default) !important;
-	border-radius: var(--f2-radius-lg) !important;
-	backdrop-filter: blur(24px) saturate(140%) !important;
-	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
-	overflow: hidden !important;
-}
-
-.Y-UitQZyw1I- {
-	padding: 6px !important;
-}
-
-/* Strip outer double-frame and inner Steam #3d4450 slate box on Account / Root / Context menus */
-.DialogMenuPosition:has(.Y-UitQZyw1I-),
-.DialogMenuPosition > div:has(.Y-UitQZyw1I-),
-body.DesktopUI .Y-UitQZyw1I- > div,
-.Y-UitQZyw1I- > div,
-.Y-UitQZyw1I- > div.DesktopUI,
-.DesktopUI .Y-UitQZyw1I- > div {
-	background: transparent !important;
-	background-color: transparent !important;
-	background-image: none !important;
-	border: none !important;
-	box-shadow: none !important;
-	border-radius: 0 !important;
-	padding: 0 !important;
-}
-
-.contextMenuItem,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-,
-.Y-UitQZyw1I- .v-diYmvQeTY-.DesktopUI,
-.Y-UitQZyw1I- .v-diYmvQeTY- {
-	color: var(--f2-text-primary) !important;
-	border-radius: var(--f2-radius-sm) !important;
-	padding: 8px 14px !important;
-	transition: background 0.14s ease, color 0.14s ease !important;
-}
-
-.contextMenuItem:hover,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:hover,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:focus,
-.Y-UitQZyw1I- .v-diYmvQeTY-.Focusable:focus,
-.Y-UitQZyw1I- .v-diYmvQeTY-:focus.DesktopUI,
-.Y-UitQZyw1I- .v-diYmvQeTY-:hover,
-.Y-UitQZyw1I- .v-diYmvQeTY-:focus {
-	background: var(--f2-accent-soft) !important;
-	background-color: var(--f2-accent-soft) !important;
-	color: var(--f2-text-primary) !important;
-}
-
-/* Account Menu username & wallet balance — Cinder ember instead of Steam blue #4cb4ff */
-.FmcppMZdOcg- .B-2aWlfRh60-,
-.FmcppMZdOcg- ._36OzmTZ5Kwo-,
-.B-2aWlfRh60-,
-._36OzmTZ5Kwo- {
-	color: var(--f2-accent) !important;
-	font-weight: 500 !important;
-}
-
-.contextMenuSeparator,
-hr._2jXHP0742MyApMUVUM8IFn,
-.Y-UitQZyw1I- hr {
-	background: var(--f2-border-subtle) !important;
-	border-color: var(--f2-border-subtle) !important;
-	margin: 4px 8px !important;
-}
-
 /* ---- Friends List & Chat Window ---- */
 .friendsui-container,
 .friendsui-container body,
@@ -249,7 +176,3 @@ body.LoginDialog,
 }
 
 /* ---- Game List Search & Filter Dimming ---- */
-.not-matched {
-	opacity: 14% !important;
-	filter: blur(2px);
-}

@@ -1,0 +1,96 @@
+/* Cinder notifications flyout — current desktop Steam browser target "Notifications Menu".
+   Scope all reusable Valve card hooks to the flyout; do not recolor the store,
+   OS toast, Big Picture, or Steam's semantic status marks elsewhere. */
+
+.utQL2z8t8js- {
+	--cinder-notification-border: var(--f2-border-default, #303033);
+	background: var(--f2-bg-surface, #171719) !important;
+	color: var(--f2-text-primary, #f4f4f6) !important;
+	border: 1px solid var(--cinder-notification-border) !important;
+	border-radius: var(--f2-radius-md, 14px) !important;
+	box-shadow: var(--f2-specular-top, inset 0 1px #ffffff14) !important;
+}
+
+.utQL2z8t8js- .JX7h-dItcEs- {
+	align-items: center;
+	margin-inline: 4px;
+	padding-inline: 10px 4px;
+	border-block-end: 1px solid var(--f2-border-subtle, #252527);
+}
+
+.utQL2z8t8js- .-fXlVm2q6Sk-,
+.utQL2z8t8js- ._8132vUkdZSw- {
+	color: var(--f2-text-primary, #f4f4f6) !important;
+}
+
+.utQL2z8t8js- .xplDJzQRG2A- {
+	color: var(--f2-text-primary, #f4f4f6) !important;
+	background: var(--f2-bg-elevated, #1e1e21) !important;
+	border-radius: var(--f2-radius-xs, 6px) !important;
+	box-shadow: inset 0 0 0 1px var(--cinder-notification-border);
+}
+
+.utQL2z8t8js- .pAjxqLDkSFs- {
+	margin-inline: 4px;
+	padding-block: 5px;
+	padding-inline: 2px;
+}
+
+.utQL2z8t8js- .NxN9YQCsfLA- {
+	gap: 4px;
+}
+
+/* The wrapper itself receives a native slate hover in addition to the card. */
+.utQL2z8t8js- .pgLfQtIqMKk-,
+.utQL2z8t8js- .TGHZjszXouA- {
+	background: transparent !important;
+	border-radius: var(--f2-radius-sm, 10px);
+}
+
+.utQL2z8t8js- :is(.WRvk-2z-S7U-, .nvOZwARKtWQ-, .rnSSdvjnnIY-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-, .YR06jcjcqq0-, .N-3dV6EGIb0-, .kg8VJS07NZk-) {
+	background: var(--f2-bg-elevated, #1e1e21) !important;
+	border-radius: var(--f2-radius-sm, 10px) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-border-subtle, #252527) !important;
+}
+
+.utQL2z8t8js- .kg8VJS07NZk- {
+	width: 100%;
+}
+
+.utQL2z8t8js- ._78CF9aUvUeY- {
+	background: var(--f2-bg-hover, #26262a) !important;
+	border-color: transparent !important;
+	box-shadow: inset 2px 0 var(--f2-accent, #e85d5d), inset 0 0 0 1px var(--f2-accent-border, #69393a) !important;
+}
+
+.utQL2z8t8js- :is(.WRvk-2z-S7U-, .nvOZwARKtWQ-, .rnSSdvjnnIY-, ._3GiOMfMgSIk-, .PqHuV1F7Sv8-, .YR06jcjcqq0-, .N-3dV6EGIb0-, .kg8VJS07NZk-):is(:hover, .gpfocus),
+.utQL2z8t8js- .TGHZjszXouA-:is(:focus-visible, .gpfocus) > :first-child,
+.utQL2z8t8js- .xplDJzQRG2A-:hover {
+	background: var(--f2-bg-active, #2e2e33) !important;
+}
+
+.utQL2z8t8js- :is(.xplDJzQRG2A-, .TGHZjszXouA-, .pgLfQtIqMKk- :is(button, a, [role="button"], [tabindex]), .pAjxqLDkSFs- > [tabindex]):is(:focus-visible, .gpfocus) {
+	outline: 2px solid var(--f2-accent, #e85d5d) !important;
+	outline-offset: -2px;
+	border-radius: var(--f2-radius-xs, 6px);
+}
+
+.utQL2z8t8js- :is(.YhW9H-T-Hto-, .uxNRiRH0W-8-, .RZ1644uUH-k-, ._4wHdhfSncuQ-) {
+	color: var(--f2-text-primary, #f4f4f6) !important;
+}
+
+.utQL2z8t8js- :is(.ts49d7c2wyQ-, ._6e5Lw2oBEA8-, ._5LTIC-a3DVw-, .aPFTRSEH34Q-, .hKIADPYJUtg-) {
+	color: var(--f2-text-secondary, #a1a1aa) !important;
+}
+
+.utQL2z8t8js- :is(._4zm5jlLQxoY-, .O5LRQhy5ssE-) {
+	color: var(--f2-text-primary, #f4f4f6) !important;
+	background: var(--f2-accent-deep, #8c3434) !important;
+}
+
+@media (forced-colors: active) {
+	.utQL2z8t8js- ._78CF9aUvUeY- {
+		outline: 1px solid Highlight !important;
+		outline-offset: -1px;
+	}
+}

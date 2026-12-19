@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   CINDER â€” WEBKIT OVERRIDES (STORE, COMMUNITY, MARKET, PROFILE)
+/* ==========================================================================
+   CINDER — WEBKIT OVERRIDES (STORE, COMMUNITY, MARKET, PROFILE)
    Unifies embedded web pages with CINDER's warm obsidian & ember surfaces
    ========================================================================== */
 
@@ -345,13 +345,6 @@ a.btn_green_steamui > span {
 	background: var(--f2-accent) !important;
 	color: var(--f2-text-on-accent) !important;
 	font-weight: 700 !important;
-}
-
-/* Hide redundant Steam brand header/footer noise by default for native app feel */
-#global_header,
-#footer,
-#footer_spacer {
-	display: none !important;
 }
 
 /* Refined WebKit Scrollbars */

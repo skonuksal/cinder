@@ -1,0 +1,153 @@
+/* The original Cinder composition: dark air between panels, a compact
+   utility capsule, and neutral native controls. For the current desktop tree. */
+html.cinder-shell-ready .sVA9AvgOey4- .oLRWSnXHl10- {
+	background: transparent !important;
+	color: var(--f2-text-primary);
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg-.lTKivHuJlDM- {
+	margin: 0 8px 0 auto !important;
+	padding: 3px 5px;
+	gap: 4px;
+	min-inline-size: 0;
+	border-radius: var(--f2-radius-pill);
+	border: 1px solid var(--f2-border-subtle);
+	background: var(--f2-bg-surface);
+	box-shadow: var(--f2-specular-top);
+	-webkit-app-region: no-drag;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- :is(.g6Q-3IUe2mE-, ._-7-qiduVay0-) {
+	display: none !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- :is(._56LqNWkTRfo-, .VqBHOVNze5M-) {
+	margin-inline-end: 0 !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- .NrXJnE7n0oc- {
+	display: flex;
+	justify-content: center;
+	min-inline-size: 30px;
+	min-block-size: 28px;
+	padding-inline: 6px !important;
+	border-radius: var(--f2-radius-pill);
+	color: var(--f2-text-secondary) !important;
+	background: transparent !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- .NrXJnE7n0oc-.EsVz4cR6b1w- {
+	color: var(--f2-accent) !important;
+	background: var(--f2-accent-soft) !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- .VqBHOVNze5M- {
+	min-block-size: 28px;
+	max-block-size: none;
+	padding-inline: 3px 8px;
+	gap: 6px;
+	border-radius: var(--f2-radius-pill);
+	color: var(--f2-text-primary) !important;
+	background: transparent !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- .VqBHOVNze5M- ._36OzmTZ5Kwo- {
+	color: var(--f2-text-secondary) !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- .vhl-71y9Fbg- :is(.VqBHOVNze5M-, .NrXJnE7n0oc-):hover {
+	background: var(--f2-bg-hover) !important;
+}
+html.cinder-shell-ready .oLRWSnXHl10- ._4YWFTMJvaL0- .title-area-icon {
+	color: var(--f2-text-secondary);
+	background: transparent;
+	border-radius: var(--f2-radius-xs);
+}
+html.cinder-shell-ready .oLRWSnXHl10- ._4YWFTMJvaL0- .title-area-icon:hover {
+	background: var(--f2-bg-hover);
+	color: var(--f2-text-primary);
+}
+/* A native Windows gap sits ABOVE the library, outside the game art. */
+html.cinder-shell-ready .sVA9AvgOey4- .HlxcAb-IEBU- > ._1vRnipgcEJM- {
+	display: none !important;
+}
+/* Float the drawer and the page separately, retaining the real resize handle. */
+html.cinder-shell-ready .sVA9AvgOey4- .HlxcAb-IEBU- {
+	border: 0;
+	border-radius: 0;
+	background: transparent !important;
+}
+html.cinder-shell-ready .vkanknXlxnc- > .uht8-6ZJUF0- {
+	border: 1px solid var(--f2-border-subtle);
+	border-radius: var(--f2-radius-lg);
+	box-shadow: var(--f2-specular-top);
+}
+html.cinder-shell-ready .vkanknXlxnc- > .OnJ8dHEJeWk- {
+	border: 1px solid var(--f2-border-subtle);
+	border-radius: var(--f2-radius-lg);
+	overflow: hidden;
+	background: var(--f2-bg-canvas);
+	isolation: isolate;
+}
+html.cinder-shell-ready .vkanknXlxnc- > .O6-bj2KvXcU-._5MjQ6JiK-t4- {
+	inline-size: 10px;
+	min-inline-size: 10px;
+	background: transparent !important;
+}
+html.cinder-shell-ready .vkanknXlxnc- > .O6-bj2KvXcU-._5MjQ6JiK-t4-:hover {
+	background: linear-gradient(to right, transparent 42%, var(--f2-accent-border) 42% 58%, transparent 58%) !important;
+}
+html.cinder-shell-ready .uht8-6ZJUF0- > .jsz9DAW75D8- {
+	overflow: hidden;
+	border-radius: inherit;
+}
+/* Remove the nested native input border; the outer search pill owns its fill. */
+html.cinder-shell-ready .uht8-6ZJUF0- .jMO7czlJARs- .S-tynbigxQA- .DialogTextInputBase {
+	background-color: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	border-radius: var(--f2-radius-pill) !important;
+}
+html.cinder-shell-ready .uht8-6ZJUF0- .jMO7czlJARs- .DialogTextInputBase::placeholder {
+	color: var(--f2-text-secondary) !important;
+}
+/* Avoid colliding with the library at small widths while keeping the user's
+   actual saved drawer preference intact. The native splitter still works. */
+@media (max-width: 825px) {
+	html.cinder-shell-ready .vkanknXlxnc- > .uht8-6ZJUF0- {
+		min-inline-size: min(193px, 34vw);
+		max-inline-size: min(220px, 35%);
+	}
+}
+/* Recent/installed/platform filters use a distinct Valve class from the dropdown. */
+html.cinder-shell-ready .uht8-6ZJUF0- ._7U251swWt7s- {
+	background: transparent !important;
+	color: var(--f2-text-secondary) !important;
+	box-shadow: none !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+html.cinder-shell-ready .uht8-6ZJUF0- ._7U251swWt7s-:hover {
+	background: var(--f2-bg-hover) !important;
+	color: var(--f2-text-primary) !important;
+}
+html.cinder-shell-ready .uht8-6ZJUF0- ._7U251swWt7s-.RQcpt2-HN6o- {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-accent) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+html.cinder-shell-ready .uht8-6ZJUF0- ._7U251swWt7s-:focus-visible {
+	outline: 2px solid var(--f2-accent);
+	outline-offset: -2px;
+}
+
+/* Native browser status/navigation band: keep URL, reload and trust indicators. */
+html.cinder-shell-ready .AG1LMhd36Ls- ._2qaCGzBcyVI- {
+	background: var(--f2-bg-surface) !important;
+	border-bottom: 1px solid var(--f2-border-subtle);
+	box-shadow: none !important;
+	padding: 3px 8px;
+	gap: 4px;
+}
+html.cinder-shell-ready .AG1LMhd36Ls- ._2qaCGzBcyVI- :is(.gQ1eYGQmceY-, .g3QfAAQoQkU-) {
+	border-radius: var(--f2-radius-pill);
+	min-inline-size: 0;
+}
+html.cinder-shell-ready .AG1LMhd36Ls- ._2qaCGzBcyVI- :is(.gQ1eYGQmceY-, .g3QfAAQoQkU-):hover {
+	background: var(--f2-bg-hover) !important;
+}
+html.cinder-shell-ready .AG1LMhd36Ls- ._2qaCGzBcyVI- :is(.eOiy3VS-dTs-, .Sp7UnemH-R4-):not(.ACLNTwlZgVQ-) {
+	color: var(--f2-text-secondary) !important;
+}

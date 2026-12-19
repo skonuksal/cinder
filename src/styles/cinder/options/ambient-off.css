@@ -1,5 +1,4 @@
-﻿/* Option: Disable Dynamic Ambient Game Glow */
+/* Option: Disable Dynamic Ambient Game Glow */
 :root:root {
 	--f2-ambient-opacity: 0 !important;
 }
-

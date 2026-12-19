@@ -1,0 +1,13 @@
+/* Applies only to Cinder surfaces, never Steam's own motion settings. */
+:root {
+	--f2-ambient-opacity: 0.035 !important;
+	--f2-glass-bg: #161618 !important;
+	--f2-glass-heavy: #151517 !important;
+}
+:is(#f2-topbar, #f2-dock, #f2-studio-home, #f2-pin-backdrop, #f2-cmdk-backdrop) *,
+:is(#f2-topbar, #f2-dock, #f2-studio-home, #f2-pin-backdrop, #f2-cmdk-backdrop) {
+	animation: none !important;
+	transition-duration: 0s !important;
+	backdrop-filter: none !important;
+	scroll-behavior: auto !important;
+}

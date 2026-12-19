@@ -1,0 +1,105 @@
+/* Client menu chrome. Steam owns positioning, hit testing, focus and submenus. */
+@import url("../variables.css");
+
+/* The actual popup surface gets one fill; positioning parents stay clear. */
+:is(.DialogMenuPosition, .PP7LM0Ow1K5qkR8WElLpt):has(.Y-UitQZyw1I-),
+.DialogMenuPosition:has(> [role="menu"]),
+.DialogMenuPosition > div:has(> [role="menu"]) {
+	background: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+:is(.contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt:not(:has(.Y-UitQZyw1I-))),
+.DialogMenuPosition [role="menu"] {
+	background: var(--f2-bg-surface) !important;
+	color: var(--f2-text-primary);
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+}
+
+:is(.contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt) > div:has(> :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], .contextMenuItem, .v-diYmvQeTY-)):not([role="menu"]) {
+	background: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+:is(.DialogMenuPosition, .contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt)
+:is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], .contextMenuItem, .v-diYmvQeTY-) {
+	background: transparent !important;
+	border-radius: var(--f2-radius-xs) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+:is(.DialogMenuPosition, .contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt)
+:is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], .contextMenuItem, .v-diYmvQeTY-)
+:is(:hover, :focus-visible, [aria-expanded="true"]) {
+	background: var(--f2-accent-soft) !important;
+}
+
+:is(.DialogMenuPosition, .contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt)
+:is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], .contextMenuItem, .v-diYmvQeTY-)[aria-disabled="true"] {
+	color: var(--f2-text-muted) !important;
+}
+
+:is(.DialogMenuPosition, .contextMenu, .Y-UitQZyw1I-, .PP7LM0Ow1K5qkR8WElLpt)
+:is([role="separator"], hr, .contextMenuSeparator) {
+	background: var(--f2-border-subtle) !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+/* Valve's current Desktop Root Menu (used by Steam, View, Friends, Games and Help). */
+.YdiQsZuXg2E- {
+	background: var(--f2-bg-surface) !important;
+	color: var(--f2-text-primary);
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
+	padding: 5px !important;
+}
+.YdiQsZuXg2E- ._7kRaAK4EOMc-.odv3qL0jKrQ- {
+	background: transparent !important;
+	border-radius: var(--f2-radius-xs) !important;
+	color: var(--f2-text-primary) !important;
+}
+.YdiQsZuXg2E- ._7kRaAK4EOMc-.odv3qL0jKrQ-:is(:hover, :focus-visible, [aria-expanded="true"]) {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-text-primary) !important;
+}
+.YdiQsZuXg2E- ._7kRaAK4EOMc-.odv3qL0jKrQ-[aria-disabled="true"] {
+	color: var(--f2-text-muted) !important;
+}
+.YdiQsZuXg2E- .W3k-lO8dAVk-.odv3qL0jKrQ- {
+	background: var(--f2-border-subtle) !important;
+	border-color: var(--f2-border-subtle) !important;
+}
+
+/* Native game/context actions share the same surface as the desktop menus.
+   This style deliberately leaves ordering, separators and submenus to Steam. */
+.tWKaLgB0owM- {
+	background: var(--f2-bg-surface) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-md) !important;
+	box-shadow: var(--f2-shadow-lg) !important;
+}
+.tWKaLgB0owM- .O19fZ13-A5w- {
+	background: transparent !important;
+	color: var(--f2-text-primary) !important;
+	border-radius: var(--f2-radius-xs) !important;
+}
+.tWKaLgB0owM- .O19fZ13-A5w-:is(:hover, :focus-visible, .I9gEZvVo2Eg-, .KeQUqD1Sdrg-, .o-m6qQ4jCNo-) {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-text-primary) !important;
+}
+.tWKaLgB0owM- .O19fZ13-A5w-:is([aria-disabled="true"], :disabled) {
+	color: var(--f2-text-muted) !important;
+}
+.tWKaLgB0owM- .O19fZ13-A5w-.POMfRmARNdU-:is(:hover, :focus-visible, .I9gEZvVo2Eg-) {
+	background: var(--f2-accent-deep) !important;
+	color: var(--f2-text-on-accent) !important;
+}
+.tWKaLgB0owM- .kn3J3BWkqGc- {
+	background: var(--f2-border-subtle) !important;
+	border-color: var(--f2-border-subtle) !important;
+}

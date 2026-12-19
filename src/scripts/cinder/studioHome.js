@@ -1,11 +1,13 @@
+import { QUEUE_EVENT, QUEUE_LIMIT, upNextIds, toggleUpNext } from './upNext.js';
+import { DOM } from './steamDom.js';
 /* ==========================================================================
    CINDER — HOME SCREEN (HERO SPOTLIGHT, 14-DAY ACTIVITY & GAME GRID)
    ========================================================================== */
 
 import { ICONS } from './icons.js';
-import { ShellState } from './spatialShell.js';
 import {
 	isMainSteamWindow,
+	getShared,
 	getAllPlayableApps,
 	getPersonaName,
 	heroUrls,
@@ -47,7 +49,7 @@ export function initStudioHome() {
 	let lastRunningSignature = '';
 	let randomIncludeUninstalled = (() => {
 		try {
-			return (localStorage.getItem('cinder_random_scope') || localStorage.getItem('vesper_random_scope')) === 'all';
+			return localStorage.getItem('cinder_random_scope') === 'all';
 		} catch (_) {
 			return false;
 		}
@@ -62,9 +64,16 @@ export function initStudioHome() {
 	}
 
 	function ensureMounted() {
-		if (mounted && host && document.body.contains(host)) return true;
-		const container = document.querySelector('._1rDh5rXSFZJOqCa4UpnI4z');
-		if (!container) return false;
+		const container = document.querySelector(DOM.homePage);
+		if (!container || !getShared()?.appStore?.allApps) return false;
+		if (mounted && host?.parentElement === container) return true;
+
+		// Steam recreates the library route's container when returning from
+		// Details. Data equality doesn't imply this new DOM is populated.
+		gridObserver?.disconnect();
+		gridObserver = null;
+		lastAppsSignature = '';
+		lastRunningSignature = '';
 
 		const existing = document.getElementById('f2-studio-home');
 		if (existing) existing.remove();
@@ -126,12 +135,19 @@ export function initStudioHome() {
 							</button>
 							<button class="f2-btn-glass" id="f2-hero-details" type="button">Details</button>
 							<button class="f2-btn-glass" id="f2-hero-store" type="button">Store</button>
+							<button class="f2-btn-glass" id="f2-hero-queue" type="button" aria-pressed="false">+ Up Next</button>
 						</div>
 					</div>
 					<div class="f2-hero-switcher" id="f2-hero-switcher" aria-label="Recent Games"></div>
 				</div>
 			</div>
 
+			<section id="f2-upnext" aria-labelledby="f2-upnext-title">
+				<header><h2 id="f2-upnext-title">Up Next</h2><span id="f2-upnext-count"></span></header>
+				<p id="f2-upnext-help"></p>
+				<ol id="f2-upnext-list"></ol>
+				<p id="f2-upnext-feedback" role="status" aria-live="polite"></p>
+			</section>
 			<div class="f2-pulse-card" id="f2-pulse-card">
 				<div class="f2-pulse-top">
 					<span class="f2-pulse-title">Last 14 Days</span>
@@ -157,7 +173,6 @@ export function initStudioHome() {
 						<option value="alpha">Sort: A – Z</option>
 						<option value="size">Sort: Disk Size</option>
 					</select>
-					<button class="f2-classic-toggle" id="f2-classic-toggle" type="button" title="Switch to default Steam Home">Steam Home</button>
 				</div>
 			</div>
 
@@ -166,6 +181,15 @@ export function initStudioHome() {
 
 		container.appendChild(host);
 		mounted = true;
+		host.querySelector('#f2-deck-search').value = searchQuery;
+		host.querySelector('#f2-deck-sort').value = activeSort;
+		host.querySelectorAll('.f2-tab-btn').forEach(btn =>
+			btn.classList.toggle('is-active', btn.dataset.tab === activeTab));
+		host.querySelector('#f2-hero-queue').addEventListener('click', () => {
+			if (currentSpotlight) host.querySelector('#f2-upnext-feedback').textContent = toggleUpNext(currentSpotlight.appid);
+		});
+		renderUpNext();
+
 
 		// Bind interactive controls
 		host.querySelector('#f2-shuffle-btn').addEventListener('click', pickRandomSpotlight);
@@ -199,7 +223,6 @@ export function initStudioHome() {
 		host.querySelector('#f2-hero-store').addEventListener('click', () => {
 			if (currentSpotlight) openStorePage(currentSpotlight);
 		});
-		host.querySelector('#f2-classic-toggle').addEventListener('click', () => ShellState.toggleHomeMode());
 
 		host.querySelectorAll('.f2-tab-btn').forEach((btn) => {
 			btn.addEventListener('click', () => {
@@ -250,6 +273,7 @@ export function initStudioHome() {
 	function renderSpotlight(app, badgeText = 'Continue Playing') {
 		if (!app) return;
 		currentSpotlight = app;
+		syncHeroQueue();
 
 		const card = host.querySelector('#f2-hero-card');
 		const art = host.querySelector('#f2-hero-art');
@@ -265,7 +289,7 @@ export function initStudioHome() {
 		// Hero artwork + live Ambient Tint extraction
 		bgChain(art, heroUrls(app), (loadedImg) => {
 			const rgb = extractAmbientRgb(loadedImg);
-			if (rgb) applyAmbientRgb(rgb);
+			if (rgb && wantsHome && host?.contains(art) && currentSpotlight?.appid === app.appid) applyAmbientRgb(rgb);
 		});
 
 		// Smart alpha-checked game logo
@@ -565,6 +589,55 @@ export function initStudioHome() {
 		grid.appendChild(frag);
 	}
 
+	function syncHeroQueue() {
+		const button = host?.querySelector('#f2-hero-queue');
+		if (!button) return;
+		const queued = !!currentSpotlight && upNextIds().includes(Number(currentSpotlight.appid));
+		button.disabled = !currentSpotlight;
+		button.textContent = queued ? '✓ Up Next' : '+ Up Next';
+		button.setAttribute('aria-pressed', String(queued));
+	}
+
+	function renderUpNext() {
+		if (!host || !document.body.contains(host)) return;
+		const ids = upNextIds();
+		const apps = new Map(getAllPlayableApps().map(app => [Number(app.appid), app]));
+		const list = host.querySelector('#f2-upnext-list');
+		host.querySelector('#f2-upnext-count').textContent = ids.length + ' / ' + QUEUE_LIMIT;
+		host.querySelector('#f2-upnext-help').textContent = ids.length
+			? 'Open a game from your shortlist, or remove it when you’re done.'
+			: 'Queue games for later with Alt+Enter in Ctrl+K. Separate from dock pins.';
+		list.replaceChildren();
+		for (const id of ids) {
+			const app = apps.get(id);
+			const row = document.createElement('li');
+			row.dataset.queueId = id;
+			const open = document.createElement('button');
+			open.type = 'button';
+			open.className = 'f2-upnext-open';
+			open.textContent = app?.display_name || 'Game #' + id;
+			open.title = open.textContent;
+			open.disabled = !app;
+			open.addEventListener('click', () => { if (app) openGamePage(app); });
+			const remove = document.createElement('button');
+			remove.type = 'button';
+			remove.className = 'f2-upnext-remove';
+			remove.dataset.queueRemove = id;
+			remove.setAttribute('aria-label', 'Remove ' + open.textContent + ' from Up Next');
+			remove.textContent = '×';
+			remove.addEventListener('click', () => {
+				const index = upNextIds().indexOf(id);
+				host.querySelector('#f2-upnext-feedback').textContent = toggleUpNext(id);
+				const rest = list.querySelectorAll('[data-queue-remove]');
+				(rest[Math.min(index, rest.length - 1)] || host.querySelector('#f2-hero-queue'))?.focus();
+			});
+			row.append(open, remove);
+			list.append(row);
+		}
+		syncHeroQueue();
+	}
+	window.addEventListener(QUEUE_EVENT, renderUpNext);
+
 	function refreshData() {
 		const apps = getAllPlayableApps();
 		if (!apps.length) return false;
@@ -573,31 +646,42 @@ export function initStudioHome() {
 		allApps = apps;
 
 		if (sig !== lastAppsSignature) {
-			lastAppsSignature = sig;
 			spotlightApps = [...apps]
 				.sort((a, b) => (b.rt_last_time_played || 0) - (a.rt_last_time_played || 0))
 				.slice(0, 5);
 
 			renderHeaderAndKpis();
 			renderSpotlightSwitcher();
-			renderSpotlight(currentSpotlight || spotlightApps[0], 'Continue');
+			const spotlight = apps.find(app => app.appid === currentSpotlight?.appid) ?? spotlightApps[0];
+			renderSpotlight(spotlight, 'Continue');
 			renderTwoWeekPulse();
 			renderGrid();
+			renderUpNext();
+			lastAppsSignature = sig;
 		}
 		return true;
 	}
 
 	let wantsHome = false;
 
+	function preferNativeHome() {
+		const root = document.documentElement;
+		let choice;
+		try { choice = localStorage.getItem('f2_home_classic'); } catch (_) {}
+		const classic = choice === '1' || (choice !== '0' &&
+			getComputedStyle(root).getPropertyValue('--cinder-home-default').trim() === 'steam');
+		root.classList.toggle('f2-home-classic', classic);
+		return classic;
+	}
+
 	function syncStudioVisibility() {
-		if (!wantsHome) {
+		if (!wantsHome || !document.documentElement.classList.contains('cinder-shell-ready') || preferNativeHome()) {
 			document.documentElement.classList.remove('f2-studio-active');
 			return;
 		}
-		if (ensureMounted()) {
-			document.documentElement.classList.add('f2-studio-active');
-			refreshData();
-		}
+		// Never mask Steam's Home with an unpopulated Cinder screen.
+		const ready = ensureMounted() && refreshData();
+		document.documentElement.classList.toggle('f2-studio-active', ready);
 	}
 
 	function onRoute(route) {
@@ -664,7 +748,8 @@ export function initStudioHome() {
 	// Self-healing monitor: handles cold-start async appStore loading, React re-mounts & live running state
 	setInterval(() => {
 		if (!wantsHome) return;
-		if (!mounted || !host || !document.body.contains(host) || !lastAppsSignature) {
+		if (preferNativeHome() || !document.documentElement.classList.contains('f2-studio-active') ||
+			!mounted || !host || host.parentElement !== document.querySelector(DOM.homePage) || !lastAppsSignature) {
 			syncStudioVisibility();
 		} else {
 			syncRunningState();
@@ -674,7 +759,7 @@ export function initStudioHome() {
 	function forceRefresh() {
 		lastAppsSignature = '';
 		lastRunningSignature = '';
-		if (wantsHome && ensureMounted()) {
+		if (wantsHome && !preferNativeHome() && ensureMounted()) {
 			refreshData();
 			syncRunningState();
 		}

@@ -1,5 +1,2 @@
-﻿/* Option: Hide Steam's left Game List Drawer by default */
-._9sPoVBFyE_vE87mnZJ5aB {
-	display: none !important;
-}
-
+/* Default only: an explicit Show/Hide choice takes precedence. */
+:root { --cinder-drawer-default: hidden; }

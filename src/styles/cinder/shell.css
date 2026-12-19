@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   CINDER â€” SHELL, TOP BAR, FLOATING DOCK, PIN MANAGER & COMMAND PALETTE
+/* ==========================================================================
+   CINDER — SHELL, TOP BAR, FLOATING DOCK, PIN MANAGER & COMMAND PALETTE
    ========================================================================== */
 
 *,
@@ -16,254 +16,35 @@ body {
 }
 
 /* Main Steam Desktop Wrapper */
-._1ENHEsrSLcTRtPQFl1F-wL {
-	background: var(--f2-bg-void) !important;
-	position: relative !important;
-	overflow: hidden !important;
-}
 
 /* Atmospheric Ambient Top Aura (driven live by --f2-ambient-rgb) */
-._1ENHEsrSLcTRtPQFl1F-wL::before {
-	content: "";
-	position: fixed;
-	inset: -120px -120px auto -120px;
-	height: 440px;
-	background: radial-gradient(
-		ellipse 62% 70% at 50% 0%,
-		rgba(var(--f2-ambient-rgb), var(--f2-ambient-opacity)) 0%,
-		rgba(var(--f2-ambient-rgb), 0.04) 55%,
-		transparent 100%
-	);
-	pointer-events: none;
-	z-index: 0;
-	transition: background 0.9s var(--f2-ease-smooth);
-}
 
 /* Hide legacy sidebar & Steam bottom bar / supernav clutter */
-#sidebar,
-.activeIndicator,
-.DzHIT5Uwdts-,
-._--1xTZwIX4E-,
-._1ENHEsrSLcTRtPQFl1F-wL ._3pXasCUulX4jjqO79s4q_F,
-._1ENHEsrSLcTRtPQFl1F-wL ._3Z3ohQ8-1NKnCZkbS6fvy,
-._1bGewp3tfzqAF6fVTFFUOz ._2foCkpRXhqq0UGVE50BWqj,
-._1bGewp3tfzqAF6fVTFFUOz ._2EQ7ghgqIdjKv9jsQC0Zq9,
-._1bGewp3tfzqAF6fVTFFUOz ._1TdaAqMFadi0UTqilrkelR,
-._2CmrnGY-Amtd83ScJkFvx2,
-.RGNMWtyj73_-WdhflrmuY ._2CmrnGY-Amtd83ScJkFvx2 {
+:where(html.cinder-shell-ready) #sidebar,
+:where(html.cinder-shell-ready) .activeIndicator,
+:where(html.cinder-shell-ready) .DzHIT5Uwdts-,
+:where(html.cinder-shell-ready) ._--1xTZwIX4E- {
 	display: none !important;
 }
 
 /* Keep Steam's native root menu button anchored invisibly directly behind #f2-brand-btn
    so when CINDER is clicked, Steam measures its exact rect and opens the menu right below it */
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y {
-	position: fixed !important;
-	top: 10px !important;
-	left: 14px !important;
-	width: 92px !important;
-	height: 34px !important;
-	max-width: 92px !important;
-	opacity: 0 !important;
-	pointer-events: none !important;
-	overflow: hidden !important;
-	z-index: 1 !important;
-	transform: none !important;
-	padding: 0 !important;
-	margin: 0 !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y ._2UyOBeiSdBayaFdRa39N2O:first-child {
-	width: 92px !important;
-	height: 34px !important;
-	padding: 0 !important;
-	margin: 0 !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y ._2UyOBeiSdBayaFdRa39N2O:not(:first-child) {
-	display: none !important;
-}
 
 /* Hide Steam's classic STORE / LIBRARY / COMMUNITY / PROFILE supernav bar */
-._2D64jIEK7wpUR_NlObDW76,
-._39oUCO1OuizVPwcnnv88no ._30vB9DdsPK7VrZAbb5Q1Av {
-	display: none !important;
-}
 
 /* ==========================================================================
    TOP BAR (Native Drag Strip + Sculpted Right Utility Island)
    ========================================================================== */
-._1ENHEsrSLcTRtPQFl1F-wL ._3Z7VQ1IMk4E3HsHvrkLNgo {
-	background: transparent !important;
-	box-shadow: none !important;
-	border: none !important;
-	backdrop-filter: none !important;
-	height: var(--f2-header-h) !important;
-	min-height: var(--f2-header-h) !important;
-	max-height: var(--f2-header-h) !important;
-	z-index: 40 !important;
-	position: relative !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no {
-	height: var(--f2-header-h) !important;
-	width: 100% !important;
-	display: flex !important;
-	align-items: center !important;
-	justify-content: flex-end !important;
-	padding: 0 10px 0 14px !important;
-	-webkit-app-region: drag !important;
-	background: transparent !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no .title-area {
-	position: relative !important;
-	height: var(--f2-header-h) !important;
-	display: flex !important;
-	align-items: center !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._39oUCO1OuizVPwcnnv88no .title-area-children {
-	display: flex !important;
-	align-items: center !important;
-	position: static !important;
-}
 
 /* Right-side Steam Account & Notification pills */
-._1ENHEsrSLcTRtPQFl1F-wL ._3cykd-VfN_xBxf3Qxriccm {
-	display: flex !important;
-	align-items: center !important;
-	gap: 6px !important;
-	margin: 0 8px 0 0 !important;
-	padding: 4px 6px !important;
-	background: var(--f2-glass-bg) !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	border-radius: var(--f2-radius-pill) !important;
-	backdrop-filter: blur(18px) !important;
-	box-shadow: var(--f2-specular-top) !important;
-	-webkit-app-region: no-drag !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._2Szzh5sKyGgnLUR870zbDE,
-._1ENHEsrSLcTRtPQFl1F-wL ._2Szzh5sKyGgnLUR870zbDE._13vrqU6oOqmmxrsZSW5O39 {
-	min-width: 28px !important;
-	min-height: 28px !important;
-	width: 28px !important;
-	height: 28px !important;
-	border-radius: var(--f2-radius-pill) !important;
-	background: transparent !important;
-	color: var(--f2-text-secondary) !important;
-	transition: background 0.18s var(--f2-ease-spring), color 0.18s ease !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._2Szzh5sKyGgnLUR870zbDE:hover {
-	background: rgba(255, 255, 255, 0.08) !important;
-	color: var(--f2-text-primary) !important;
-}
 
 /* Hide legacy megaphone & big picture buttons from top right (in Cmd+K / Dock instead) */
-._1ENHEsrSLcTRtPQFl1F-wL ._5wILZhsLODVwGfcJ0hKmJ,
-._1ENHEsrSLcTRtPQFl1F-wL ._3LKQ3S_yqrebeNLF6aeiog,
-.tool-tip-source:has(._3LKQ3S_yqrebeNLF6aeiog, ._5wILZhsLODVwGfcJ0hKmJ) {
-	display: none !important;
-}
 
 /* User Avatar Capsule */
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC {
-	max-height: 28px !important;
-	min-height: 28px !important;
-	padding: 0 8px 0 2px !important;
-	border-radius: var(--f2-radius-pill) !important;
-	background: transparent !important;
-	gap: 7px !important;
-	font-size: 12px !important;
-	color: var(--f2-text-primary) !important;
-	transition: background 0.18s ease !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC:hover {
-	background: rgba(255, 255, 255, 0.07) !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC ._1YGAHSfGavQI6MODJq-pJB,
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC .smhvevvCFp8- {
-	width: 24px !important;
-	height: 24px !important;
-	border-radius: 50% !important;
-	box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.14) !important;
-	position: relative !important;
-	overflow: visible !important;
-}
-
-._3yD46y5pd3zOGR7CzKs0mC ._3h-QRJGxnVOIExtHD1R0f2,
-._3yD46y5pd3zOGR7CzKs0mC .smhvevvCFp8- img {
-	width: 24px !important;
-	height: 24px !important;
-	border-radius: 50% !important;
-}
 
 /* Turn Steam's vertical cyan online status bar into a crisp 8px circular dot */
-._3yD46y5pd3zOGR7CzKs0mC ._3xUpb5DWXPFNcHHIcv-9pe,
-._3yD46y5pd3zOGR7CzKs0mC .EeWmhKXgAF8- {
-	position: absolute !important;
-	top: auto !important;
-	left: auto !important;
-	right: -1px !important;
-	bottom: -1px !important;
-	width: 8px !important;
-	height: 8px !important;
-	min-width: 8px !important;
-	min-height: 8px !important;
-	max-width: 8px !important;
-	max-height: 8px !important;
-	margin: 0 !important;
-	padding: 0 !important;
-	border-radius: 50% !important;
-	border: 1.5px solid var(--f2-bg-void) !important;
-	box-shadow: 0 0 6px rgba(0, 0, 0, 0.55) !important;
-	z-index: 3 !important;
-}
-
-._3yD46y5pd3zOGR7CzKs0mC.online .EeWmhKXgAF8-,
-._3yD46y5pd3zOGR7CzKs0mC .online .EeWmhKXgAF8-,
-._3yD46y5pd3zOGR7CzKs0mC.online ._3xUpb5DWXPFNcHHIcv-9pe {
-	background: var(--f2-status-ok) !important;
-}
 
 /* Sculpted Minimal Window Controls */
-._1ENHEsrSLcTRtPQFl1F-wL .title-bar-actions {
-	display: flex !important;
-	align-items: center !important;
-	gap: 4px !important;
-	height: auto !important;
-	-webkit-app-region: no-drag !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL .title-area-icon {
-	width: 30px !important;
-	height: 30px !important;
-	border-radius: var(--f2-radius-pill) !important;
-	display: grid !important;
-	place-items: center !important;
-	transition: background 0.18s ease, transform 0.16s var(--f2-ease-spring) !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL .title-area-icon:hover {
-	background: rgba(255, 255, 255, 0.09) !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL .title-area-icon.closeButton:hover {
-	background: #e5484d !important;
-	border-radius: var(--f2-radius-pill) !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL .title-area-icon-inner::before {
-	font-size: 12px !important;
-	color: var(--f2-text-secondary) !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL .title-area-icon:hover .title-area-icon-inner::before {
-	color: #ffffff !important;
-}
 
 /* ==========================================================================
    CINDER TOP BAR (#f2-topbar)
@@ -272,7 +53,7 @@ body {
 	position: fixed;
 	top: 0;
 	left: 0;
-	right: 290px;
+	right: var(--cinder-native-reserved, 290px);
 	height: var(--f2-header-h);
 	display: flex;
 	align-items: center;
@@ -562,40 +343,9 @@ body {
 /* ==========================================================================
    MAIN CONTENT CANVAS FRAME (Detached Spatial Surface)
    ========================================================================== */
-._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
-	width: unset !important;
-	flex: 1 !important;
-	padding: 0 var(--f2-dock-gap) var(--f2-dock-gap) var(--f2-dock-offset) !important;
-	transition: padding 0.32s var(--f2-ease-spring) !important;
-	position: relative !important;
-	z-index: 2 !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._1rDh5rXSFZJOqCa4UpnI4z {
-	margin-top: 0 !important;
-	overflow: hidden !important;
-	flex-grow: 1 !important;
-	display: flex !important;
-	flex-direction: column !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	border-radius: var(--f2-radius-lg) !important;
-	background: var(--f2-bg-canvas) !important;
-	box-shadow: var(--f2-specular-top), var(--f2-shadow-md) !important;
-	position: relative !important;
-}
-
-/* Completely hide Steam's raw browser URL bar (https://store.steampowered.com/...)
-   so Store & Community feel like native integrated views */
-.UkR3sY319PuaUNuUWks2K,
-._1bGewp3tfzqAF6fVTFFUOz .UkR3sY319PuaUNuUWks2K {
-	display: none !important;
-	height: 0 !important;
-	padding: 0 !important;
-	border: none !important;
-}
 
 /* ==========================================================================
-   FLOATING SPATIAL DOCK (#f2-dock) â€” LEFT CAPSULE RAIL (DEFAULT)
+   FLOATING SPATIAL DOCK (#f2-dock) — LEFT CAPSULE RAIL (DEFAULT)
    ========================================================================== */
 #f2-dock {
 	position: fixed;
@@ -814,9 +564,6 @@ body {
 /* ==========================================================================
    FLOATING BOTTOM DOCK MODE (VisionOS / macOS Capsule)
    ========================================================================== */
-html.f2-dock-bottom ._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
-	padding: 0 var(--f2-dock-gap) 76px var(--f2-dock-gap) !important;
-}
 
 html.f2-dock-bottom #f2-dock {
 	left: 50%;
@@ -905,21 +652,10 @@ html.f2-zen.f2-dock-bottom #f2-dock {
 	transform: translateX(-50%) translateY(100px);
 }
 
-html.f2-zen ._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
-	padding: 0 10px 10px 10px !important;
-}
-
-html.f2-zen ._9sPoVBFyE_vE87mnZJ5aB {
-	display: none !important;
-}
-
 /* Collapsible Game List Drawer State (Ctrl+B) */
-html.f2-drawer-collapsed ._9sPoVBFyE_vE87mnZJ5aB {
-	display: none !important;
-}
 
 /* ==========================================================================
-   COMMAND PALETTE (Ctrl+K) â€” RAYCAST / ARC STYLE SPOTLIGHT
+   COMMAND PALETTE (Ctrl+K) — RAYCAST / ARC STYLE SPOTLIGHT
    ========================================================================== */
 #f2-cmdk-backdrop {
 	position: fixed;
@@ -1560,3 +1296,45 @@ html.f2-dock-bottom .f2-orb-add:hover::after {
 	color: var(--f2-text-muted);
 }
 
+/* Dock Editor and Library drawer controls */
+#f2-drawer-btn { inline-size: 28px; block-size: 28px; padding: 0; flex: 0 0 auto; }
+#f2-dock [data-nav][hidden] { display: none !important; }
+html:not(.f2-dock-bottom) #f2-dock { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; justify-content: flex-start; }
+#f2-dock :is(.f2-dock-section, #f2-dock-recents, .f2-dock-divider) { flex-shrink: 0; }
+#f2-dock-editor { color: var(--f2-text-primary); background: var(--f2-bg-surface); border: 1px solid var(--f2-border-default); border-radius: var(--f2-radius-lg); width: min(470px, calc(100vw - 28px)); max-height: calc(100vh - 28px); padding: 14px; }
+#f2-dock-editor::backdrop { background: #0009; }
+#f2-dock-editor :is(header, footer, li) { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#f2-dock-editor h2 { margin: 0; font-size: 18px; }
+#f2-dock-editor p { margin: 4px 0 8px; color: var(--f2-text-secondary); }
+#f2-dock-editor ol { margin: 10px 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+#f2-dock-editor li { background: var(--f2-bg-elevated); border-radius: var(--f2-radius-sm); padding: 4px 6px; }
+#f2-dock-editor label { margin-inline-end: auto; display: inline-flex; align-items: center; gap: 7px; }
+#f2-dock-editor input { accent-color: var(--f2-accent); }
+#f2-dock-editor button { min-inline-size: 30px; min-block-size: 29px; padding-inline: 6px; border: 1px solid var(--f2-border-default); background: var(--f2-bg-hover); color: var(--f2-text-primary); border-radius: var(--f2-radius-sm); cursor: pointer; }
+#f2-dock-editor button:disabled { opacity: .4; cursor: default; }
+#f2-dock-editor :is(button,input):focus-visible { outline: 2px solid var(--f2-accent); outline-offset: 1px; }
+#f2-dock-editor-status { font-size: 11px; color: var(--f2-text-secondary); margin-block-start: 6px; }
+
+#f2-home-mode[hidden] { display: none !important; }
+#f2-home-mode {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	inline-size: auto;
+	min-inline-size: 28px;
+	padding: 0 8px;
+	border: 1px solid var(--f2-border-subtle);
+	background: var(--f2-bg-surface);
+	white-space: nowrap;
+	font-size: 11px;
+	line-height: 14px;
+}
+#f2-home-mode > svg { flex: none; }
+#f2-home-mode:hover { background: var(--f2-accent-soft); color: var(--f2-text-primary); }
+#f2-home-mode:focus-visible { outline: 2px solid var(--f2-accent); outline-offset: 1px; }
+@container (max-width: 540px) {
+	#f2-home-mode { inline-size: 28px; padding: 0; }
+	#f2-home-mode span { display: none; }
+}

@@ -1,0 +1,40 @@
+/* Own the library's canvas without replacing its artwork or interactive content.
+   Valve uses different DOM layers for opening, expanded-info and sticky views. */
+html.cinder-shell-ready .sVA9AvgOey4- .OnJ8dHEJeWk- > .Ts7QPz3pNsA- {
+	border-top-color: transparent;
+	background: var(--f2-bg-canvas);
+}
+html.cinder-shell-ready .vkanknXlxnc- :is(.OnJ8dHEJeWk-, .fXk6dtUE8Qc-) ::-webkit-scrollbar-corner,
+html.cinder-shell-ready .vkanknXlxnc- .fXk6dtUE8Qc-::-webkit-scrollbar-corner {
+	background: var(--f2-bg-canvas) !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- {
+	background: var(--f2-bg-canvas) !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- .Qk5VHyLKkwI- > .PbWfCuawz0Q- {
+	/* Preserve this element's native dimensions; replace only its blue wash. */
+	background: linear-gradient(180deg, rgba(17, 17, 18, .1), rgba(17, 17, 18, .76) 35%, var(--f2-bg-canvas)) !important;
+	backdrop-filter: none !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- .nXL8r1X8zLo- {
+	background: linear-gradient(180deg, rgba(17, 17, 18, .82), var(--f2-bg-canvas)) !important;
+	border-bottom-color: var(--f2-border-subtle) !important;
+	box-shadow: none !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- :is(.dK5e9X-GnA8-, .HXrEg6CEJKI-) {
+	background: var(--f2-bg-canvas) !important;
+	box-shadow: none !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- .dK5e9X-GnA8- :is(.VOsnySr5iHs-, .vUFJxjNDCIM-, ._7f4Zwi0wQiQ-) {
+	background: transparent !important;
+	box-shadow: none !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- .dK5e9X-GnA8- .BkYwzsc5k-w- {
+	background: transparent !important;
+}
+html.cinder-shell-ready .e7kJUePEtDg- .dK5e9X-GnA8- ._3SZtknmYAk4-:focus-within {
+	color: var(--f2-text-primary) !important;
+	background: var(--f2-accent-soft) !important;
+	outline: 2px solid var(--f2-accent) !important;
+	outline-offset: -2px;
+}

@@ -1,0 +1,61 @@
+/* Current Valve desktop hierarchy, not the pre-Vite Steam layout. */
+.sVA9AvgOey4- {
+	position: relative;
+	background: var(--f2-bg-void) !important;
+}
+.sVA9AvgOey4- .d6lC1DgobB8- {
+	background: var(--f2-bg-void) !important;
+	box-shadow: none !important;
+}
+.sVA9AvgOey4- :is(.HlxcAb-IEBU-, .AG1LMhd36Ls-) {
+	background: var(--f2-bg-canvas) !important;
+}
+.cinder-shell-ready .sVA9AvgOey4- .oLRWSnXHl10- {
+	height: var(--f2-header-h) !important;
+	align-items: center;
+}
+.cinder-shell-ready .sVA9AvgOey4- :is(.AvYYV-KXj-0-, .DzHIT5Uwdts-) {
+	display: none !important;
+}
+.cinder-shell-ready .sVA9AvgOey4- .VDQJuFEEWG0- {
+	flex: 0 0 110px !important;
+	opacity: 0;
+	pointer-events: none;
+}
+.cinder-shell-ready .sVA9AvgOey4- .VDQJuFEEWG0- > :not(:has(.Z66xkr0wN6Q-)) {
+	display: none !important;
+}
+.cinder-shell-ready .sVA9AvgOey4- .XE0-5ReyAJc- {
+	padding: 0 var(--f2-dock-gap) var(--f2-dock-gap) var(--f2-dock-offset) !important;
+	min-inline-size: 0;
+}
+.cinder-shell-ready .sVA9AvgOey4- :is(.HlxcAb-IEBU-, .AG1LMhd36Ls-) {
+	min-inline-size: 0;
+	overflow: hidden;
+	border: 1px solid var(--f2-border-subtle);
+	border-radius: var(--f2-radius-lg);
+}
+.cinder-shell-ready .vhl-71y9Fbg- { margin-inline-start: auto; }
+.cinder-shell-ready .vkanknXlxnc-,
+.cinder-shell-ready .vkanknXlxnc- ._4jbG0oe2QO4-:has(> #f2-studio-home) { position: relative; min-inline-size: 0; }
+.cinder-shell-ready .uht8-6ZJUF0- {
+	background: var(--f2-bg-surface) !important;
+	color: var(--f2-text-primary);
+	border-inline-end: 1px solid var(--f2-border-subtle);
+}
+.cinder-shell-ready.f2-studio-active:not(.f2-home-classic) ._4jbG0oe2QO4-:has(> #f2-studio-home) > :not(#f2-studio-home) {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+.cinder-shell-ready:is(.f2-drawer-collapsed, .f2-zen) .vkanknXlxnc- > :is(.uht8-6ZJUF0-, .O6-bj2KvXcU-) {
+	display: none !important;
+}
+.cinder-shell-ready.f2-dock-bottom .sVA9AvgOey4- .XE0-5ReyAJc- {
+	padding: 0 var(--f2-dock-gap) 76px !important;
+}
+.cinder-shell-ready.f2-zen .sVA9AvgOey4- .XE0-5ReyAJc- {
+	padding: 0 var(--f2-dock-gap) var(--f2-dock-gap) !important;
+}
+.cinder-shell-ready .sVA9AvgOey4- :is(.vhl-71y9Fbg-, ._4YWFTMJvaL0-):focus-within {
+	z-index: 9600;
+}

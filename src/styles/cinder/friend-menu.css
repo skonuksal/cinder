@@ -1,0 +1,105 @@
+/* Steam desktop Friends & Chat context menu. The popup title defaults to "Menu".
+   The native popup shell continues to own sizing, placement, focus and dismissal.
+   Scope to Friends content; detached child menus use Steam's own popup styles. */
+@import url("../variables.css");
+
+html.client_chat_frame:not(.GamepadMode) body.ContextMenuPopupBody:has(.JFSzUCtMXFw- > .friendsContextMenu) {
+	background: transparent !important;
+}
+
+.JFSzUCtMXFw-:has(> .n2n5yuvfD-s-.friendsContextMenu) {
+	background: var(--f2-bg-surface) !important;
+	border-radius: var(--f2-radius-md);
+	box-shadow: var(--f2-specular-top), inset 0 0 0 1px var(--f2-border-default) !important;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu {
+	box-sizing: border-box;
+	min-inline-size: 218px;
+	max-inline-size: 340px;
+	gap: 2px;
+	padding: 5px !important;
+	background: transparent !important;
+	color: var(--f2-text-primary);
+	font-family: var(--f2-font-sans);
+}
+
+.n2n5yuvfD-s-.friendsContextMenu :is(._76JQCA2LSJ0-, .contextMenuItem) {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	min-block-size: 30px;
+	padding: 6px 10px !important;
+	border: 0 !important;
+	border-radius: var(--f2-radius-xs) !important;
+	background: transparent !important;
+	color: var(--f2-text-primary) !important;
+	font-size: 13px;
+	line-height: 1.35;
+	white-space: normal !important;
+	overflow-wrap: anywhere;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu :is(._76JQCA2LSJ0-, .contextMenuItem):not(.disabled, [aria-disabled="true"], .contextMenuUnselectable):is(:hover, :focus-visible, ._1Zkw8Hwe0PE-, [aria-expanded="true"]) {
+	background: var(--f2-accent-soft) !important;
+	color: var(--f2-text-primary) !important;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu :is(._76JQCA2LSJ0-, .contextMenuItem):not(.disabled, [aria-disabled="true"]):focus-visible {
+	outline: 2px solid var(--f2-accent) !important;
+	outline-offset: -2px;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu :is(._76JQCA2LSJ0-, .contextMenuItem):is(.disabled, [aria-disabled="true"]):not(.contextMenuUnselectable) {
+	color: var(--f2-text-secondary) !important;
+	background: transparent !important;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu ._1PjdoSdI-Ds- {
+	block-size: 1px;
+	margin: 2px 9px;
+	background: var(--f2-border-default) !important;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu ._14S4-KzfcFY- .zYoYvSs-1ps- {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu ._14S4-KzfcFY- .NAZVjigYLJU- {
+	margin-inline-start: 12px;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu ._14S4-KzfcFY- .SVGIcon_DownArrowContextMenu {
+	fill: var(--f2-text-secondary) !important;
+}
+
+/* Game info is a section heading, not a disabled action. Retain native artwork
+   and icons; separate the title from its corresponding launch/watch actions. */
+.n2n5yuvfD-s-.friendsContextMenu :is(.contextMenuGameTitle, .contextMenuBroadcast, .contextMenuNotAFriend) {
+	background: var(--f2-bg-elevated) !important;
+	color: var(--f2-text-secondary) !important;
+	padding: 7px 10px !important;
+	border-radius: var(--f2-radius-xs);
+}
+
+.n2n5yuvfD-s-.friendsContextMenu .contextMenuGameName {
+	color: var(--f2-text-primary) !important;
+	font-weight: 600;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu .contextMenuGameItem {
+	white-space: normal;
+	max-inline-size: none;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu .contextMenuSectionContent {
+	gap: 2px;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu .contextMenuGameOptions:not(.contextMenuPlayButton) {
+	padding-inline-start: 18px !important;
+}
+
+.n2n5yuvfD-s-.friendsContextMenu .contextMenuGameOptions.contextMenuPartyBeacon {
+	color: var(--f2-status-online) !important;
+}

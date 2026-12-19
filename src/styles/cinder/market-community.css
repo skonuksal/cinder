@@ -1,7 +1,7 @@
-﻿/* ==========================================================================
-   CINDER â€” COMMUNITY MARKET (2026 SSR + LEGACY), COMMUNITY HOME, APP HUBS,
+/* ==========================================================================
+   CINDER — COMMUNITY MARKET (2026 SSR + LEGACY), COMMUNITY HOME, APP HUBS,
    WORKSHOP, DISCUSSIONS & ACTIVITY
-   Complete warm obsidian & ember overhaul â€” zero olive-green / navy leaks
+   Complete warm obsidian & ember overhaul — zero olive-green / navy leaks
    ========================================================================== */
 
 /* ==========================================================================
@@ -315,14 +315,6 @@ body:has(._2gvutDCyWnY-),
 	background-color: var(--f2-accent-soft) !important;
 	border-color: var(--f2-accent-border) !important;
 	color: var(--f2-accent) !important;
-}
-
-/* Hide SSR Footer Clutter Inside Steam Client */
-#CommunityTemplate footer,
-#CommunityTemplate #footer,
-footer._36eiL2GCxdc-,
-footer.blfsYIXtMMw- {
-	display: none !important;
 }
 
 /* ==========================================================================

@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    CINDER — DESIGN SYSTEM TOKENS
    Warm Obsidian Surfaces & Ember Accent Architecture
    ========================================================================== */
@@ -9,15 +9,15 @@
 	--f2-font-body: "Segoe UI Variable Text", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 	--f2-font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
 
-	/* Surface Elevation Ladder */
+	/* Obsidian surfaces and glass */
 	--f2-bg-void: #0b0b0c;
 	--f2-bg-canvas: #111112;
 	--f2-bg-surface: #171719;
 	--f2-bg-elevated: #1e1e21;
 	--f2-bg-hover: #26262a;
 	--f2-bg-active: #2e2e33;
-	--f2-glass-bg: rgba(20, 20, 22, 0.76);
-	--f2-glass-heavy: rgba(16, 16, 18, 0.9);
+	--f2-glass-bg: rgba(20, 20, 22, 0.74);
+	--f2-glass-heavy: rgba(16, 16, 18, 0.88);
 	--f2-glass-light: rgba(255, 255, 255, 0.045);
 
 	/* Hairline Borders & Specular Highlights */

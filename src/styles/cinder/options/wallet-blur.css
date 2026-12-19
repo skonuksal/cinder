@@ -1,12 +1,4 @@
-﻿/* Option: Privacy Blur on Wallet Balance until Hovered */
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC a,
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC .account_balance {
-	filter: blur(5px);
-	transition: filter 0.2s ease;
+/* Privacy opt-in: only the balance is obscured, never the account control. */
+.VqBHOVNze5M-:not(:hover):not(:focus-within) ._36OzmTZ5Kwo- {
+	filter: blur(5px) !important;
 }
-
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC:hover a,
-._1ENHEsrSLcTRtPQFl1F-wL ._3yD46y5pd3zOGR7CzKs0mC:hover .account_balance {
-	filter: blur(0);
-}
-

@@ -1,0 +1,29 @@
+/* The actual downloads route uses these current Valve component classes.
+   Keep its graph, remote device and drag-and-drop behavior native. */
+html.cinder-shell-ready .sVA9AvgOey4- .kBw3oxuz7a0- {
+	background: var(--f2-bg-canvas) !important;
+	color: var(--f2-text-primary);
+}
+html.cinder-shell-ready .kBw3oxuz7a0- :is(.JrWOCrOivs0-.siWAbdBaY88-, .qydqUDB15Ng-.siWAbdBaY88-.elEQn8TwE2Q-) {
+	background: var(--f2-bg-surface) !important;
+}
+html.cinder-shell-ready .kBw3oxuz7a0- .qydqUDB15Ng-.siWAbdBaY88-.elEQn8TwE2Q- .LDZidyvZoS0- {
+	background: transparent !important;
+}
+html.cinder-shell-ready .kBw3oxuz7a0- .jJwiIDfMuJE- .pGpKExu33WQ- {
+	background: var(--f2-border-subtle) !important;
+}
+html.cinder-shell-ready .kBw3oxuz7a0- .PIL45o0G4NE-.bOxxUptzSrE-.MnuiyCnSeUc- {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent) !important;
+}
+html.cinder-shell-ready .kBw3oxuz7a0- :is(._7857uPIMnqs-.DialogButton:enabled, ._7tE4AJWiGR8-) {
+	background: var(--f2-bg-elevated) !important;
+	color: var(--f2-text-primary) !important;
+	border: 1px solid var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-sm) !important;
+}
+html.cinder-shell-ready .kBw3oxuz7a0- :is(._7857uPIMnqs-.DialogButton:enabled, ._7tE4AJWiGR8-):is(:hover, :focus-visible) {
+	background: var(--f2-accent-soft) !important;
+	border-color: var(--f2-accent) !important;
+}

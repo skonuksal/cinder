@@ -215,3 +215,142 @@
 .friendsui-container .title-area-icon.closeButton:hover {
 	background: #e5484d !important;
 }
+
+/* Current Steam desktop chat: native tabs, composer, message times and window trim.
+   Window MatchRegexString is .friendsui-container. Leave controller UI, avatars,
+   presence/voice markers, their visibility rules and message links intact. */
+
+.friendsui-container:not(.GamepadMode) .popup_chat_frame {
+	background: var(--f2-bg-canvas) !important;
+	border-color: var(--f2-border-subtle) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-border-subtle) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .popup_chat_frame.focused {
+	box-shadow: inset 0 0 0 1px var(--f2-border-default) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .titleBarContainer.ChatTabs {
+	border-color: var(--f2-border-subtle) !important;
+	box-shadow: none !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatTabList {
+	background: transparent !important;
+	border-bottom: 0 !important;
+}
+
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw-,
+.friendsui-container:not(.GamepadMode) :is(.chatTabSelector, .chatTabOpenFriendsList, .ChatTabsBackButton) {
+	background: var(--f2-bg-surface) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-border-subtle) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw- {
+	margin-inline-end: 3px;
+}
+
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw-::before,
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw-::after {
+	background: transparent !important;
+}
+
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw-.vkipGY2XbEk- {
+	background: var(--f2-bg-elevated) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-accent-border), inset 0 -2px var(--f2-accent) !important;
+}
+
+.friendsui-container:not(.GamepadMode) :is(.CKeTo7GUttw-, .chatTabSelector, .chatTabOpenFriendsList, .ChatTabsBackButton):hover {
+	background: var(--f2-bg-hover) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .CKeTo7GUttw- .f4-Y24cYh0c-:hover {
+	background: var(--f2-accent-soft) !important;
+	border-radius: var(--f2-radius-xs) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatWindow .chatEntry {
+	background: var(--f2-bg-surface) !important;
+	border-block-start-color: var(--f2-border-subtle) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .pvP8JT4e7EA- {
+	background: var(--f2-bg-canvas) !important;
+	border-radius: var(--f2-radius-sm) !important;
+	box-shadow: inset 0 0 0 1px var(--f2-border-default) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .pvP8JT4e7EA-:focus-within {
+	box-shadow: inset 0 0 0 1px var(--f2-accent-border) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry textarea.FcUxYTJ41iw- {
+	color: var(--f2-text-primary) !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .CVH0kQ-5qJ4- {
+	gap: 3px;
+	margin-inline-start: 3px;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4- {
+	color: var(--f2-text-secondary) !important;
+	background: var(--f2-bg-elevated) !important;
+	border-color: var(--f2-border-default) !important;
+	border-radius: var(--f2-radius-xs) !important;
+	box-shadow: none !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4- svg {
+	color: inherit !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4-:not(:disabled, ._4X5-n9MaD8g-):hover {
+	color: var(--f2-text-primary) !important;
+	background: var(--f2-bg-hover) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4-[type="submit"]:not(:disabled, ._4X5-n9MaD8g-) {
+	color: var(--f2-text-primary) !important;
+	background: var(--f2-accent-deep) !important;
+	border-color: var(--f2-accent-border) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4-[type="submit"]:not(:disabled, ._4X5-n9MaD8g-):hover {
+	background: var(--f2-accent-deep) !important;
+	border-color: var(--f2-accent-hover) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .chatEntry .kzKCSSWaRZ4-:is(:disabled, ._4X5-n9MaD8g-) {
+	color: var(--f2-text-muted) !important;
+	background: var(--f2-bg-surface) !important;
+}
+
+.friendsui-container:not(.GamepadMode) :is(.CKeTo7GUttw-, .chatTabSelector, .chatTabOpenFriendsList, .ChatTabsBackButton, .chatEntry .kzKCSSWaRZ4-):focus-visible {
+	outline: 2px solid var(--f2-accent) !important;
+	outline-offset: -2px;
+}
+
+.friendsui-container:not(.GamepadMode) .ChatMessageBlock .FriendChatTimeStamp {
+	color: var(--f2-text-secondary) !important;
+	border-color: var(--f2-border-default) !important;
+}
+
+.friendsui-container:not(.GamepadMode) .ChatMessageBlock.SingletonMsg .FriendChatTimeStamp {
+	background: linear-gradient(var(--f2-bg-canvas) 60%, transparent) !important;
+}
+
+@media (forced-colors: active) {
+	.friendsui-container:not(.GamepadMode) .CKeTo7GUttw-.vkipGY2XbEk- {
+		outline: 1px solid Highlight !important;
+		outline-offset: -1px;
+	}
+	.friendsui-container:not(.GamepadMode) .chatEntry .pvP8JT4e7EA-:focus-within {
+		outline: 1px solid Highlight !important;
+		outline-offset: -1px;
+	}
+}

@@ -1,0 +1,112 @@
+/* Cinder release polish: preserve native controls, and avoid hard desktop-width spacing. */
+:root:not(.cinder-shell-ready) :is(#f2-topbar, #f2-dock, #f2-studio-home, #f2-pin-backdrop, #f2-cmdk-backdrop) {
+	display: none !important;
+}
+
+html.cinder-shell-ready .gQL2XzFZqMo- {
+	padding-inline: clamp(9px, 1.55vw, 22px) !important;
+}
+
+html.cinder-shell-ready .pcJlQbCSw0s- {
+	padding-inline: clamp(4px, 0.85vw, 10px) !important;
+}
+
+@media (max-width: 900px) {
+	html.cinder-shell-ready .NSmu54j2n44- { gap: 4px !important; }
+	html.cinder-shell-ready .e7kJUePEtDg- .HXrEg6CEJKI- { padding-inline: 14px !important; }
+	html.cinder-shell-ready .dK5e9X-GnA8- { padding-inline: 14px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#f2-topbar *, #f2-dock *, #f2-studio-home * {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* Active only on desktop shell, with native right-hand controls kept separate. */
+#f2-topbar { container-type: inline-size; }
+#f2-omnibar { min-inline-size: 0; }
+#f2-omnibar .f2-omni-label { min-inline-size: 0; }
+#f2-omnibar .f2-omni-label > span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+html.f2-dock-bottom #f2-dock {
+	max-inline-size: calc(100vw - 24px);
+	overflow-x: auto;
+	overflow-y: hidden;
+	justify-content: flex-start;
+	scrollbar-width: thin;
+}
+html.f2-dock-bottom #f2-dock :is(.f2-dock-section, #f2-dock-recents, .f2-dock-divider) {
+	flex-shrink: 0;
+}
+
+@container (max-width: 550px) {
+	#f2-omnibar { inline-size: 34px; flex: 0 0 34px; justify-content: center; padding: 0; margin: 0; }
+	#f2-omnibar :is(.f2-omni-label, .f2-kbd) { display: none; }
+	#f2-omnibar .f2-omni-icon { margin: 0; }
+	#f2-zen-btn { display: none; }
+	#f2-dl-pill { max-inline-size: 104px; }
+	#f2-dl-speed { display: none; }
+}
+@container (max-width: 325px) {
+	#f2-brand-btn span:last-child { display: none; }
+	#f2-reload-btn { display: none; }
+	#f2-dl-pill { display: none; }
+}
+@container (max-width: 240px) {
+	#f2-back-btn, #f2-fwd-btn { display: none; }
+}
+@media (max-width: 820px) {
+	#f2-topbar { gap: 6px; }
+	#f2-studio-home .f2-deck-controls { flex-wrap: wrap; min-inline-size: 0; max-inline-size: 100%; }
+	#f2-studio-home .f2-inline-search { min-inline-size: 0; inline-size: min(210px, 100%); }
+	#f2-studio-home .f2-inline-search:focus { inline-size: min(250px, 100%); }
+}
+
+/* Rounded review panel owns the fill; wrappers must not paint square corners.
+   Restrict this to Steam's review component, not generic Library panels. */
+.uSPWpZWGB-M-:has(> .m0C0ZqW2lAg- > .kz0P-9LLVOU-),
+.uSPWpZWGB-M- > .m0C0ZqW2lAg-:has(> .kz0P-9LLVOU-) {
+	background: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+.uSPWpZWGB-M- .kz0P-9LLVOU- {
+	gap: 12px !important;
+	flex-wrap: wrap !important;
+	min-inline-size: 0;
+	box-sizing: border-box;
+	background-clip: padding-box !important;
+}
+.uSPWpZWGB-M- .kz0P-9LLVOU- .PrqLE6C-l2Y- {
+	flex: 1 1 230px;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+.uSPWpZWGB-M- .kz0P-9LLVOU- .MSV4QYG7EVg- {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+.uSPWpZWGB-M- .kz0P-9LLVOU- :is(.O64vJx8zoz0-, .EyKhYMC02pU-):focus-visible {
+	outline: 2px solid var(--f2-accent) !important;
+	outline-offset: 2px;
+}
+
+/* Keep current Steam's controls and client spacing in the recovery mode. */
+html.cinder-native-mode .sVA9AvgOey4- .XE0-5ReyAJc- {
+	padding: 0 !important;
+}
+
+@media (max-width: 820px) {
+	#f2-studio-home { --cinder-home-gutter: clamp(12px, 2.5vw, 23px); }
+	#f2-studio-home :is(.f2-hero-left, .f2-tabs) { min-inline-size: 0; max-inline-size: 100%; }
+	#f2-studio-home :is(.f2-hero-actions, .f2-tabs) { flex-wrap: wrap; }
+	#f2-studio-home .f2-hero-content { padding-inline: clamp(12px, 2.4vw, 23px); }
+	#f2-hero-title { overflow-wrap: anywhere; }
+}

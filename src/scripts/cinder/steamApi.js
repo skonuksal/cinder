@@ -1,5 +1,6 @@
-﻿/* ==========================================================================
-   CINDER â€” STEAM INTERNAL API BRIDGE & MEDIA HELPERS
+import { DOM } from './steamDom.js';
+/* ==========================================================================
+   CINDER — STEAM INTERNAL API BRIDGE & MEDIA HELPERS
    ========================================================================== */
 
 const CDN_BASE = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
@@ -16,10 +17,8 @@ export function getShared() {
 }
 
 export function isMainSteamWindow() {
-	const cls = document.body ? document.body.className : '';
-	const title = document.title || '';
-	if (/ContextMenu|Supernav|ModalDialog|Toast|Overlay/i.test(cls)) return false;
-	return /SteamUIPopupWindowBody/.test(cls) || /^Steam$/.test(title) || !!document.querySelector('._1ENHEsrSLcTRtPQFl1F-wL');
+	return !!(document.body && document.querySelector(DOM.root) &&
+		document.querySelector(DOM.titlebar + ' ' + DOM.menuTrigger));
 }
 
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
@@ -336,14 +335,19 @@ export function navigateBrowser(url) {
 	} catch (_) {}
 }
 
+// This is the authenticated Steam Community feed, not the Friends & Chat window.
+export const FRIEND_ACTIVITY_URL = 'https:\/\/steamcommunity.com/my/home';
+export function openFriendActivity() { navigateBrowser(FRIEND_ACTIVITY_URL); }
+const isFriendActivity = url => /^https:\/\/steamcommunity\.com\/(?:my|id\/[^/]+|profiles\/\d+)\/home(?:[/?#]|$)/i.test(url || '');
+
 export function getSteamUrl(key, fallback) {
 	const o = getShared();
 	return o?.urlStore?.m_steamUrls?.[key]?.url || fallback;
 }
 
-function getClientHistory() {
+export function getClientHistory() {
 	const o = getShared();
-	return o?.SteamUIStore?.WindowStore?.MainWindowInstance?.m_history || null;
+	return o?.SteamUIStore?.WindowStore?.MainWindowInstance?.m_history || o?.tempNavStore?.m_history || null;
 }
 
 function getBrowserHistory() {
@@ -355,7 +359,7 @@ function isBrowserViewActive() {
 	try {
 		const route = getCurrentRoute();
 		if (['store', 'community', 'market', 'news'].includes(route.nav)) return true;
-		const host = document.querySelector('._1bGewp3tfzqAF6fVTFFUOz');
+		const host = document.querySelector(DOM.browser);
 		if (host && window.getComputedStyle(host).display !== 'none') return true;
 	} catch (_) {}
 	return false;
@@ -495,24 +499,14 @@ export function openSteamProtocol(url) {
 	}
 }
 
-/** Triggers Steam's hidden native root menu anchored directly beneath #f2-brand-btn */
+/** Delegate to the native menu so Steam and Millennium actions stay intact. */
 export function openNativeSteamMenu() {
-	const bar = document.querySelector('._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y');
-	const rootBtns = document.querySelectorAll('._39oUCO1OuizVPwcnnv88no ._3s0lkohH8wU2do0K1il28Y ._2UyOBeiSdBayaFdRa39N2O');
-	const brandBtn = document.getElementById('f2-brand-btn');
-	if (bar && brandBtn) {
-		const rect = brandBtn.getBoundingClientRect();
-		bar.style.setProperty('position', 'fixed', 'important');
-		bar.style.setProperty('top', `${Math.round(rect.top)}px`, 'important');
-		bar.style.setProperty('left', `${Math.round(rect.left)}px`, 'important');
-		bar.style.setProperty('width', `${Math.round(rect.width)}px`, 'important');
-		bar.style.setProperty('height', `${Math.round(rect.height)}px`, 'important');
+	const trigger = document.querySelector(DOM.titlebar + ' ' + DOM.menuTrigger);
+	if (!trigger) {
+		document.documentElement.classList.remove('cinder-shell-ready');
+		return;
 	}
-	if (rootBtns && rootBtns[0]) {
-		rootBtns[0].click();
-	} else {
-		openSteamProtocol('steam://open/settings');
-	}
+	trigger.click();
 }
 
 function isElementActuallyVisible(el) {
@@ -526,9 +520,9 @@ function isElementActuallyVisible(el) {
 export function getCurrentRoute() {
 	const o = getShared();
 	try {
-		const loc = o?.SteamUIStore?.WindowStore?.MainWindowInstance?.m_history?.location
-			|| o?.MainWindowBrowserManager?.m_history?.location;
-		const pathname = loc?.pathname || '';
+		const loc = getClientHistory()?.location || o?.MainWindowBrowserManager?.m_history?.location;
+		const fallback = window.location.pathname;
+		const pathname = loc?.pathname || (/^\/(?:library|downloads|browser)(?:\/|$)/i.test(fallback) ? fallback : '');
 		const strURL = loc?.state?.strURL || o?.MainWindowBrowserManager?.m_strURL || '';
 
 		if (/^\/millennium/i.test(pathname)) {
@@ -549,7 +543,7 @@ export function getCurrentRoute() {
 		if (/^\/library\/collections/i.test(pathname)) {
 			return { nav: 'collections', label: 'Collections', appid: null };
 		}
-		if (/^\/library\/downloads/i.test(pathname)) {
+		if (/^\/(?:library\/)?downloads/i.test(pathname)) {
 			return { nav: 'downloads', label: 'Downloads', appid: null };
 		}
 		if (pathname.startsWith('/library')) {
@@ -558,11 +552,14 @@ export function getCurrentRoute() {
 		if (pathname.startsWith('/browser')) {
 			if (/store\.steampowered\.com\/news/i.test(strURL)) return { nav: 'news', label: 'News', appid: null };
 			if (/store\.steampowered\.com/i.test(strURL)) return { nav: 'store', label: 'Store', appid: null };
+            if (isFriendActivity(strURL) || isFriendActivity(o?.MainWindowBrowserManager?.m_strURL)) {
+                return { nav: 'activity', label: 'Friend Activity', appid: null };
+            }
 			if (/steamcommunity\.com\/market/i.test(strURL)) return { nav: 'market', label: 'Market', appid: null };
 			if (/steamcommunity\.com/i.test(strURL)) return { nav: 'community', label: 'Community', appid: null };
 			return { nav: 'store', label: 'Store', appid: null };
 		}
-		if (pathname && pathname !== '/') {
+		if (pathname && !/^(?:\/)?(?:index\.html)?$/.test(pathname)) {
 			return { nav: 'other', label: 'CINDER', appid: null };
 		}
 	} catch (_) {}
@@ -571,7 +568,10 @@ export function getCurrentRoute() {
 	if (isElementActuallyVisible(document.querySelector('.MillenniumDesktopSidebar'))) {
 		return { nav: 'millennium', label: 'Millennium', appid: null };
 	}
-	if (isElementActuallyVisible(document.querySelector('.LibraryHome'))) {
+	if (isElementActuallyVisible(document.querySelector(DOM.gamePage))) {
+		return { nav: 'library', label: 'Library', appid: null };
+	}
+	if (isElementActuallyVisible(document.querySelector(DOM.homePage))) {
 		return { nav: 'home', label: 'Home', appid: null };
 	}
 	return { nav: 'other', label: 'CINDER', appid: null };

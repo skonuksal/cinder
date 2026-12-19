@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    CINDER — MAIN CLIENT ENTRY STYLESHEET
    ========================================================================== */
 
@@ -8,3 +8,14 @@
 @import url("./src/styles/cinder/home.css");
 @import url("./src/styles/cinder/library.css");
 @import url("./src/styles/cinder/modals.css");
+
+@import url("./src/styles/cinder/desktop-current.css");
+@import url("./src/styles/cinder/finish.css");
+@import url("./src/styles/cinder/menus.css");
+
+@import url("./src/styles/cinder/desktop-restored.css");
+@import url("./src/styles/cinder/game-surface.css");
+@import url("./src/styles/cinder/downloads-current.css");
+@import url("./src/styles/cinder/notifications.css");
+@import url("./src/styles/cinder/settings.css");
+@import url("./src/styles/cinder/friend-menu.css");

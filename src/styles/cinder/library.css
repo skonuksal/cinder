@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    CINDER — LIBRARY, GAME LIST DRAWER, GAME DETAILS PAGE, COLLECTIONS & DOWNLOADS
    100% original standalone Cinder CSS targeting Steam's live Vite classes
    and Millennium-mapped selectors for a unified warm obsidian & ember UI.
@@ -6,8 +6,8 @@
 
 /* Ultra-refined scrollbars everywhere */
 ::-webkit-scrollbar {
-	width: 6px !important;
-	height: 6px !important;
+	width: var(--f2-scrollbar-w, 4px) !important;
+	height: var(--f2-scrollbar-w, 4px) !important;
 	background: transparent !important;
 }
 
@@ -23,12 +23,6 @@
 }
 
 /* Main Library Container Background */
-._3x1HklzyDs4TEjACrRO2tB,
-._1rDh5rXSFZJOqCa4UpnI4z,
-._2PF_m-I5yte3WnQhpcz8RC,
-._35HbMDUqNj3v-llxNlSg1T.bIoyqcxSbys_LNwXBL-qT,
-._357GuN2jOraoBsztl6eEpW,
-._170Npw5h84elypMSQ8zNDI,
 .LclHwcOfHFpwObYMD1HLa {
 	background: var(--f2-bg-canvas) !important;
 	background-image: none !important;
@@ -38,14 +32,6 @@
    LEFT GAME LIST DRAWER — DETACHED EDITORIAL OBSIDIAN PANEL
    Eliminates Steam's #2d333c/#24282f/#171d25 blue-slate gradients completely
    ========================================================================== */
-._9sPoVBFyE_vE87mnZJ5aB {
-	margin: 10px 0 10px 10px !important;
-	border-radius: var(--f2-radius-lg) !important;
-	background: var(--f2-bg-surface) !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	box-shadow: var(--f2-specular-top), var(--f2-shadow-sm) !important;
-	overflow: hidden !important;
-}
 
 .jsz9DAW75D8-,
 ._4jbG0oe2QO4-,
@@ -66,25 +52,9 @@
 	gap: 6px !important;
 }
 
-._20QAC4WMXm8qFE8waUT5oo,
-._2Nq6ov7A1hGcHXVOXNt_OE,
-._2AUVZlzQq67qe3yhLZsPPB,
-._2sYIghGVXJr6tsQVvcryy8,
-.g6MwhS-JgwOuj2uZKbi0K._1vHgYmF_74E0SSuDevSI9j {
-	background: transparent !important;
-	border: none !important;
-}
-
 /* Remove legacy corner clip-path artifacts */
-._2Nq6ov7A1hGcHXVOXNt_OE::before,
-._2AUVZlzQq67qe3yhLZsPPB::before {
-	display: none !important;
-	content: none !important;
-}
 
 /* Game List Header Home & Collections Pill Buttons */
-._3O48LaKWcabKx07xSakDsb,
-._3pSPluBgf0NeR1kkCLWMhR,
 .B9s47JCLQwQ- {
 	background: var(--f2-bg-elevated) !important;
 	background-color: var(--f2-bg-elevated) !important;
@@ -95,7 +65,6 @@
 	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
 }
 
-._3pSPluBgf0NeR1kkCLWMhR:hover,
 .B9s47JCLQwQ-:hover {
 	background: var(--f2-bg-hover) !important;
 	background-color: var(--f2-bg-hover) !important;
@@ -146,10 +115,7 @@
 }
 
 /* Live & Mapped Game List Search Pill */
-.jMO7czlJARs-,
-._20QAC4WMXm8qFE8waUT5oo,
-._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo,
-[data-millennium-plugin~='dwmx'] ._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo {
+.jMO7czlJARs- {
 	position: relative !important;
 	top: unset !important;
 	left: unset !important;
@@ -166,16 +132,12 @@
 	transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
-.jMO7czlJARs-:focus-within,
-._20QAC4WMXm8qFE8waUT5oo:focus-within {
+.jMO7czlJARs-:focus-within {
 	border-color: var(--f2-accent-border) !important;
 	box-shadow: 0 0 0 3px rgba(var(--f2-accent-rgb), 0.12) !important;
 }
 
-.jMO7czlJARs- .S-tynbigxQA-,
-._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS,
-._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU,
-._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU ._1TxHdzOt3OD9ikR3xIseKe {
+.jMO7czlJARs- .S-tynbigxQA- {
 	margin: 0 !important;
 	background: transparent !important;
 	border: none !important;
@@ -193,23 +155,6 @@
 }
 
 /* Game List Row Pills */
-._2-O4ZG0KrnSrzISHBKctFQ {
-	border-radius: var(--f2-radius-sm) !important;
-	margin: 1px 6px !important;
-	padding-left: 10px !important;
-	transition: background 0.15s ease, color 0.15s ease !important;
-}
-
-._1UBpAXP408Ez_L_mXhW5Q9._2-O4ZG0KrnSrzISHBKctFQ,
-._1UBpAXP408Ez_L_mXhW5Q9 ._2-O4ZG0KrnSrzISHBKctFQ {
-	background: var(--f2-accent-soft) !important;
-	color: var(--f2-text-primary) !important;
-	box-shadow: inset 2.5px 0 0 var(--f2-accent) !important;
-}
-
-._2-O4ZG0KrnSrzISHBKctFQ:hover {
-	background: rgba(255, 255, 255, 0.06) !important;
-}
 
 /* ==========================================================================
    GAME DETAIL PAGE — SIGNATURE CINDER EDITORIAL MEDIA EXPERIENCE
@@ -219,8 +164,7 @@
 /* Main Page Body Canvas (replaces Steam's flat #24282f slate grey!) */
 .e7kJUePEtDg-,
 .e7kJUePEtDg- .HXrEg6CEJKI-,
-.Rj-AgYx4Awo- .HXrEg6CEJKI-,
-._39RheXihcN6H2k2muQTjkI ._3fLo166MlaNqP8r8tTyRz ._3Y87YQY56ZCOqhgcZFaDc5.Panel {
+.Rj-AgYx4Awo- .HXrEg6CEJKI- {
 	background: var(--f2-bg-canvas) !important;
 	background-color: var(--f2-bg-canvas) !important;
 }
@@ -235,19 +179,6 @@
 }
 
 /* Hero Banner Seamless Blend into Obsidian Canvas */
-._2OOzYVWIHaKXm6_7sscT9i .Jbe--NUNw7sxbxGsMSjVa {
-	background: linear-gradient(
-		180deg,
-		rgba(17, 17, 18, 0.08) 0%,
-		rgba(17, 17, 18, 0.68) 62%,
-		var(--f2-bg-canvas) 100%
-	) !important;
-	backdrop-filter: blur(16px) !important;
-}
-
-._2OOzYVWIHaKXm6_7sscT9i .OhSdLYuggDtBcWjYP0j_9 {
-	background: var(--f2-bg-canvas) !important;
-}
 
 /* ==========================================================================
    PLAY BAR — SEAMLESS GLASS ACTION DECK (Hero → Play / Stats / Actions)
@@ -283,25 +214,21 @@
 }
 
 /* PLAY / INSTALL / STOP Signature Forged Ember Capsule */
-.-hiWGIFEsJs-,
-._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq._1hhB2Wf7iExA15zh_lDQ_y.Panel {
+.-hiWGIFEsJs- {
 	border-radius: var(--f2-radius-pill) !important;
 	overflow: hidden !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 20px rgba(var(--f2-accent-rgb), 0.28) !important;
 	transition: transform 0.2s var(--f2-ease-spring), box-shadow 0.2s ease !important;
 }
 
-.-hiWGIFEsJs-:hover,
-._1FnJ6dPuknQFQ2RTpKTI16._3cI5TXsFX3bvpR-7EBOtxq._1hhB2Wf7iExA15zh_lDQ_y.Panel:hover {
+.-hiWGIFEsJs-:hover {
 	transform: translateY(-1.5px) scale(1.015) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 26px rgba(var(--f2-accent-rgb), 0.42) !important;
 }
 
 .-hiWGIFEsJs- > .ucMtLnTJ6s4-,
 .ylRSLFomuFU- > .ucMtLnTJ6s4-,
-.ylRSLFomuFU- > .ucMtLnTJ6s4-.HAmKIz4fv-I-,
-._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX.Focusable,
-._1hhB2Wf7iExA15zh_lDQ_y ._3ydigb6zZAjJ0JCDgHwSYA {
+.ylRSLFomuFU- > .ucMtLnTJ6s4-.HAmKIz4fv-I- {
 	background: linear-gradient(135deg, var(--f2-accent-hover) 0%, var(--f2-accent) 55%, var(--f2-accent-deep) 100%) !important;
 	color: var(--f2-text-on-accent) !important;
 	border-radius: 0 !important;
@@ -313,8 +240,7 @@
 }
 
 :not(._8cNcWBbOI1g-) > .ucMtLnTJ6s4-:hover,
-:not(._8cNcWBbOI1g-) > .ylRSLFomuFU- > .ucMtLnTJ6s4-:hover,
-._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX.Focusable:hover {
+:not(._8cNcWBbOI1g-) > .ylRSLFomuFU- > .ucMtLnTJ6s4-:hover {
 	background: linear-gradient(135deg, #ff8585 0%, var(--f2-accent-hover) 55%, var(--f2-accent) 100%) !important;
 	color: var(--f2-text-on-accent) !important;
 }
@@ -329,15 +255,6 @@
 	background: var(--f2-bg-elevated) !important;
 	color: var(--f2-text-muted) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
-}
-
-._2q-gZ3XJzlvSGHSF-GvSmi._2AzIX5kl9k6JnxLfR5H4kX.Focusable {
-	background: var(--f2-accent-deep) !important;
-	border-radius: 0 var(--f2-radius-pill) var(--f2-radius-pill) 0 !important;
-}
-
-._2q-gZ3XJzlvSGHSF-GvSmi._2AzIX5kl9k6JnxLfR5H4kX.Focusable:hover {
-	background: var(--f2-accent) !important;
 }
 
 /* Play Bar Stats Chips (LAST PLAYED, PLAY TIME, ACHIEVEMENTS) */
@@ -375,8 +292,7 @@
 
 /* Right-Side Circular Action Icons (Gear, Controller, Info, Favorite) */
 ._9bDYflwE-1c-,
-.NqRpsQEXuPQ-,
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q- {
+.NqRpsQEXuPQ- {
 	width: 36px !important;
 	height: 36px !important;
 	border-radius: 50% !important;
@@ -389,8 +305,7 @@
 }
 
 ._9bDYflwE-1c-:hover,
-.NqRpsQEXuPQ-:hover,
-.lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:hover {
+.NqRpsQEXuPQ-:hover {
 	background: rgba(255, 255, 255, 0.11) !important;
 	border-color: var(--f2-border-default) !important;
 	color: var(--f2-text-primary) !important;
@@ -427,8 +342,7 @@
 	padding: 2px 0 !important;
 }
 
-.BkYwzsc5k-w- ._3SZtknmYAk4-,
-.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ {
+.BkYwzsc5k-w- ._3SZtknmYAk4- {
 	border-radius: var(--f2-radius-pill) !important;
 	padding: 3px 12px !important;
 	line-height: 18px !important;
@@ -441,8 +355,7 @@
 	transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
 }
 
-.BkYwzsc5k-w- ._3SZtknmYAk4-:hover,
-.DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
+.BkYwzsc5k-w- ._3SZtknmYAk4-:hover {
 	background: var(--f2-accent-soft) !important;
 	border-color: var(--f2-accent-border) !important;
 	color: var(--f2-text-primary) !important;
@@ -486,13 +399,8 @@
 .EbDIB4Z1fD4-.zWuReAvfrRg-,
 .B3X4R97bY4U- .vjd5KpwzfsQ-,
 .cxuA3O9vbSY-,
-._31ptFGGMZrSQc5BCX1e5lm._3KfxIwlXEvum7FCD_AM2_t,
 .yJLy7HDLJT44C1fcm6lPI.Panel,
-.By7D93oEZkZtBeg23NDoR._1AYE16384J_ecLpN0sEYc5.UVeN0kaD3zv1feMj_mMw5,
-._39Zk32AvV5cr6g-83IVRVS.UVeN0kaD3zv1feMj_mMw5,
-.LibriMVXcLl1HB60ZUp78.Panel,
-._3BFcmjAaMyP6GTPwc0VyWi.MediumRightPanel,
-.MyNb5dG3FsBnKdp8j_ntk {
+.LibriMVXcLl1HB60ZUp78.Panel {
 	background: var(--f2-bg-surface) !important;
 	background-color: var(--f2-bg-surface) !important;
 	background-image: none !important;
@@ -780,18 +688,6 @@ body.DesktopUI,
 }
 
 /* Game Cover Cards in Collections & Classic Shelves */
-._1pwP4eeP1zQD7PEgmsep0W,
-._2tDv0EeJIdDmZLyfUE63t1,
-.UVeN0kaD3zv1feMj_mMw5 .NEMXhMlqXOCJwfgWlHXhT {
-	border-radius: var(--f2-radius-md) !important;
-	overflow: hidden !important;
-	transition: transform 0.24s var(--f2-ease-spring), box-shadow 0.24s ease !important;
-}
-
-._1pwP4eeP1zQD7PEgmsep0W:hover {
-	transform: translateY(-4px) scale(1.02) !important;
-	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--f2-accent-border) !important;
-}
 
 /* ==========================================================================
    COLLECTIONS PAGE — UNIFIED OBSIDIAN BENTO
@@ -823,10 +719,6 @@ body.DesktopUI,
 }
 
 /* Override legacy Windows blue toggle/pill highlight */
-.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q,
-.HijmccPB1BKyhOwhX1EVl._3-_jME_xsuvgT3Dvq4bw_q:hover {
-	background: var(--f2-accent) !important;
-}
 
 /* ==========================================================================
    DOWNLOADS PAGE — FULL CINDER OBSIDIAN INTEGRITY
@@ -843,11 +735,7 @@ body.DesktopUI,
 .DownloadsPage .SectionList,
 .DownloadsPage .EmptyList,
 .Z6wLCsR5it0hjFblgrb6,
-.SEmVpmXrYVl3OxL1sDFTg,
-._1l0LmmqDUXH19SjfELddn7,
-._2Dd4T78PcCTUVgOtDGFY5j,
-._1ugNiylO2vKXhirsGocAxa,
-._3KDkLoCR8OM8xfdQysKn9t {
+.SEmVpmXrYVl3OxL1sDFTg {
 	background: var(--f2-bg-canvas) !important;
 	background-color: var(--f2-bg-canvas) !important;
 	background-image: none !important;
@@ -858,8 +746,7 @@ body.DesktopUI,
 .DownloadsPage .GraphAndStats,
 .DownloadsPage .HeroContainer,
 .DownloadsPage .HeroAndLogo,
-.DownloadsPage .HeroAndLogo.Empty,
-.WYgDg9NyCcMIVuMyZ_NBC {
+.DownloadsPage .HeroAndLogo.Empty {
 	background:
 		radial-gradient(ellipse 65% 120% at 15% 0%, rgba(var(--f2-accent-rgb), 0.14) 0%, transparent 65%),
 		var(--f2-bg-surface) !important;
@@ -869,8 +756,7 @@ body.DesktopUI,
 }
 
 /* Downloads Queue & Scheduled Cards */
-.DownloadsPage .SectionItem,
-._1VNuYHM6BPBOJspC6zPf5r {
+.DownloadsPage .SectionItem {
 	background: var(--f2-bg-surface) !important;
 	border: 1px solid var(--f2-border-subtle) !important;
 	border-radius: var(--f2-radius-lg) !important;
@@ -878,9 +764,7 @@ body.DesktopUI,
 	transition: background 0.18s ease, border-color 0.18s ease !important;
 }
 
-.DownloadsPage .SectionItem:hover,
-._1VNuYHM6BPBOJspC6zPf5r:hover,
-._1VNuYHM6BPBOJspC6zPf5r._3-SbBb63lDnu6LzKV-q3Cg {
+.DownloadsPage .SectionItem:hover {
 	background: var(--f2-bg-elevated) !important;
 	border-color: var(--f2-border-default) !important;
 	border-radius: var(--f2-radius-lg) !important;
@@ -909,9 +793,7 @@ body.DesktopUI,
 
 /* Downloads Icon-Only Action Buttons (Gear, Download Now, Pause, Remove) */
 .DownloadsPage button.DialogButton:has(> svg:only-child),
-.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child),
-button._3oavRVhIS9tC3vBsFT4Ggi.DialogButton._DialogLayout.Secondary.Focusable,
-button._3Tfp8-wTAttW3WVa_X9JVC.DialogButton._DialogLayout.Secondary.Focusable {
+.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child) {
 	width: 36px !important;
 	height: 36px !important;
 	min-width: 36px !important;
@@ -928,19 +810,14 @@ button._3Tfp8-wTAttW3WVa_X9JVC.DialogButton._DialogLayout.Secondary.Focusable {
 }
 
 .DownloadsPage button.DialogButton:has(> svg:only-child):hover,
-.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child):hover,
-button._3oavRVhIS9tC3vBsFT4Ggi.DialogButton._DialogLayout.Secondary.Focusable:hover,
-button._3Tfp8-wTAttW3WVa_X9JVC.DialogButton._DialogLayout.Secondary.Focusable:hover {
+.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child):hover {
 	background: var(--f2-accent-soft) !important;
 	border-color: var(--f2-accent-border) !important;
 	color: var(--f2-accent) !important;
 }
 
 .DownloadsPage button.DialogButton:has(> svg:only-child) svg,
-.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child) svg,
-._3oavRVhIS9tC3vBsFT4Ggi svg,
-._3Tfp8-wTAttW3WVa_X9JVC svg,
-._1VNuYHM6BPBOJspC6zPf5r ._3oavRVhIS9tC3vBsFT4Ggi svg {
+.DownloadsPage button.DialogButton:has(> .SVGIcon_Button:only-child) svg {
 	transform: none !important;
 	width: 17px !important;
 	height: 17px !important;

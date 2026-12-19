@@ -1,7 +1,4 @@
-﻿/* Option: Floating Bottom Dock (VisionOS / macOS centered pill) */
-._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
-	padding: 0 var(--f2-dock-gap) 76px var(--f2-dock-gap) !important;
-}
+/* Option: Floating Bottom Dock (VisionOS / macOS centered pill) */
 
 #f2-dock {
 	left: 50% !important;
@@ -76,4 +73,3 @@
 .f2-orb-btn:hover {
 	transform: scale(1.14) translateY(-4px) !important;
 }
-

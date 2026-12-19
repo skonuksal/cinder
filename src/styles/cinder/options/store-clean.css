@@ -1,4 +1,4 @@
-﻿/* Option: Declutter Steam Store & Community Chrome (Native Boutique Feel) */
+/* Option: Declutter Steam Store & Community Chrome (Native Boutique Feel) */
 #global_header,
 #footer,
 #footer_spacer,
@@ -9,3 +9,7 @@
 	display: none !important;
 }
 
+
+#CommunityTemplate footer, footer._36eiL2GCxdc-, footer.blfsYIXtMMw- {
+	display: none !important;
+}

@@ -1,8 +1,8 @@
-﻿/* ==========================================================================
-   CINDER â€” MODALS, SETTINGS, MENUS, NOTIFICATIONS & LOGIN
+/* ==========================================================================
+   CINDER — MODALS, SETTINGS, MENUS, NOTIFICATIONS & LOGIN
    ========================================================================== */
 
-/* Dialog Buttons â€” Tactile Pills (never crush square icon-only buttons!) */
+/* Dialog Buttons — Tactile Pills (never crush square icon-only buttons!) */
 :where(.DialogButton) {
 	background: var(--f2-bg-elevated) !important;
 	border: 1px solid var(--f2-border-default) !important;
@@ -73,91 +73,18 @@
 
 /* Modal Windows & Groupboxes */
 .ModalDialogPopup .LclHwcOfHFpwObYMD1HLa,
-.ModalDialogPopup .DialogContent,
-.ModalDialogPopup ._2kwFFHckg8jvnwJfg9-la8,
-.ModalDialogPopup ._2y2tUbsMx8OIwkimGSyHmb,
-.ModalDialogPopup ._1I3NifxqTHCkE-2DeritAs.DesktopUI,
-.ModalDialogPopup .DesktopUI ._1I3NifxqTHCkE-2DeritAs {
+.ModalDialogPopup .DialogContent {
 	background: var(--f2-bg-canvas) !important;
 }
 
-.ModalDialogPopup ._134yW7SKfZYwmvwlUElGx-,
-.ModalDialogPopup ._1d8CbcBnA6t3lsxYdnMv1h,
-.ModalDialogPopup ._3f3VJUtyLXUf_JDFE-BaQ6 {
-	background: var(--f2-bg-surface) !important;
-	border: 1px solid var(--f2-border-subtle) !important;
-	border-radius: var(--f2-radius-lg) !important;
-	box-shadow: var(--f2-specular-top) !important;
-}
-
-.ModalDialogPopup ._1-vlriAtKYDViAEunue4VO,
 .ModalDialogPopup .settings_item {
 	border-radius: var(--f2-radius-md) !important;
 	transition: background 0.16s ease, color 0.16s ease !important;
 }
 
-.ModalDialogPopup ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7,
 .ModalDialogPopup .settings_item.selected {
 	background: var(--f2-accent-soft) !important;
 	color: var(--f2-accent) !important;
-}
-
-/* Context Menus & Popups — Frosted Floating Cards */
-.PP7LM0Ow1K5qkR8WElLpt.visible._2yAm5LY_eu-Vg_52l0HFlM,
-:where(.DialogMenuPosition)._1ZpBQtDqcKBbfIIv01Vs1R.visible:not(:has(.Y-UitQZyw1I-)),
-:where(.DialogMenuPosition)._2Sj4-UDM-dHSxtxwQ_Pwwz.visible:not(:has(.Y-UitQZyw1I-)) {
-	background: var(--f2-glass-heavy) !important;
-	border: 1px solid var(--f2-border-default) !important;
-	border-radius: var(--f2-radius-lg) !important;
-	backdrop-filter: blur(26px) saturate(140%) !important;
-	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
-	padding: 6px !important;
-}
-
-/* Strip inner Steam #3d4450 fill & double border on Account / Context menus */
-body.DesktopUI .Y-UitQZyw1I- > div,
-.Y-UitQZyw1I- > div,
-.Y-UitQZyw1I- > div.DesktopUI,
-.DesktopUI .Y-UitQZyw1I- > div {
-	background: transparent !important;
-	background-color: transparent !important;
-	background-image: none !important;
-	border: none !important;
-	box-shadow: none !important;
-	padding: 0 !important;
-}
-
-.FmcppMZdOcg- .B-2aWlfRh60-,
-.FmcppMZdOcg- ._36OzmTZ5Kwo-,
-.B-2aWlfRh60-,
-._36OzmTZ5Kwo- {
-	color: var(--f2-accent) !important;
-}
-
-/* Remove legacy noise ::before overlay that lacked pointer-events: none on root menus */
-.PP7LM0Ow1K5qkR8WElLpt.visible._2yAm5LY_eu-Vg_52l0HFlM::before {
-	display: none !important;
-	pointer-events: none !important;
-}
-
-._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-,
-.Y-UitQZyw1I- .v-diYmvQeTY-,
-.contextMenuItem {
-	border-radius: var(--f2-radius-sm) !important;
-	transition: background 0.14s ease !important;
-}
-
-._2jXHP0742MyApMUVUM8IFn._2uiDecKkKjAq7nimy3uLhG:hover,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:hover,
-body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:focus,
-.Y-UitQZyw1I- .v-diYmvQeTY-.Focusable:focus,
-.Y-UitQZyw1I- .v-diYmvQeTY-:hover,
-.Y-UitQZyw1I- .v-diYmvQeTY-:focus,
-.contextMenuItem:hover {
-	background: var(--f2-accent-soft) !important;
-	background-color: var(--f2-accent-soft) !important;
-	color: var(--f2-text-primary) !important;
 }
 
 /* Modal Glass Overlay Wrapper */
@@ -169,7 +96,7 @@ body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:focus,
 	box-shadow: var(--f2-specular-top), var(--f2-shadow-lg) !important;
 }
 
-/* Notification Toasts â€” Floating Capsules */
+/* Notification Toasts — Floating Capsules */
 .DesktopToastPopup,
 .DesktopToastPopup > div {
 	border-radius: var(--f2-radius-lg) !important;
@@ -248,4 +175,3 @@ body.DesktopUI .Y-UitQZyw1I- .v-diYmvQeTY-:focus,
 	background: var(--f2-bg-canvas) !important;
 	border-color: var(--f2-border-subtle) !important;
 }
-

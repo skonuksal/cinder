@@ -1,3 +1,5 @@
+import { toggleUpNext } from './upNext.js';
+import { DOM } from './steamDom.js';
 /* ==========================================================================
    CINDER — GLOBAL COMMAND PALETTE (Ctrl+K)
    Fuzzy-search games, launch immediately (Shift+Enter), jump anywhere
@@ -15,6 +17,7 @@ import {
 	navigateBrowser,
 	getSteamUrl,
 	openSteamProtocol,
+	openFriendActivity,
 	iconUrls,
 	imgChain,
 	formatHours,
@@ -44,8 +47,9 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 					<span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
 					<span><kbd>Enter</kbd> Open</span>
 					<span><kbd>Shift+Enter</kbd> Play</span>
+					<span><kbd>Alt+Enter</kbd> Up Next</span>
 				</div>
-				<span>Cinder</span>
+				<span id="f2-cmdk-queue-status" role="status" aria-live="polite">Cinder</span>
 			</div>
 		</div>
 	`;
@@ -78,6 +82,15 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 			{
 				type: 'action',
 				group: 'Actions',
+                title: 'Edit Dock Tabs',
+                sub: 'Show, hide, or reorder destinations without changing pinned games',
+                icon: ICONS.dock,
+                keywords: 'edit customize dock tabs navigation reorder show hide',
+                run: () => ShellState.openDockEditor(),
+            },
+            {
+                type: 'action',
+                group: 'Actions',
 				title: 'Pick Random Installed Game',
 				sub: 'Open a random installed game from your library',
 				icon: ICONS.shuffle,
@@ -177,6 +190,24 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 			{
 				type: 'action',
 				group: 'Navigation',
+                title: 'Open Friend Activity',
+                sub: 'Open your official Steam Community activity feed',
+                icon: ICONS.activityFeed,
+                keywords: 'friend activity feed achievements games community',
+                run: openFriendActivity,
+            },
+            {
+                type: 'action',
+                group: 'Navigation',
+                title: 'Open Native Steam Library Home',
+                sub: 'Use Steam Home and its Recent Friend Activity shelf',
+                icon: ICONS.home,
+                keywords: 'native steam library shelf recent friend activity classic',
+                run: () => { ShellState.setHomeMode(true); navigateLibrary('/library/home'); },
+            },
+            {
+                type: 'action',
+                group: 'Navigation',
 				title: 'Open Friends',
 				sub: 'Open Friends List & Chat',
 				icon: ICONS.friends,
@@ -200,6 +231,15 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 				icon: ICONS.settings,
 				keywords: 'settings preferences options',
 				run: () => openSteamProtocol('steam://open/settings'),
+			},
+			{
+				type: 'action',
+				group: 'Navigation',
+				title: 'Steam Announcements',
+				sub: 'Open the native Steam announcements window',
+				icon: ICONS.news,
+				keywords: 'news megaphone updates announcements',
+				run: () => openSteamProtocol('steam://url/SteamAnnouncements'),
 			},
 			{
 				type: 'action',
@@ -330,7 +370,10 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 				]
 			: [];
 
-		items = [...gameMatches, ...storeSearchItem, ...actionMatches];
+        // An exact command beats speculative Store search; game search order is otherwise unchanged.
+        const exact = q && actionMatches.find(item => item.title.toLocaleLowerCase() === q.toLocaleLowerCase());
+        items = exact ? [exact, ...gameMatches, ...storeSearchItem, ...actionMatches.filter(item => item !== exact)]
+            : [...gameMatches, ...storeSearchItem, ...actionMatches];
 		selectedIdx = 0;
 
 		listEl.textContent = '';
@@ -431,6 +474,11 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 		});
 	}
 
+	function queueItem(item) {
+		const status = backdrop.querySelector('#f2-cmdk-queue-status');
+		status.textContent = item?.type === 'game' ? toggleUpNext(item.app.appid) : 'Select a game for Up Next';
+	}
+
 	function executeItem(item, launchImmediately = false) {
 		if (!item) return;
 		close();
@@ -450,7 +498,7 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 	function setBrowserVisibility(visible) {
 		try {
 			const browser = getShared()?.MainWindowBrowserManager?.m_browser;
-			const host = document.querySelector('._1bGewp3tfzqAF6fVTFFUOz');
+			const host = document.querySelector(DOM.browser);
 			const isBrowserVisible = host && window.getComputedStyle(host).display !== 'none';
 			if (!visible && isBrowserVisible) {
 				browser?.SetVisible?.(false);
@@ -462,22 +510,26 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 		} catch (_) {}
 	}
 
+	let returnFocus;
 	function open() {
-		setBrowserVisibility(false);
-		backdrop.classList.add('is-open');
+		if (backdrop.classList.contains('is-open')) return;
+		returnFocus = document.activeElement;
 		input.value = '';
+		backdrop.querySelector('#f2-cmdk-queue-status').textContent = 'Cinder';
 		renderList('');
-		try {
-			window.focus();
-		} catch (_) {}
-		requestAnimationFrame(() => input.focus());
-		setTimeout(() => input.focus(), 50);
+		backdrop.classList.add('is-open');
+		setBrowserVisibility(false);
+		requestAnimationFrame(() => {
+			if (backdrop.classList.contains('is-open')) input.focus();
+		});
 	}
 
 	function close() {
+		if (!backdrop.classList.contains('is-open')) return;
 		backdrop.classList.remove('is-open');
-		input.blur();
 		setBrowserVisibility(true);
+		if (returnFocus?.isConnected) returnFocus.focus();
+		returnFocus = null;
 	}
 
 	function toggle() {
@@ -486,11 +538,14 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 	}
 
 	input.addEventListener('input', () => renderList(input.value));
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape' || !backdrop.classList.contains('is-open')) return;
+		e.preventDefault();
+		e.stopPropagation();
+		close();
+	}, true);
 	input.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') {
-			e.preventDefault();
-			close();
-		} else if (e.key === 'ArrowDown') {
+		if (e.key === 'ArrowDown') {
 			e.preventDefault();
 			setSelection(selectedIdx + 1);
 		} else if (e.key === 'ArrowUp') {
@@ -498,7 +553,8 @@ export function initCommandPalette({ onOpenPinManager } = {}) {
 			setSelection(selectedIdx - 1);
 		} else if (e.key === 'Enter') {
 			e.preventDefault();
-			executeItem(items[selectedIdx], e.shiftKey);
+			if (e.altKey) queueItem(items[selectedIdx]);
+			else executeItem(items[selectedIdx], e.shiftKey);
 		}
 	});
 

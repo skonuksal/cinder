@@ -1,3 +1,4 @@
+import { DOM } from './steamDom.js';
 /* ==========================================================================
    CINDER — SHELL (TOP BAR, FLOATING DOCK, PINNED GAMES, LIVE DOWNLOAD PILL)
    ========================================================================== */
@@ -15,10 +16,12 @@ import {
 	openGamePage,
 	launchGame,
 	openSteamProtocol,
+	openFriendActivity,
 	openNativeSteamMenu,
 	goBack,
 	goForward,
 	getNavHistoryState,
+	getClientHistory,
 	reloadCurrentView,
 	iconUrls,
 	heroUrls,
@@ -69,7 +72,51 @@ function writePinnedIds(ids) {
 	}
 }
 
+const DOCK_TAB_KEY = 'cinder_dock_tabs_v1';
+const DOCK_TABS = Object.freeze({ home: 'Home', collections: 'Collections', store: 'Store', community: 'Community', activity: 'Friend Activity', market: 'Market', news: 'News', downloads: 'Downloads', friends: 'Friends & Chat', settings: 'Settings' });
+const defaultTabs = () => Object.keys(DOCK_TABS).map(id => ({id, shown: true}));
+
+function readDockTabs() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(DOCK_TAB_KEY) || 'null');
+        if (!Array.isArray(parsed)) return defaultTabs();
+        const tabs = new Map();
+        for (const state of parsed) {
+            if (state && Object.hasOwn(DOCK_TABS, state.id)) tabs.set(state.id, {id: state.id, shown: state.id === 'home' || state.shown !== false});
+        }
+        return [...tabs.values(), ...defaultTabs().filter(tab => !tabs.has(tab.id))];
+    } catch (_) { return defaultTabs(); }
+}
+
+let drawerPreferenceChosen = false;
+function syncDrawerPreference() {
+    if (drawerPreferenceChosen) return;
+    const saved = localStorage.getItem(STORAGE.DRAWER);
+    const configured = getComputedStyle(document.documentElement).getPropertyValue('--cinder-drawer-default').trim() === 'hidden';
+    document.documentElement.classList.toggle('f2-drawer-collapsed', saved === '1' || (saved === null && configured));
+}
+function syncDrawerControl() {
+    try { syncDrawerPreference(); } catch (_) {}
+    const button = document.getElementById('f2-drawer-btn');
+    if (!button) return;
+    const root = document.documentElement;
+    const expanded = !root.classList.contains('f2-drawer-collapsed') && !root.classList.contains('f2-zen');
+    const label = expanded ? 'Hide game list' : 'Show game list';
+    button.classList.toggle('is-active', expanded);
+    if (button.getAttribute('aria-label') !== label) {
+        button.setAttribute('aria-expanded', String(expanded));
+        button.setAttribute('aria-label', label);
+        button.title = label + ' (Ctrl+B)';
+    }
+    const pane = document.querySelector(DOM.libraryRoot)?.querySelector(':scope > .uht8-6ZJUF0-');
+    if (pane) {
+        if (!pane.id) pane.id = 'cinder-native-game-list';
+        if (button.getAttribute('aria-controls') !== pane.id) button.setAttribute('aria-controls', pane.id);
+    } else if (button.hasAttribute('aria-controls')) button.removeAttribute('aria-controls');
+}
+
 export const ShellState = {
+    openDockEditor() { document.dispatchEvent(new Event('cinder-edit-dock')); },
 	setStartupPage(mode) {
 		if (!mode || mode === 'reset') {
 			localStorage.removeItem(STORAGE.STARTUP);
@@ -90,18 +137,30 @@ export const ShellState = {
 		localStorage.setItem(STORAGE.DOCK, isBottom ? 'bottom' : 'left');
 	},
 	toggleDrawer() {
-		const collapsed = document.documentElement.classList.toggle('f2-drawer-collapsed');
-		localStorage.setItem(STORAGE.DRAWER, collapsed ? '1' : '0');
-		document.getElementById('f2-drawer-btn')?.classList.toggle('is-active', !collapsed);
+        drawerPreferenceChosen = true;
+        const root = document.documentElement;
+        let collapsed;
+        if (root.classList.contains('f2-zen')) {
+            this.toggleZen();
+            root.classList.remove('f2-drawer-collapsed');
+            collapsed = false;
+        } else collapsed = root.classList.toggle('f2-drawer-collapsed');
+        try { localStorage.setItem(STORAGE.DRAWER, collapsed ? '1' : '0'); } catch (_) {}
+        syncDrawerControl();
 	},
 	toggleZen() {
 		const zen = document.documentElement.classList.toggle('f2-zen');
-		localStorage.setItem(STORAGE.ZEN, zen ? '1' : '0');
+		try { localStorage.setItem(STORAGE.ZEN, zen ? '1' : '0'); } catch (_) {}
 		document.getElementById('f2-zen-btn')?.classList.toggle('is-active', zen);
+        syncDrawerControl();
 	},
 	toggleHomeMode() {
-		const classic = document.documentElement.classList.toggle('f2-home-classic');
-		localStorage.setItem(STORAGE.HOME_CLASSIC, classic ? '1' : '0');
+        this.setHomeMode(!document.documentElement.classList.contains('f2-home-classic'));
+    },
+    setHomeMode(classic) {
+        document.documentElement.classList.toggle('f2-home-classic', classic);
+        try { localStorage.setItem(STORAGE.HOME_CLASSIC, classic ? '1' : '0'); } catch (_) {}
+        document.dispatchEvent(new Event('cinder-home-mode'));
 	},
 	restorePreferences() {
 		localStorage.removeItem('f2_palette');
@@ -109,9 +168,7 @@ export const ShellState = {
 		if (localStorage.getItem(STORAGE.DOCK) === 'bottom') {
 			document.documentElement.classList.add('f2-dock-bottom');
 		}
-		if (localStorage.getItem(STORAGE.DRAWER) === '1') {
-			document.documentElement.classList.add('f2-drawer-collapsed');
-		}
+        syncDrawerPreference();
 		if (localStorage.getItem(STORAGE.ZEN) === '1') {
 			document.documentElement.classList.add('f2-zen');
 		}
@@ -140,8 +197,9 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 				<button id="f2-back-btn" class="f2-icon-btn" type="button" title="Back">${ICONS.back}</button>
 				<button id="f2-fwd-btn" class="f2-icon-btn" type="button" title="Forward">${ICONS.forward}</button>
 				<button id="f2-reload-btn" class="f2-icon-btn" type="button" title="Refresh">${ICONS.reload}</button>
-				<button id="f2-drawer-btn" class="f2-icon-btn" type="button" title="Game List (Ctrl+B)">${ICONS.drawer}</button>
+				<button id="f2-drawer-btn" class="f2-icon-btn" type="button" aria-expanded="true" title="Hide game list (Ctrl+B)">${ICONS.drawer}</button>
 			</div>
+			<button id="f2-home-mode" class="f2-icon-btn" type="button" hidden>${ICONS.home}<span></span></button>
 		</div>
 
 		<button id="f2-omnibar" type="button" title="Search & Commands (Ctrl+K)">
@@ -167,6 +225,21 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		</div>
 	`;
 	document.body.appendChild(topbar);
+	const titlebar = document.querySelector(DOM.titlebar);
+	function fitNativeControls() {
+		const controls = Array.from(titlebar?.querySelectorAll('.vhl-71y9Fbg-, ._4YWFTMJvaL0-') ?? []);
+		const visible = controls.map(el => el.getBoundingClientRect()).filter(rect => rect.width > 0 && rect.height > 0);
+		const reserved = visible.length ? Math.max(100, window.innerWidth - Math.min(...visible.map(rect => rect.left)) + 8) : 290;
+		topbar.style.setProperty('--cinder-native-reserved', reserved + 'px');
+	}
+	fitNativeControls();
+	window.addEventListener('resize', fitNativeControls);
+	if (titlebar && typeof ResizeObserver !== 'undefined') {
+		const observer = new ResizeObserver(fitNativeControls);
+		observer.observe(titlebar);
+		titlebar.querySelectorAll('.vhl-71y9Fbg-, ._4YWFTMJvaL0-').forEach(el => observer.observe(el));
+	}
+
 
 	/* ---- 2. Build Floating Spatial Dock ---- */
 	const dock = document.createElement('nav');
@@ -178,7 +251,8 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 			<button class="f2-dock-btn" data-nav="collections" data-tooltip="Collections" type="button">${ICONS.collections}</button>
 			<button class="f2-dock-btn" data-nav="store" data-tooltip="Store" type="button">${ICONS.store}</button>
 			<button class="f2-dock-btn" data-nav="community" data-tooltip="Community" type="button">${ICONS.community}</button>
-			<button class="f2-dock-btn" data-nav="market" data-tooltip="Market" type="button">${ICONS.market}</button>
+			<button class="f2-dock-btn" data-nav="activity" data-tooltip="Friend Activity" type="button">${ICONS.activityFeed}</button>
+            <button class="f2-dock-btn" data-nav="market" data-tooltip="Market" type="button">${ICONS.market}</button>
 			<button class="f2-dock-btn" data-nav="news" data-tooltip="News" type="button">${ICONS.news}</button>
 		</div>
 
@@ -193,6 +267,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 			</button>
 			<button class="f2-dock-btn" data-nav="friends" data-tooltip="Friends" type="button">${ICONS.friends}</button>
 			<button class="f2-dock-btn" data-nav="settings" data-tooltip="Settings" type="button">${ICONS.settings}</button>
+            <button class="f2-dock-btn" id="f2-dock-edit" aria-label="Edit Dock Tabs" data-tooltip="Edit Dock Tabs" title="Edit Dock Tabs" type="button">${ICONS.dock}</button>
 		</div>
 	`;
 	document.body.appendChild(dock);
@@ -203,7 +278,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	const reloadBtn = topbar.querySelector('#f2-reload-btn');
 	const drawerBtn = topbar.querySelector('#f2-drawer-btn');
 	const zenBtn = topbar.querySelector('#f2-zen-btn');
-	drawerBtn.classList.toggle('is-active', !document.documentElement.classList.contains('f2-drawer-collapsed'));
+	syncDrawerControl();
 	zenBtn.classList.toggle('is-active', document.documentElement.classList.contains('f2-zen'));
 
 	function syncNavButtons() {
@@ -240,7 +315,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	});
 	topbar.querySelector('#f2-dl-pill').addEventListener('click', () => navigateLibrary('/library/Downloads'));
 
-	dock.querySelectorAll('.f2-dock-btn').forEach((btn) => {
+	dock.querySelectorAll('[data-nav]').forEach((btn) => {
 		btn.addEventListener('click', () => {
 			const nav = btn.dataset.nav;
 			switch (nav) {
@@ -259,6 +334,9 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 				case 'community':
 					navigateBrowser(getSteamUrl('CommunityHome', 'https://steamcommunity.com/'));
 					break;
+				case 'activity':
+					openFriendActivity();
+					break;
 				case 'market':
 					navigateBrowser(getSteamUrl('CommunityMarket', 'https://steamcommunity.com/market/'));
 					break;
@@ -275,10 +353,117 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		});
 	});
 
+    const tabArea = dock.querySelector('.f2-dock-section');
+    const editorTrigger = dock.querySelector('#f2-dock-edit');
+    const tabButtons = new Map([...dock.querySelectorAll('[data-nav]')].map(btn => [btn.dataset.nav, btn]));
+    let tabs = readDockTabs();
+    const editor = document.createElement('dialog');
+    editor.id = 'f2-dock-editor';
+    editor.setAttribute('aria-labelledby', 'f2-dock-editor-title');
+    editor.innerHTML = '<header><div><h2 id="f2-dock-editor-title">Edit Dock Tabs</h2><p>Choose and reorder destinations. Pinned games stay separate.</p></div><button type="button" data-action="close" aria-label="Close dock editor">×</button></header><ol id="f2-dock-editor-list"></ol><footer><button type="button" data-action="reset">Reset tabs</button><button type="button" data-action="close">Done</button></footer><div id="f2-dock-editor-status" role="status"></div>';
+    document.body.appendChild(editor);
+    const rows = editor.querySelector('#f2-dock-editor-list');
+    let editorBrowser = null;
+    let previousFocus = null;
+    function syncActiveTabs(route) {
+        for (const [id, btn] of tabButtons) {
+            const active = id === route || (id === 'home' && route === 'library');
+            btn.classList.toggle('is-active', active);
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+        }
+    }
+    function renderDockTabs() {
+        for (const {id, shown} of tabs) {
+            const button = tabButtons.get(id);
+            button.hidden = !shown;
+            button.setAttribute('aria-label', DOCK_TABS[id]);
+            button.title = DOCK_TABS[id];
+            tabArea.append(button);
+        }
+        syncActiveTabs(getCurrentRoute().nav);
+    }
+    function renderEditor() {
+        rows.replaceChildren();
+        for (const [index, tab] of tabs.entries()) {
+            const row = document.createElement('li');
+            const label = document.createElement('label');
+            const visible = document.createElement('input');
+            visible.type = 'checkbox'; visible.checked = tab.shown; visible.disabled = tab.id === 'home';
+            visible.dataset.tab = tab.id; visible.dataset.action = 'visible';
+            label.append(visible, DOCK_TABS[tab.id]);
+            row.append(label);
+            for (const [action, glyph, text, disabled] of [
+                ['up', '↑', 'Move up', index === 0], ['down', '↓', 'Move down', index === tabs.length - 1],
+            ]) {
+                const btn = document.createElement('button');
+                btn.type = 'button'; btn.dataset.action = action; btn.dataset.tab = tab.id;
+                btn.textContent = glyph; btn.disabled = disabled;
+                btn.setAttribute('aria-label', text + ': ' + DOCK_TABS[tab.id]);
+                row.append(btn);
+            }
+            rows.append(row);
+        }
+    }
+    function saveTabs(focusTab, focusAction) {
+        let persisted = true;
+        try { localStorage.setItem(DOCK_TAB_KEY, JSON.stringify(tabs)); } catch (_) { persisted = false; }
+        renderDockTabs(); renderEditor();
+        editor.querySelector('#f2-dock-editor-status').textContent = persisted ? 'Dock updated' : 'Dock updated for this session';
+        if (focusTab) {
+            const candidates = [...rows.querySelectorAll('[data-tab]')].filter(el => el.dataset.tab === focusTab && !el.disabled);
+            (candidates.find(el => el.dataset.action === focusAction) || candidates[0])?.focus();
+        }
+    }
+    function openDockEditor() {
+        if (editor.open || !document.documentElement.classList.contains('cinder-shell-ready')) return;
+        renderEditor();
+        editor.querySelector('#f2-dock-editor-status').textContent = '';
+        previousFocus = document.activeElement;
+        editor.showModal();
+        const host = document.querySelector(DOM.browser);
+        if (host?.getBoundingClientRect().width && getComputedStyle(host).visibility !== 'hidden') {
+            try {
+                const browser = getShared()?.MainWindowBrowserManager?.m_browser;
+                if (browser?.SetVisible) { browser.SetVisible(false); editorBrowser = browser; }
+            } catch (_) {}
+        }
+    }
+    editorTrigger.addEventListener('click', openDockEditor);
+    document.addEventListener('cinder-edit-dock', openDockEditor);
+    editor.addEventListener('close', () => {
+        try { editorBrowser?.SetVisible(true); } catch (_) {}
+        editorBrowser = null;
+        if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    });
+    editor.addEventListener('change', event => {
+        const input = event.target;
+        if (input.dataset.action !== 'visible' || input.dataset.tab === 'home') return;
+        const tab = tabs.find(x => x.id === input.dataset.tab);
+        if (!tab) return;
+        tab.shown = input.checked;
+        saveTabs(tab.id, 'visible');
+    });
+    editor.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button || button.disabled) return;
+        const action = button.dataset.action;
+        if (action === 'close') { editor.close(); return; }
+        if (action === 'reset') { tabs = defaultTabs(); saveTabs(); return; }
+        if (action !== 'up' && action !== 'down') return;
+        const index = tabs.findIndex(x => x.id === button.dataset.tab);
+        const next = index + (action === 'up' ? -1 : 1);
+        if (index < 0 || next < 0 || next >= tabs.length) return;
+        [tabs[index], tabs[next]] = [tabs[next], tabs[index]];
+        saveTabs(button.dataset.tab, action);
+    });
+    renderDockTabs();
+
 	/* ---- 4. Global Keyboard Shortcuts ---- */
 	document.addEventListener(
 		'keydown',
 		(e) => {
+            if (editor.open || !document.documentElement.classList.contains('cinder-shell-ready')) return;
 			const tag = document.activeElement?.tagName;
 			const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
 
@@ -293,7 +478,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 				ShellState.toggleDrawer();
 				return;
 			}
-			if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'z') {
+			if (e.ctrlKey && e.shiftKey && !isInput && e.key.toLowerCase() === 'z') {
 				e.preventDefault();
 				ShellState.toggleZen();
 			}
@@ -343,7 +528,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	function setPinBrowserVisibility(visible) {
 		try {
 			const browser = getShared()?.MainWindowBrowserManager?.m_browser;
-			const host = document.querySelector('._1bGewp3tfzqAF6fVTFFUOz');
+			const host = document.querySelector(DOM.browser);
 			const isBrowserVisible = host && window.getComputedStyle(host).display !== 'none';
 			if (!visible && isBrowserVisible) {
 				browser?.SetVisible?.(false);
@@ -530,19 +715,25 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		}
 	}
 
+	let pinReturnFocus;
 	function openPinManager() {
-		setPinBrowserVisibility(false);
-		pinBackdrop.classList.add('is-open');
+		if (pinBackdrop.classList.contains('is-open')) return;
+		pinReturnFocus = document.activeElement;
 		pinSearchInput.value = '';
 		renderPinManager();
-		requestAnimationFrame(() => pinSearchInput.focus());
+		pinBackdrop.classList.add('is-open');
+		setPinBrowserVisibility(false);
+		requestAnimationFrame(() => {
+			if (pinBackdrop.classList.contains('is-open')) pinSearchInput.focus();
+		});
 	}
 
 	function closePinManager() {
 		if (!pinBackdrop.classList.contains('is-open')) return;
 		pinBackdrop.classList.remove('is-open');
-		pinSearchInput.blur();
 		setPinBrowserVisibility(true);
+		if (pinReturnFocus?.isConnected) pinReturnFocus.focus();
+		pinReturnFocus = null;
 	}
 
 	pinBackdrop.querySelector('#f2-pin-close').addEventListener('click', closePinManager);
@@ -553,12 +744,13 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		renderPinManager();
 	});
 	pinSearchInput.addEventListener('input', renderPinManager);
-	pinSearchInput.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') {
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && pinBackdrop.classList.contains('is-open')) {
+			e.stopPropagation();
 			e.preventDefault();
 			closePinManager();
 		}
-	});
+	}, true);
 	pinBackdrop.addEventListener('click', (e) => {
 		if (e.target === pinBackdrop) closePinManager();
 	});
@@ -692,17 +884,33 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 		probe.onerror();
 	}
 
+	const homeModeButton = topbar.querySelector('#f2-home-mode');
+	const homeModeLabel = homeModeButton.querySelector('span');
+	homeModeButton.addEventListener('click', () => ShellState.toggleHomeMode());
+	function syncHomeModeButton(route) {
+		homeModeButton.hidden = route.nav !== 'home';
+		if (homeModeButton.hidden) return;
+		const label = document.documentElement.classList.contains('f2-home-classic') ? 'Cinder Home' : 'Steam Home';
+		if (homeModeLabel.textContent === label) return;
+		homeModeLabel.textContent = label;
+		homeModeButton.setAttribute('aria-label', 'Switch to ' + label);
+		homeModeButton.title = 'Switch to ' + label;
+	}
+	document.addEventListener('cinder-home-mode', () => {
+		const route = getCurrentRoute();
+		onRouteChange?.(route);
+		syncHomeModeButton(route);
+	});
+
 	function syncRoute() {
+        syncDrawerControl();
 		const route = getCurrentRoute();
 		const sig = `${route.nav}:${route.appid || ''}:${route.label}`;
 		if (sig !== lastRouteSig) {
 			lastRouteSig = sig;
 			omniContextEl.textContent = route.label;
 
-			dock.querySelectorAll('.f2-dock-btn').forEach((btn) => {
-				const isMatch = btn.dataset.nav === route.nav || (route.nav === 'library' && btn.dataset.nav === 'home');
-				btn.classList.toggle('is-active', isMatch);
-			});
+            syncActiveTabs(route.nav);
 
 			if (route.appid) {
 				sampleGameAmbient(route.appid);
@@ -712,6 +920,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 
 			onRouteChange?.(route);
 		}
+		syncHomeModeButton(route);
 		syncNavButtons();
 		refreshDockRecents();
 	}
@@ -719,7 +928,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	// Listen to Steam router history
 	function hookHistory() {
 		const o = getShared();
-		const cHist = o?.SteamUIStore?.WindowStore?.MainWindowInstance?.m_history;
+		const cHist = getClientHistory();
 		const bHist = o?.MainWindowBrowserManager?.m_history;
 		if (cHist?.listen) cHist.listen(() => setTimeout(syncRoute, 60));
 		if (bHist?.listen && bHist !== cHist) bHist.listen(() => setTimeout(syncRoute, 60));
@@ -783,5 +992,5 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	syncRoute();
 	setInterval(syncRoute, 750);
 
-	return { openPinManager, closePinManager };
+	return { openPinManager, closePinManager, closeDockEditor: () => { if (editor.open) editor.close(); } };
 }

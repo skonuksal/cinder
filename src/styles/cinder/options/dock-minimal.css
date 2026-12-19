@@ -1,9 +1,2 @@
-﻿/* Option: Minimal Top Command Bar Only (Hide Dock) */
-#f2-dock {
-	display: none !important;
-}
-
-._1ENHEsrSLcTRtPQFl1F-wL ._3mz8wQ6Q44B8P7pzPP4Iyw {
-	padding: 0 10px 10px 10px !important;
-}
-
+#f2-dock { display: none !important; }
+html.cinder-shell-ready .sVA9AvgOey4- .XE0-5ReyAJc- { padding: 0 10px 10px !important; }

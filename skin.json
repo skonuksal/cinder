@@ -1,14 +1,14 @@
-﻿{
+{
   "name": "Cinder",
   "description": "A warm obsidian & ember interface for Steam: floating capsule dock with customizable pinned games, custom Home screen with hero spotlight and 14-day activity bar, Ctrl+K Command Palette, live download pill, dynamic game ambient glow, and full dark WebKit overhaul.",
   "author": "skonuksal",
-  "version": "1.0.0",
+  "version": "1.0.1-rc.7",
   "github": {
     "owner": "skonuksal",
     "repo_name": "cinder"
   },
-  "header_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.jpg",
-  "splash_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.jpg",
+  "header_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.svg",
+  "splash_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.svg",
   "tags": [
     "Dark",
     "Minimal",
@@ -202,7 +202,7 @@
     },
     "Clean Store": {
       "tab": "Store & Privacy",
-      "default": "On",
+      "default": "Off",
       "description": "Hide legacy Steam store headers, broadcasts, gutters, and footer noise",
       "values": {
         "On": {
@@ -249,6 +249,22 @@
           }
         }
       }
+    },
+    "Motion": {
+      "tab": "Appearance",
+      "default": "Follow System",
+      "description": "Choose whether Cinder animates. Always Calm also dims the ambient lighting and removes surface blur.",
+      "values": {
+        "Follow System": {},
+        "Always Calm": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "src/styles/cinder/options/always-calm.css"
+          }
+        }
+      }
     }
   },
   "Patches": [
@@ -278,8 +294,12 @@
       "TargetCss": "src/styles/cinder/modals.css"
     },
     {
-      "MatchRegexString": ".*Supernav$",
-      "TargetCss": "libraryroot.custom.css"
+      "MatchRegexString": "^Steam Settings$|\\.ModalDialogPopup",
+      "TargetCss": "src/styles/cinder/settings.css"
+    },
+    {
+      "MatchRegexString": "^Notifications Menu$",
+      "TargetCss": "src/styles/cinder/notifications.css"
     },
     {
       "MatchRegexString": "^notificationtoasts_",
@@ -306,16 +326,28 @@
       "TargetCss": "src/styles/cinder/modals.css"
     },
     {
-      "MatchRegexString": ".FullModalOverlay",
-      "TargetCss": "libraryroot.custom.css"
-    },
-    {
       "MatchRegexString": "^Sign in to Steam$",
       "TargetCss": "src/styles/cinder/client-base.css"
     },
     {
       "MatchRegexString": "^Sign in to Steam$",
       "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": ".*Supernav$|\\.FullModalOverlay",
+      "TargetCss": "src/styles/cinder/client-base.css"
+    },
+    {
+      "MatchRegexString": ".*Supernav$|\\.FullModalOverlay",
+      "TargetCss": "src/styles/cinder/modals.css"
+    },
+    {
+      "MatchRegexString": "^(?:Menu|.* (?:Menu|Submenu))$|\\.DialogMenuPosition|\\.ContextMenu",
+      "TargetCss": "src/styles/cinder/menus.css"
+    },
+    {
+      "MatchRegexString": "^Menu$|\\.ContextMenuPopupBody|\\.friendsui-container",
+      "TargetCss": "src/styles/cinder/friend-menu.css"
     }
   ],
   "Steam-WebKit": "src/styles/cinder/webkit.css"

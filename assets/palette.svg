@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="190" viewBox="0 0 1120 190" role="img" aria-labelledby="title">
+ <title id="title">Cinder surface and accent colors</title>
+ <rect x="1" y="1" width="1118" height="188" rx="24" fill="#111112" stroke="#333236"/>
+ <g font-family="system-ui,sans-serif" font-size="15" fill="#f4f4f6">
+  <rect x="20" y="20" width="204" height="112" rx="14" fill="#0b0b0c" stroke="#353438"/><text x="22" y="157">Void · #0B0B0C</text>
+  <rect x="239" y="20" width="204" height="112" rx="14" fill="#171719" stroke="#353438"/><text x="241" y="157">Surface · #171719</text>
+  <rect x="458" y="20" width="204" height="112" rx="14" fill="#1e1e21" stroke="#353438"/><text x="460" y="157">Raised · #1E1E21</text>
+  <rect x="677" y="20" width="204" height="112" rx="14" fill="#8c3434"/><text x="679" y="157">Coal · #8C3434</text>
+  <rect x="896" y="20" width="204" height="112" rx="14" fill="#e85d5d"/><text x="898" y="157">Ember · #E85D5D</text>
+ </g>
+</svg>
