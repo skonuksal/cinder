@@ -8,12 +8,34 @@ import { initStudioHome } from './src/scripts/cinder/studioHome.js';
 
 const root = document.documentElement;
 
+// Copy recognized settings once. Leave legacy keys intact for rollback.
+function migratePreferences() {
+	try {
+		if (localStorage.getItem('cinder_preferences_v1')) return;
+		const valid = {
+			dock_mode: ['left', 'bottom'],
+			drawer_collapsed: ['0', '1'],
+			zen_mode: ['0', '1'],
+			home_classic: ['0', '1'],
+			startup_page: ['home', 'store', 'lastgame', 'collections', 'downloads', 'community'],
+		};
+		for (const [key, values] of Object.entries(valid)) {
+			const old = localStorage.getItem('f2_' + key);
+			if (values.includes(old) && localStorage.getItem('cinder_' + key) === null) {
+				localStorage.setItem('cinder_' + key, old);
+			}
+		}
+		localStorage.setItem('cinder_preferences_v1', '1');
+	} catch (_) { /* Storage may be unavailable in this window. */ }
+}
+
 function bootCinder() {
 	if (window.__cinderBooted) return true;
 	if (!document.body || !isMainSteamWindow() || !document.querySelector(DOM.root) ||
 		!document.querySelector(DOM.menuTrigger)) return false;
 	window.__cinderBooted = true;
 	try {
+		migratePreferences();
 		const home = initStudioHome();
 		let shell;
 		const palette = initCommandPalette({

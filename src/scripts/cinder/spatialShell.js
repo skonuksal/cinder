@@ -33,11 +33,11 @@ import {
 } from './steamApi.js';
 
 const STORAGE = {
-	DOCK: 'f2_dock_mode',
-	DRAWER: 'f2_drawer_collapsed',
-	ZEN: 'f2_zen_mode',
-	HOME_CLASSIC: 'f2_home_classic',
-	STARTUP: 'f2_startup_page',
+	DOCK: 'cinder_dock_mode',
+	DRAWER: 'cinder_drawer_collapsed',
+	ZEN: 'cinder_zen_mode',
+	HOME_CLASSIC: 'cinder_home_classic',
+	STARTUP: 'cinder_startup_page',
 	PINNED: 'cinder_pinned_apps',
 };
 
@@ -163,7 +163,6 @@ export const ShellState = {
         document.dispatchEvent(new Event('cinder-home-mode'));
 	},
 	restorePreferences() {
-		localStorage.removeItem('f2_palette');
 		document.documentElement.removeAttribute('data-f2-palette');
 		if (localStorage.getItem(STORAGE.DOCK) === 'bottom') {
 			document.documentElement.classList.add('f2-dock-bottom');
@@ -939,10 +938,10 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 
 	// Apply user's preferred Startup Page once per Steam launch
 	function applyStartupPageOnce() {
-		if (sessionStorage.getItem('f2_startup_applied') === '1') return;
+		if (sessionStorage.getItem('cinder_startup_applied') === '1') return;
 		const target = ShellState.getStartupPage();
 		if (!target || target === 'steam') {
-			sessionStorage.setItem('f2_startup_applied', '1');
+			sessionStorage.setItem('cinder_startup_applied', '1');
 			return;
 		}
 		let attempts = 0;
@@ -954,7 +953,7 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 				if (attempts < 25) setTimeout(tryNav, 350);
 				return;
 			}
-			sessionStorage.setItem('f2_startup_applied', '1');
+			sessionStorage.setItem('cinder_startup_applied', '1');
 			switch (target) {
 				case 'home':
 				case 'studio':
@@ -990,7 +989,8 @@ export function initSpatialShell({ onOpenCommandPalette, onRouteChange, onRefres
 	hookHistory();
 	applyStartupPageOnce();
 	syncRoute();
-	setInterval(syncRoute, 750);
+	setInterval(() => { if (!document.hidden) syncRoute(); }, 750);
+	document.addEventListener('visibilitychange', () => { if (!document.hidden) syncRoute(); });
 
 	return { openPinManager, closePinManager, closeDockEditor: () => { if (editor.open) editor.close(); } };
 }

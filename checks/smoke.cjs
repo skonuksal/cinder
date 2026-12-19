@@ -64,7 +64,7 @@ const noTheme = m => m === 'review-stock' || m === 'menu-stock';
 function fixture(mode) {
 	if (mode.startsWith('review')) return head('Steam',noTheme(mode)?'':entry)+'<body class="DesktopUI">'+pane+'</body></html>';
 	if (mode.startsWith('menu')) return head('Steam Root Menu',noTheme(mode)?'':css('src/styles/cinder/client-base.css')+css('src/styles/cinder/modals.css')+css('src/styles/cinder/menus.css'))+'<body class="-HhHG-lwjG4- DesktopUI">'+menu+'</body></html>';
-	if (mode.startsWith('web')) return head('Store',web+(mode==='web-clean'?css('src/styles/cinder/options/store-clean.css'):''))+'<body id="CommunityTemplate"><header id="global_header">Store navigation</header><main>Store content</main><footer id="footer">Legal and support links</footer></body></html>';
+	if (mode.startsWith('web')) return head('Store',web+(mode==='web-clean'?css('src/styles/cinder/options/store-clean.css'):''))+'<body id="CommunityTemplate"><header id="global_header">Store navigation</header><div class="broadcast_embed_top_ctn_trgt">Broadcast</div><main>Store content</main><footer id="footer">Legal and support links</footer></body></html>';
 	if (mode==='friends') return head('Friends List',css('src/styles/variables.css')+css('src/styles/cinder/client-base.css')+css('src/styles/cinder/friends.css')+css('src/styles/cinder/modals.css'))+'<body class="friendsui-container"><div class="friendListHeaderContainer">Friends</div><div class="friendlistListContainer">Online friend</div></body></html>';
 	const app = mode.startsWith('app'), downloads=mode==='downloads';
 	return head('Steam',(app?'<style>'+appCss+'</style>':'')+(mode==='app-stock'?'':entry)+(mode==='app-wallet'?css('src/styles/cinder/options/wallet-blur.css'):'')+(mode==='calm'?css('src/styles/cinder/options/always-calm.css'):'')+(mode==='classic'?css('src/styles/cinder/options/home-classic.css'):''))+'<body class="-HhHG-lwjG4- DesktopUI">'+
@@ -221,8 +221,10 @@ function darkNeutral([r,g,b]) {return r<50 && g<50 && b<50 && Math.abs(b-r)<12;}
 		done.push('native Downloads route: canvas, queue drag style, functional action');
 		await visit('web');
 		assert(await page.locator('#global_header').isVisible());assert(await page.locator('#footer').isVisible());
+		assert(await page.locator('.broadcast_embed_top_ctn_trgt').isVisible());
 		await visit('web-clean');
-		assert(!(await page.locator('#global_header').isVisible()));assert(!(await page.locator('#footer').isVisible()));
+		assert(await page.locator('#global_header').isVisible());assert(await page.locator('#footer').isVisible());
+		assert(await page.locator('.broadcast_embed_top_ctn_trgt').isHidden());
 		done.push('Store/Community option both states');
 		await visit('friends');
 		assert(await page.locator('.friendlistListContainer').isVisible());
@@ -245,7 +247,7 @@ function darkNeutral([r,g,b]) {return r<50 && g<50 && b<50 && Math.abs(b-r)<12;}
 		await page.locator('#f2-studio-home').waitFor({state:'visible'});
 		await page.evaluate(()=>window.gotoMock('/browser'));
 		await page.waitForFunction(()=>document.querySelector('#f2-home-mode').hidden);
-		await page.evaluate(()=>localStorage.removeItem('f2_home_classic'));
+		await page.evaluate(()=>localStorage.removeItem('cinder_home_classic'));
 		done.push('two-way Home button and keyboard access from Steam preset; preference persists; hidden outside Home');
 		await visit('nojs');
 		assert(await page.locator('.AvYYV-KXj-0-').isVisible());
@@ -353,7 +355,7 @@ function darkNeutral([r,g,b]) {return r<50 && g<50 && b<50 && Math.abs(b-r)<12;}
 		done.push('Up Next keyboard, persistence, removal, 5-game cap, independent of dock pins');
 
 
-		await page.evaluate(()=>{localStorage.setItem('cinder_pinned_apps',JSON.stringify([42,43,44,45,46,47]));localStorage.setItem('f2_dock_mode','bottom');});
+		await page.evaluate(()=>{localStorage.setItem('cinder_pinned_apps',JSON.stringify([42,43,44,45,46,47]));localStorage.setItem('cinder_dock_mode','bottom');});
 		await visit('desktop');
 		await page.waitForSelector('html.cinder-shell-ready',{state:'attached'});
 		await page.setViewportSize({width:640,height:680});

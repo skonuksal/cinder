@@ -2,13 +2,13 @@
   "name": "Cinder",
   "description": "A warm obsidian & ember interface for Steam: floating capsule dock with customizable pinned games, custom Home screen with hero spotlight and 14-day activity bar, Ctrl+K Command Palette, live download pill, dynamic game ambient glow, and full dark WebKit overhaul.",
   "author": "skonuksal",
-  "version": "1.0.1-rc.7",
+  "version": "1.0.1-rc.8",
   "github": {
     "owner": "skonuksal",
     "repo_name": "cinder"
   },
-  "header_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.svg",
-  "splash_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/banner.svg",
+  "header_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/previews/home.webp",
+  "splash_image": "https://raw.githubusercontent.com/skonuksal/cinder/main/assets/previews/dock.webp",
   "tags": [
     "Dark",
     "Minimal",
@@ -203,7 +203,7 @@
     "Clean Store": {
       "tab": "Store & Privacy",
       "default": "Off",
-      "description": "Hide legacy Steam store headers, broadcasts, gutters, and footer noise",
+      "description": "Hide embedded store broadcasts while keeping navigation and support links",
       "values": {
         "On": {
           "TargetCss": {

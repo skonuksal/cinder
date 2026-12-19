@@ -1,7 +1,9 @@
-# Cinder 1.0.1-rc.7
+# Cinder 1.0.1-rc.8
 
 A Windows Steam / Millennium release candidate. The package does not include
 a prior theme archive, a font, a bitmap texture, or the Steam logo.
+
+**rc.8** preserves Steam navigation and support links in Clean Store, migrates local preferences once, and pauses background polling in hidden windows.
 
 **rc.7:** the same toolbar button switches both ways between Steam Home and Cinder
 Home. It is visible on either Home and not on unrelated pages.

@@ -102,7 +102,17 @@ const server=http.createServer((req,res)=>{
         }
         await go('nojs');
         assert.equal(await page.locator('.uht8-6ZJUF0-').isVisible(),true);
+        await page.evaluate(() => {
+            localStorage.setItem('f2_drawer_collapsed', '1');
+            localStorage.setItem('f2_palette', 'keep');
+            localStorage.setItem('f2_dock_mode', 'bottom');
+            localStorage.setItem('cinder_dock_mode', 'left');
+        });
         await go('nav-hidden');
+        assert.deepEqual(await page.evaluate(() => [
+            localStorage.getItem('cinder_drawer_collapsed'), localStorage.getItem('f2_palette'),
+            localStorage.getItem('cinder_dock_mode'), localStorage.getItem('f2_drawer_collapsed')
+        ]), ['1', 'keep', 'left', '1']);
         const drawer=page.locator('.uht8-6ZJUF0-');
         const button=page.locator('#f2-drawer-btn');
         assert.equal(await drawer.isVisible(),false);
@@ -123,7 +133,7 @@ const server=http.createServer((req,res)=>{
         await page.waitForSelector('#f2-dock-editor[open]');
         assert.deepEqual(await page.evaluate(()=>window.webviewEvents),[false]);
         await page.keyboard.press('Control+b');
-        assert.equal(await page.evaluate(()=>localStorage.getItem('f2_drawer_collapsed')),'0');
+        assert.equal(await page.evaluate(()=>localStorage.getItem('cinder_drawer_collapsed')),'0');
         const item=act=>page.locator('#f2-dock-editor [data-tab=store][data-action='+act+']');
         await item('up').click();
         assert.deepEqual(await page.locator('#f2-dock [data-nav]').evaluateAll(nodes=>nodes.map(n=>n.dataset.nav).slice(0,3)),['home','store','collections']);

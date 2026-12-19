@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Millennium-Steam%20Theme-e85d5d?style=for-the-badge&logo=steam&logoColor=white" alt="Millennium Steam Theme" />
-  <img src="https://img.shields.io/badge/Version-1.0.1--rc.7-1e1e21?style=for-the-badge" alt="Version 1.0.1-rc.7" />
+  <img src="https://img.shields.io/badge/Version-1.0.1--rc.8-1e1e21?style=for-the-badge" alt="Version 1.0.1-rc.8" />
   <img src="https://img.shields.io/badge/License-MIT-1e1e21?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -17,7 +17,7 @@
 
 ## Preview
 
-**1.0.1-rc.7 is a release candidate.** These screenshots show Cinder's actual
+**1.0.1-rc.8 is a release candidate.** These screenshots show Cinder's actual
 stylesheet and interface code rendered in a browser with a sample library,
 featuring real Steam artwork for [Path of Exile 2](https://store.steampowered.com/app/2694490/),
 [Counter-Strike 2](https://store.steampowered.com/app/730/),
@@ -109,7 +109,7 @@ Cinder targets the current Steam desktop client with Millennium. It includes ori
 
 - **Appearance:** Motion (*Follow System* / *Always Calm*), Corner Radius (*Rounded* / *Crisp* / *Soft*), Dynamic Ambient Glow (*On* / *Off*), Scrollbar Width (*2px* / *4px* / *6px*)
 - **Layout:** Startup Page (*Home* / *Store* / *Last Played Game* / *Collections* / *Downloads* / *Community* / *Steam Default*), Dock Position (*Left* / *Bottom* / *Hidden*), Home Screen (*Cinder* / *Steam*), Game List Drawer (*Show* / *Hidden*)
-- **Store & Privacy:** Clean Store (*On* / *Off*), Hide Wallet Balance (*Off* / *Blur Until Hovered*), Profile Background (*Default* / *Transparent*)
+- **Store & Privacy:** Clean Store (hide embedded broadcasts, *On* / *Off*), Hide Wallet Balance (*Off* / *Blur Until Hovered*), Profile Background (*Default* / *Transparent*)
 
 ---
 

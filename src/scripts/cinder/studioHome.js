@@ -667,7 +667,7 @@ export function initStudioHome() {
 	function preferNativeHome() {
 		const root = document.documentElement;
 		let choice;
-		try { choice = localStorage.getItem('f2_home_classic'); } catch (_) {}
+		try { choice = localStorage.getItem('cinder_home_classic'); } catch (_) {}
 		const classic = choice === '1' || (choice !== '0' &&
 			getComputedStyle(root).getPropertyValue('--cinder-home-default').trim() === 'steam');
 		root.classList.toggle('f2-home-classic', classic);
@@ -747,7 +747,7 @@ export function initStudioHome() {
 
 	// Self-healing monitor: handles cold-start async appStore loading, React re-mounts & live running state
 	setInterval(() => {
-		if (!wantsHome) return;
+		if (document.hidden || !wantsHome) return;
 		if (preferNativeHome() || !document.documentElement.classList.contains('f2-studio-active') ||
 			!mounted || !host || host.parentElement !== document.querySelector(DOM.homePage) || !lastAppsSignature) {
 			syncStudioVisibility();
