@@ -39,11 +39,20 @@ body,
 	color: var(--f2-text-primary);
 }
 
-.ModalDialogPopup body,
-.ModalDialogPopup .DialogContent,
-.ModalDialogPopup .DialogContentTransition {
+/* Keep composited in-game overlay popups (fullscreen OverlayTimeline and pinned
+   transparent panels) transparent on body so they never curtain the overlay. */
+.ModalDialogPopup:not(:has(.OverlayTimeline, .a924d-UhvAk-, .i3MwXyLhj00-, .OverlayPopup)) body:not(._68Ebf3RFJvI-):not(.OverlayPopupBody),
+.ModalDialogPopup:not(:has(.OverlayTimeline, .rfZwTCnSRyg-, .-tkAHmhjvo4-)) .DialogContent,
+.ModalDialogPopup:not(:has(.OverlayTimeline, .rfZwTCnSRyg-, .-tkAHmhjvo4-)) .DialogContentTransition {
 	background: var(--f2-bg-canvas) !important;
 	background-image: none !important;
+}
+
+html.ModalDialogPopup:has(.OverlayTimeline),
+html.ModalDialogPopup:has(.OverlayTimeline) body,
+html.ModalDialogPopup:has(.rfZwTCnSRyg-, .-tkAHmhjvo4-),
+html.ModalDialogPopup:has(.rfZwTCnSRyg-, .-tkAHmhjvo4-) body {
+	background: transparent !important;
 }
 
 .DialogHeader {
@@ -140,8 +149,13 @@ body,
 }
 
 /* ---- In-Game Overlay & Game Notes ---- */
-.OverlayBrowser,
-.OverlayBrowser_Browser,
+.a924d-UhvAk-:not(.OverlayTimeline):not(.rfZwTCnSRyg-),
+.i3MwXyLhj00-:not(.OverlayTimeline):not(.-tkAHmhjvo4-) {
+	background: var(--f2-bg-canvas) !important;
+}
+
+.OverlayBrowser:not(.rfZwTCnSRyg-):not(.-tkAHmhjvo4-),
+.OverlayBrowser_Browser:not(.rfZwTCnSRyg-):not(.-tkAHmhjvo4-),
 .gameNotesContainer {
 	background: var(--f2-bg-canvas) !important;
 	border: 1px solid var(--f2-border-subtle) !important;

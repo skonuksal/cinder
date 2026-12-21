@@ -16,6 +16,7 @@ selectors = {
     'windows chrome': ('_1vRnipgcEJM-', 'OnJ8dHEJeWk-', 'lTKivHuJlDM-', 'g6Q-3IUe2mE-', '_-7-qiduVay0-', 'NrXJnE7n0oc-', '_56LqNWkTRfo-', 'VqBHOVNze5M-', '_36OzmTZ5Kwo-', '_7U251swWt7s-', 'RQcpt2-HN6o-', 'jMO7czlJARs-', 'S-tynbigxQA-'),
     'menu': ('VDQJuFEEWG0-', 'ytSNyYnMij4-', 'S6nGVtyaaOo-', 'Z66xkr0wN6Q-', 'YdiQsZuXg2E-', '_7kRaAK4EOMc-', 'odv3qL0jKrQ-', 'W3k-lO8dAVk-'),
     'review': ('uSPWpZWGB-M-', 'm0C0ZqW2lAg-', 'kz0P-9LLVOU-', 'nuwEvaeHuNM-', 'PrqLE6C-l2Y-', 'MSV4QYG7EVg-', 'EyKhYMC02pU-', 'O64vJx8zoz0-'),
+    'overlay': ('_68Ebf3RFJvI-', 'a924d-UhvAk-', 'rfZwTCnSRyg-', 'OverlayTimeline'),
 }
 with zipfile.ZipFile(sys.argv[1]) as z:
     client = b" ".join(z.read(p) for p in z.namelist() if p.endswith(('.css','.js')))

@@ -13,7 +13,7 @@
 	transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s var(--f2-ease-spring) !important;
 }
 
-:where(.DialogButton):not(:has(> svg:only-child)):not(:has(> .SVGIcon_Button:only-child)) {
+:where(.DialogButton):not(:has(> svg:only-child)):not(:has(> .SVGIcon_Button:only-child)):not(.ToolbarButton) {
 	padding: 7px 16px !important;
 }
 
@@ -72,8 +72,8 @@
 }
 
 /* Modal Windows & Groupboxes */
-.ModalDialogPopup .LclHwcOfHFpwObYMD1HLa,
-.ModalDialogPopup .DialogContent {
+.ModalDialogPopup:not(:has(.OverlayTimeline, .rfZwTCnSRyg-, .-tkAHmhjvo4-)) .LclHwcOfHFpwObYMD1HLa,
+.ModalDialogPopup:not(:has(.OverlayTimeline, .rfZwTCnSRyg-, .-tkAHmhjvo4-)) .DialogContent {
 	background: var(--f2-bg-canvas) !important;
 }
 
